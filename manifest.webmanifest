@@ -1,6 +1,6 @@
 {
-  "name": "connect-four",
-  "short_name": "connect-four",
+  "name": "Connect Four",
+  "short_name": "Connect Four",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

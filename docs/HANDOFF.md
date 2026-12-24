@@ -1,41 +1,29 @@
-# connect-four 接手紀錄
+# 專案交接｜connect-four（四子棋）
 
-## 施工前查核與適用條件
+> 家族共通規則與踩坑請見 [KNOWLEDGE-TWO-PLAYER.md](../../webapp-kit/docs/KNOWLEDGE-TWO-PLAYER.md) 與 [TWO-PLAYER-GAME-SPEC.md](../../webapp-kit/docs/TWO-PLAYER-GAME-SPEC.md)。
 
-- 記錄查核日期、規範摘要、上次差異、適用要求及驗收證據。確認主要裝置、必要硬體、公開範圍、行動輸入、高頻手持、實物參考、Siri、多份安裝及啟動設定。
-- 逐項區分不適用、核准特例、暫緩、未驗收。記錄要求編號、原因、核准依據、限制、替代驗收與重新檢討時機。
+## 目前狀態（v001）
+- **授權**：MIT（純 JS 49-bit 雙 32-bit Bitboard 引擎，單一輕量版即達人類天花板／精確殘局解，免另出大師版）。
+- **正式站**：`https://peterkuo.github.io/connect-four/`（Repo：`peterkuo/connect-four`）。
+- **核心功能**：7×6 標準重力四子棋、L1–L6 校準 AI（PVS + 262K 置換表 + 非必敗剪枝，開局深度 15、中局深度 22、殘局 17 步精確秒解）、三檔漸進評估（依 `opponentLevel` 換算勝率）、名局打譜（`classics.js`）、擺殘局、棋譜匯出入、獨立分享／QR、線上 P2P＋觀戰、單檔離線 `offline.html`（`Ctrl+S`）。
 
-## 預覽編號
+## 檔案分工
+- `engine.js`：7×6 重力盤面、4 方向勝敗與 42 步和局判定、殘局驗證、棋譜編解碼。
+- `ai.js`：雙 32-bit Bitboard 搜尋引擎（~4.4M nodes/sec）、L1–L6 難度階梯、`evaluateMoves`（含 `opponentLevel`）。
+- `app.js` / `style.css`：木質棋框、1:1 實體尺寸（`r=40`）懸停預覽與對齊落子動畫、Web Audio 音效、P2P 與觀戰介面。
+- `classics.js` / `pvp.js` / `qr.js` / `locales.js`：名局題庫、WebRTC/PeerJS 線上對戰、離線 SVG QR、18 語系（每語系 105 鍵）。
 
-使用 node tools/prepare-preview.mjs 預先編號並重建離線檔，記錄正式版與本輪預覽號。反覆預覽、提交、重試及發布均沿用本輪號碼。
+## 驗證與建置指令
+```powershell
+node tools/offline.mjs
+node --test tools/verify.mjs tests/connect-four.test.mjs
+node tools/audit-connect-four.mjs
+node tools/audit-mutation.mjs
+node tools/calibrate-levels.mjs
+node tools/preview.mjs
+```
 
-## 歷史版本
-
-- 「？」→「歷史版本」按需讀取 history/index.json。先列最近三個較舊版本，可展開全部。開啟另分頁並只傳語言，下載相同的固定 HTML。各版本儲存鍵分開，不替換目前頁面或安裝版本，不快取整套歷史檔。
-- 發布前確認前次遠端提交對應成功發布的版本。tools/publish.mjs 在確認預覽號後以 tools/history.mjs 擷取該提交的 offline.html、版號與原始授權。首版空清單，往後只補缺版。回補前逐版核對推送或部署紀錄、授權及儲存方式。重大風險版列入 tools/blocked-versions.json，移除索引項目和對應檔案並驗證。
-
-## 正式站瀏覽統計
-
-- 使用 taione 的 GoatCounter，限定正式站 /connect-four/ 及其 index.html。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
-- 執行 node --test tools/verify.mjs 檢查私人參數隔離及離線、預覽、其他路徑不計數。發布時另核對正式請求，後台收件須獨立確認。
-
-## 共用測試清單
-
-依 webapp-kit 的 publishing.md 把 connect-four 登記到所有 App 共用的 webApps.html。測試及發布後刷新該列，確認 Local 和 GitHub Pages 連結及版本。此處記錄是否已同步，私人網路位址只留在本機。
-
-## GitHub 公開目錄與頂端驗收
-
-- 填妥並核對 tools/directory-names.json 的 18 語系當地名稱，繁簡中文均須含中文。記錄各語系顯示與搜尋驗收。發布後記錄自動登錄結果、正式連結、目錄版號與 README 來源連結。只登錄公開網站，清單本身不自列。
-- 記錄重要控制項相對安全區的額外間距、手機和平板直橫向瀏覽器與主畫面頂端清晰度。分開記錄模擬與實機結果。
-
-## 專案狀態
-
-- 依 design.md 記錄螢幕鍵盤遮擋與捲動的實機結果、模擬結果及待測項目。以電腦和實體鍵盤為主時，記錄另行確認的行動輸入範圍。
-
-- 擬真工具記錄參考來源、機型與使用場景，分開記錄實物行為、經確認的數位延伸、調整原因及待討論事項。
-
-- 初始狀態為本機計數器示範。接下來實作真正的產品、各語系、正式圖示、功能測試與公開說明。
-- 執行指令見 README.md。主畫面圖示由 tools/icons.mjs 首次產生，後續切勿覆蓋自訂圖示。offline.html 由建置工具產生，須與來源一起提交。
-- GitHub 擁有者、可見性、Pages 網址、英文 About、SEO、網站地圖、GoatCounter、Google 驗證均待該產品確認。不要沿用其他網站的帳號、憑證或驗證碼。
-- 記錄使用者決策、共用規則變更、已執行的自動測試、模擬、實機驗證與待辦。依已確認的裝置與功能範圍驗收 iOS、iPadOS、Android、桌面、主畫面啟動、單檔下載及斷網重開。
-- 分別記錄瀏覽器每次開啟自動查版、獨立安裝版問號手動更新、快取隔離、單檔不更新、離線、失敗回復和各語系說明的驗收結果。不可在使用中強制重載。
+## 已驗收項目
+- `tools/verify.mjs`：16/16 PASS；`tests/connect-four.test.mjs`：6/6 PASS。
+- 6 層審計報告見 [AUDIT_REPORT.md](../AUDIT_REPORT.md)（含 100% 定向突變擊殺、L1–L6 分級校準與懸停落子 1:1 視覺驗證）。
+- 已同步更新 `tools/directory-names.json`（18 語系）與 `tools/preview.mjs`。

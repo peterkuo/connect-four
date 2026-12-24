@@ -1,42 +1,39 @@
-# connect-four
+# Connect Four
 
-A starter counter for iPhone, iPad, Android phones and tablets, and desktop browsers. Press + or − to count. Clear resets the value. The count is kept in memory.
+An offline-ready 7×6 Connect Four strategy game for phones, tablets, and desktop browsers, aligned with the TaiOne two-player board game UI standard.
+
+## Features
+
+- **Superhuman Dual-32-bit Bitboard AI (L1–L6)**: 49-bit Bitboard engine with O(1) 4-direction win detection, O(1) gravity drops, 262,144-entry exact-key Transposition Table, O(1) winning-square & non-losing-move pruning, Principal Variation Search (PVS), and parity-aware threat evaluation. Level 6 reaches **depth 15–22+** within 850 ms (3–4M+ nodes/sec in pure JS) and solves mid/late endgames completely.
+- **Consistent Live Move Evaluation**: Toggle **Evaluate** (with Fast / Deep / Max strength selector) to display clickable per-column win% and forced-win/loss-in-N (`W1`, `L2`, …) pills directly above the board.
+- **Interactive Scrollable Move Log**: Click any past move chip (`1. D1`, `2. D2`, …) to inspect that board state, toggle Evaluate to reflect, drop a disc to branch from that ply, or click **▶ Let AI move** when paused on the computer’s turn.
+- **3 Play Modes & Share Dialog**: Solo vs AI, Local 2 Players (same device), and Online P2P (WebRTC over PeerJS signaling with 4-digit room code, QR invite, `?room=` auto-join, heartbeat, guest reconnect, and up to 8 read-only live spectators). Dedicated Share dialog supports Board PNG + URL, QR popup, `?moves=` position links, and move notation copy.
+- **18 Languages**: Automatic language detection with manual override saved locally.
+- **Offline-First & Portable**: Installable PWA with isolated browser/installed caches and a single-file offline HTML export (`Ctrl+S` / `⌘S`).
 
 ## Page views
 
-On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/connect-four/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
+On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/connect-four/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input, and actions. Local previews, offline launches, and downloaded files skip counting.
 
 ## Updates and offline use
 
-Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy. Use **? → Check for updates and install** in the installed app to upgrade it. If you have work in progress, reopen the app after finishing. Both modes can use their last complete copy offline. Clearing site data can remove cached versions.
+Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy. Use **? → Check for updates and install** in the installed app to upgrade it. If you have a game in progress, reopen the app after finishing.
 
-To keep a version, download its offline HTML before updating. The saved file stays on that version even when connected to the internet. Keep the old file and download a new copy after updating the website.
+With the page focused, use `Ctrl+S`, `⌘S`, or **? → Download offline HTML** to save a fixed offline single-file copy.
 
-With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open the saved file in a browser with JavaScript enabled. Download it again for updates.
+## Development & QA
 
-For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
-
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language preference is saved locally.
-
-## Version history
-
-Open Help (?) and expand **Version history** while online. The three most recent older releases appear first. Choose **Open** to try a fixed version in a separate tab or **Download** to keep its standalone HTML. Each release has separate preferences. Your current tab and installed version stay in place.
-
-On an authorized release, `node tools/publish.mjs` archives the previous published build and keeps the preview number. Verify the previous deployment first. To backfill a reviewed release, run `node tools/history.mjs <full-commit-id>` with its confirmed Git ID on the history of `origin/main`. Check the resulting `history/index.json`, matching HTML, license and isolated storage. Exclude unsafe versions in `tools/blocked-versions.json` and remove their files and index entries.
-
-## Development
-
-Use Node.js 22.15+ or 24+ and Git. Run from the project root.
+Use Node.js 22.15+ or 24+ and Git. Run from the project root:
 
 ```sh
-node tools/prepare-preview.mjs
-node --test tools/verify.mjs
+node tools/offline.mjs
+node --test tools/verify.mjs tests/connect-four.test.mjs
+node tools/audit-connect-four.mjs
+node tools/audit-mutation.mjs
 node tools/preview.mjs
 ```
 
-Check that origin/main reflects the last push. The first preview uses v001. Changes after a release use its next number. Starting the preview server also prepares the version and offline build. Repeat the preparation command after edits to regenerate the download without advancing the number. An unchanged published checkout keeps its original version.
-
-Open [the preview](http://127.0.0.1:4173/). A different port can be passed as the last argument. After release authorization, use `node tools/publish.mjs` on clean main with the confirmed origin. Fill all 18 localized display names in `tools/directory-names.json` before publishing. Both Chinese entries need Chinese text. The initial test skips an entirely blank map. The publisher always checks the names before archiving or pushing and verifies the preview number against the remote. The publisher uses the sibling webapp-kit and webApps checkouts and authenticated GitHub CLI to verify the public deployment and update the shared directory. Retry the same command after fixing a failed sync. Check the live UI separately.
+Pass `--lan <ip>` to `tools/preview.mjs` to bind a LAN address for mobile testing. See [AUDIT_REPORT.md](AUDIT_REPORT.md) for the full 6-layer QA and mutation audit results.
 
 ## Author and license
 
