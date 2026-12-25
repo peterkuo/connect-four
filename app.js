@@ -22,6 +22,8 @@ let count = 0;
 
   // Language & webapp-kit setup
   const storageKey = 'connect-four.language';
+  const prefsKey = 'connect-four.prefs';
+  const PREFS_SCHEMA = 1;
   const levelKey = 'connect-four.aiLevel';
   const evalProfileKey = 'connect-four.evalProfile';
   const language = el('language');
@@ -34,7 +36,46 @@ let count = 0;
   const ioDialog = el('ioDialog');
   const qrDialog = el('qrDialog');
   const pvpDialog = el('pvpDialog');
+  const errorBanner = el('errorBanner');
   const appToast = el('appToast');
+
+  function safeReload() {
+    try { history.go(0); } catch {
+      try { location.assign(location.href); } catch {}
+    }
+  }
+
+  function showErrorBanner() {
+    if (errorBanner) errorBanner.hidden = false;
+  }
+
+  function isBenignGlobalError(msg) {
+    const text = String(msg || '');
+    return /ResizeObserver loop|Script error\.?$/i.test(text);
+  }
+
+  window.addEventListener('error', ev => {
+    if (isBenignGlobalError(ev?.message)) return;
+    showErrorBanner();
+  });
+  window.addEventListener('unhandledrejection', ev => {
+    const reason = ev?.reason;
+    const text = reason && typeof reason === 'object' ? reason.message : String(reason || '');
+    if (isBenignGlobalError(text)) return;
+    showErrorBanner();
+  });
+
+  if (el('errorResetBtn')) {
+    el('errorResetBtn').onclick = () => {
+      try { localStorage.removeItem(prefsKey); } catch {}
+      try { localStorage.removeItem(storageKey); } catch {}
+      try { localStorage.removeItem(levelKey); } catch {}
+      try { localStorage.removeItem(evalProfileKey); } catch {}
+      safeReload();
+    };
+  }
+  if (el('errorReloadBtn')) el('errorReloadBtn').onclick = safeReload;
+  if (el('errorDismissBtn')) el('errorDismissBtn').onclick = () => { if (errorBanner) errorBanner.hidden = true; };
 
   let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
   try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
@@ -49,16 +90,50 @@ let count = 0;
     return messages[currentLang()]?.[key] || messages.en[key] || key;
   }
 
+  function loadPrefs() {
+    const defaults = { schemaVersion: PREFS_SCHEMA, aiLevel: 4, evalProfile: 'deep' };
+    try {
+      const raw = localStorage.getItem(prefsKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && parsed.schemaVersion === PREFS_SCHEMA) {
+          const lv = Number(parsed.aiLevel);
+          const prof = parsed.evalProfile;
+          return {
+            schemaVersion: PREFS_SCHEMA,
+            aiLevel: Number.isInteger(lv) && lv >= 1 && lv <= 6 ? lv : defaults.aiLevel,
+            evalProfile: (prof === 'fast' || prof === 'deep' || prof === 'ultra') ? prof : defaults.evalProfile
+          };
+        }
+      }
+    } catch { /* Corrupt JSON or restricted storage falls back cleanly. */ }
+    // Migrate legacy individual keys if present.
+    try {
+      const legacyLv = Number(localStorage.getItem(levelKey));
+      if (Number.isInteger(legacyLv) && legacyLv >= 1 && legacyLv <= 6) defaults.aiLevel = legacyLv;
+    } catch {}
+    try {
+      const legacyProf = localStorage.getItem(evalProfileKey);
+      if (legacyProf === 'fast' || legacyProf === 'deep' || legacyProf === 'ultra') defaults.evalProfile = legacyProf;
+    } catch {}
+    return defaults;
+  }
+
+  function savePrefs() {
+    try {
+      localStorage.setItem(prefsKey, JSON.stringify({
+        schemaVersion: PREFS_SCHEMA,
+        aiLevel,
+        evalProfile
+      }));
+    } catch {}
+  }
+
   // App state
   let mode = 'ai'; // 'ai' | 'local' | 'online' | 'study' | 'setup'
-  let aiLevel = 4;
-  let evalProfile = 'deep'; // 'fast' | 'deep' | 'ultra'
-  try {
-    const savedLv = Number(localStorage.getItem(levelKey));
-    if (savedLv >= 1 && savedLv <= 6) aiLevel = savedLv;
-    const savedProf = localStorage.getItem(evalProfileKey);
-    if (savedProf === 'fast' || savedProf === 'deep' || savedProf === 'ultra') evalProfile = savedProf;
-  } catch {}
+  const prefs = loadPrefs();
+  let aiLevel = prefs.aiLevel;
+  let evalProfile = prefs.evalProfile; // 'fast' | 'deep' | 'ultra'
   levelSelect.value = String(aiLevel);
   evalStrengthSelect.value = evalProfile;
 
@@ -74,6 +149,9 @@ let count = 0;
   let lastDropDurMs = 0;
 
   function dropDurationMs(row) {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
+    } catch {}
     return Math.round(150 + Math.max(0, row) * 32);
   }
   let pausedForReview = false; // true when user clicked a past ply or undid onto AI's turn
@@ -142,11 +220,14 @@ let count = 0;
     if (el('pvpActiveAssistSelect')) el('pvpActiveAssistSelect').value = assistMode;
   }
 
-  // Anchored top-layer toast
+  // Anchored top-layer toast (1.8s total with smooth fade-out, zero layout shift)
   let toastTimer = null;
+  let toastFadeTimer = null;
   function showToast(msg, anchorEl) {
     if (!appToast || !msg) return;
     if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    if (toastFadeTimer) { clearTimeout(toastFadeTimer); toastFadeTimer = null; }
+    appToast.classList.remove('is-hiding');
     appToast.textContent = msg;
     appToast.classList.remove('anchored');
     appToast.style.left = '';
@@ -177,24 +258,44 @@ let count = 0;
       }
     }
 
+    toastFadeTimer = setTimeout(() => {
+      toastFadeTimer = null;
+      appToast.classList.add('is-hiding');
+    }, 1620);
     toastTimer = setTimeout(() => {
       toastTimer = null;
       try {
         if (appToast.hidePopover && appToast.matches(':popover-open')) appToast.hidePopover();
       } catch {}
-      appToast.classList.remove('is-open');
-    }, 2000);
+      appToast.classList.remove('is-open', 'is-hiding');
+    }, 1800);
   }
 
-  // Build static SVG mask holes & rim circles once
+  // Build static SVG mask holes, rim circles, and subtle A-G column labels once
   const maskHoles = el('maskHoles');
   const ringLayer = el('ringLayer');
+  const colLabelLayer = el('colLabelLayer');
   const hitLayer = el('hitLayer');
   const discLayer = el('discLayer');
   const overlayLayer = el('overlayLayer');
   const hoverLayer = el('hoverLayer');
   const ghostLayer = el('ghostLayer');
   const evalLayer = el('evalLayer');
+
+  for (let c = 0; c < E.COLS; c++) {
+    if (!colLabelLayer) break;
+    const lbl = svgEl('text', {
+      x: c * 100 + 50,
+      y: 679,
+      'text-anchor': 'middle',
+      fill: '#5d564c',
+      'font-size': 18,
+      'font-weight': 700,
+      'font-family': 'system-ui, -apple-system, sans-serif'
+    });
+    lbl.textContent = COL_LETTERS[c];
+    colLabelLayer.appendChild(lbl);
+  }
 
   for (let r = 0; r < E.ROWS; r++) {
     for (let c = 0; c < E.COLS; c++) {
@@ -918,7 +1019,9 @@ let count = 0;
         try {
           await navigator.share(data);
           return;
-        } catch {}
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
       }
     }
     if (blob) {
@@ -1546,6 +1649,7 @@ let count = 0;
     language.value = choice || 'auto';
     for (const id of ['language', 'help', 'close']) el(id).setAttribute('aria-label', t[id]);
     el('pvpClose').setAttribute('aria-label', t.close);
+    if (el('errorDismissBtn')) el('errorDismissBtn').setAttribute('aria-label', t.errorDismiss || t.close);
     el('quickShareBtn').setAttribute('aria-label', t.share);
     el('quickShareBtn').setAttribute('title', t.share);
     levelSelect.setAttribute('aria-label', t.level);
@@ -1710,14 +1814,14 @@ let count = 0;
 
   levelSelect.onchange = () => {
     aiLevel = Number(levelSelect.value) || 4;
-    try { localStorage.setItem(levelKey, String(aiLevel)); } catch {}
+    savePrefs();
     evalResults = null;
     render();
   };
 
   evalStrengthSelect.onchange = () => {
     evalProfile = evalStrengthSelect.value || 'deep';
-    try { localStorage.setItem(evalProfileKey, evalProfile); } catch {}
+    savePrefs();
     if (showEval) render();
   };
 
@@ -1839,12 +1943,27 @@ let count = 0;
     pvpDialog.close();
   };
 
-  // Keyboard shortcuts: 1-7 to drop, arrows + Enter/Space, Ctrl/Cmd+Z undo
+  // Allow clicking backdrop outside dialogs to dismiss cleanly
+  for (const d of [modeDialog, studyDialog, shareDialog, ioDialog, qrDialog, pvpDialog, helpDialog]) {
+    if (!d) continue;
+    d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
+  }
+
+  // Keyboard shortcuts: Esc dismisses banner, ? opens Help, 1-7 drop, arrows + Enter/Space, Ctrl/Cmd+Z undo
   window.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape' && errorBanner && !errorBanner.hidden) {
+      errorBanner.hidden = true;
+      return;
+    }
     if (helpDialog.open || pvpDialog.open || modeDialog.open || shareDialog.open || ioDialog.open || qrDialog.open || studyDialog.open) return;
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
 
+    if (ev.key === '?' && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+      ev.preventDefault();
+      helpDialog.showModal();
+      return;
+    }
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') {
       if (mode === 'study' || mode === 'setup') return;
       ev.preventDefault();

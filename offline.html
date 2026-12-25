@@ -6,6 +6,9 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Connect Four — offline-ready 7×6 strategy game with superhuman Bitboard AI, live move evaluation, interactive move log, local 2P, and P2P online play with spectators.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Connect Four">
+  <meta property="og:description" content="Connect Four — offline-ready 7×6 strategy game with superhuman Bitboard AI, live move evaluation, interactive move log, local 2P, and P2P online play with spectators.">
   <title>Connect Four</title>
   <meta name="robots" content="noindex">
   <style>
@@ -16,12 +19,15 @@
   --btn: #e7e2d5;
   --btn-active: #dcd5c4;
   --ink: #2c2a26;
-  --muted: #6c655a;
+  --muted: #5d564c;
   --line: #d6cfc0;
   --accent: #38574a;
   --accent-ink: #ffffff;
   --red: #c93832;
+  --red-btn: #b82f29;
   --yellow: #d99d1c;
+  --radius: 12px;
+  --tap-min: 44px;
   --top-gap: 24px;
   background: var(--bg);
   color: var(--ink);
@@ -76,7 +82,7 @@ main {
 }
 
 .topbar button, .topbar select {
-  min-height: 36px;
+  min-height: var(--tap-min);
   padding: 4px 8px;
 }
 
@@ -152,8 +158,8 @@ main {
 }
 
 button, select, input, #offline {
-  min-width: 36px;
-  min-height: 38px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   font: inherit;
   border: 0;
   border-radius: 10px;
@@ -167,6 +173,16 @@ button, select, input, #offline {
   align-items: center;
   justify-content: center;
   gap: 4px;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+@media (hover: hover) {
+  button:hover:not(:disabled), select:hover:not(:disabled), #offline:hover {
+    filter: brightness(0.96);
+  }
+  .move-chip:hover:not(:disabled):not(.active) {
+    border-color: var(--accent);
+  }
 }
 
 select {
@@ -185,11 +201,16 @@ select {
 }
 
 #quickShareBtn {
-  min-width: 36px;
-  min-height: 36px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   padding: 0;
   border-radius: 10px;
   font-weight: 700;
+}
+
+#help {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
 }
 
 .pvp-badge {
@@ -307,8 +328,8 @@ button:disabled {
 
 .mini-pill {
   min-width: 0;
-  min-height: 24px;
-  padding: 2px 9px;
+  min-height: 28px;
+  padding: 2px 10px;
   font-size: 0.76rem;
   font-weight: 600;
   border-radius: 999px;
@@ -355,7 +376,7 @@ button:disabled {
 }
 
 .move-chip.is-yellow {
-  color: #8a6209;
+  color: #7b5604;
 }
 
 .move-chip.is-future {
@@ -383,9 +404,9 @@ button:disabled {
 .board-wrap {
   width: 100%;
   height: auto;
-  max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 188px) * 1.06));
+  max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 208px) * 1.02));
   max-height: 100%;
-  aspect-ratio: 700 / 690;
+  aspect-ratio: 700 / 714;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -453,7 +474,7 @@ button:disabled {
   min-width: 0;
   min-height: 46px;
   padding: 5px 2px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
 }
@@ -689,7 +710,7 @@ button:disabled {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
-.setup-actions button { min-height: 38px; font-size: 0.82rem; padding: 4px 6px; min-width: 0; }
+.setup-actions button { min-height: var(--tap-min); font-size: 0.82rem; padding: 4px 6px; min-width: 0; }
 
 .pill-btn {
   flex: 1 1 auto;
@@ -725,7 +746,7 @@ button:disabled {
 .study-controls button {
   flex-direction: column;
   gap: 1px;
-  min-height: 42px;
+  min-height: var(--tap-min);
   padding: 4px 2px;
   background: var(--bg);
   border: 1px solid var(--line);
@@ -780,7 +801,7 @@ button:disabled {
 }
 
 .danger-btn {
-  background: var(--red);
+  background: var(--red-btn);
   color: #ffffff;
   font-weight: 600;
 }
@@ -820,9 +841,9 @@ h3 { margin: 0.9rem 0 0.35rem; font-size: 0.96rem; }
 p { margin: 0.35rem 0; }
 
 .icon-close {
-  width: 38px;
-  height: 38px;
-  font-size: 1.3rem;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  font-size: 1.35rem;
   padding: 0;
 }
 
@@ -921,7 +942,7 @@ p { margin: 0.35rem 0; }
 }
 
 .export-pair-btns button {
-  min-height: 38px;
+  min-height: var(--tap-min);
   padding: 6px 10px;
   border: 0;
   border-radius: 0;
@@ -1042,7 +1063,7 @@ p { margin: 0.35rem 0; }
 
 .seg-btn {
   min-width: 0;
-  min-height: 36px;
+  min-height: var(--tap-min);
   padding: 4px 8px;
   font-size: 0.84rem;
   border-radius: 8px;
@@ -1135,6 +1156,40 @@ p { margin: 0.35rem 0; }
   gap: 8px;
 }
 
+/* Error recovery banner (hidden during normal play) */
+.error-banner {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom, 0px) + 10px);
+  transform: translateX(-50%);
+  width: min(94vw, 440px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: #fff8f7;
+  border: 1px solid #d9b0ab;
+  color: var(--ink);
+  font-size: 0.84rem;
+  box-shadow: 0 10px 26px rgba(34, 28, 18, 0.22);
+  z-index: 9998;
+}
+
+.error-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+.error-actions .mini-pill:not(.primary-btn) {
+  background: var(--btn);
+  color: var(--ink);
+}
+
 /* Top-layer anchored toast */
 .app-toast {
   position: fixed;
@@ -1157,6 +1212,12 @@ p { margin: 0.35rem 0; }
   text-align: center;
   pointer-events: none;
   z-index: 9999;
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.app-toast.is-hiding {
+  opacity: 0;
 }
 
 .app-toast.anchored {
@@ -1265,6 +1326,15 @@ pre {
 #versions [hidden] { display: none; }
 #versions :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 #pastVersions a:active { opacity: 0.72; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -1322,7 +1392,7 @@ pre {
 
     <section class="board-stage" dir="ltr" aria-label="Connect Four board">
       <div class="board-wrap">
-        <svg id="boardSvg" class="board-svg" viewBox="0 -30 700 690" role="img" aria-label="Connect Four board">
+        <svg id="boardSvg" class="board-svg" viewBox="0 -30 700 714" role="img" aria-label="Connect Four board">
           <defs>
             <radialGradient id="discRedGrad" cx="35%" cy="30%" r="70%">
               <stop offset="0%" stop-color="#f5756c"/>
@@ -1352,6 +1422,7 @@ pre {
           <rect x="2" y="62" width="696" height="596" rx="24" ry="24" fill="none" stroke="#366282" stroke-width="3" opacity="0.55" pointer-events="none"/>
           <g id="ringLayer"></g>
           <g id="overlayLayer"></g>
+          <g id="colLabelLayer" pointer-events="none"></g>
           <g id="hitLayer"></g>
         </svg>
       </div>
@@ -1688,9 +1759,17 @@ SOFTWARE.</pre></details>
     </footer>
   </dialog>
 
+  <div id="errorBanner" class="error-banner" role="alert" hidden>
+    <span id="errorBannerText" data-text="errorBannerText">Something went wrong. You can reload or reset saved settings.</span>
+    <div class="error-actions">
+      <button id="errorResetBtn" type="button" class="mini-pill" data-text="errorResetBtn">Reset settings</button>
+      <button id="errorReloadBtn" type="button" class="mini-pill primary-btn" data-text="errorReloadBtn">Reload</button>
+      <button id="errorDismissBtn" type="button" class="mini-pill" aria-label="Close">×</button>
+    </div>
+  </div>
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1862,7 +1941,11 @@ const messages = {
     "assistAccept": "Accept",
     "assistDecline": "Decline",
     "assistApproved": "Computer assist updated: {mode}",
-    "assistDeclined": "Assist change declined"
+    "assistDeclined": "Assist change declined",
+    "errorBannerText": "Something went wrong. You can reload or reset saved settings.",
+    "errorResetBtn": "Reset settings",
+    "errorReloadBtn": "Reload",
+    "errorDismiss": "Dismiss"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -2030,7 +2113,11 @@ const messages = {
     "assistAccept": "同意",
     "assistDecline": "拒絕",
     "assistApproved": "已套用電腦輔助：{mode}",
-    "assistDeclined": "已拒絕電腦輔助變更"
+    "assistDeclined": "已拒絕電腦輔助變更",
+    "errorBannerText": "發生未預期錯誤，你可以重新載入或重設已儲存的設定。",
+    "errorResetBtn": "重設設定",
+    "errorReloadBtn": "重新載入",
+    "errorDismiss": "關閉提示"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -2198,7 +2285,11 @@ const messages = {
     "assistAccept": "同意",
     "assistDecline": "拒绝",
     "assistApproved": "已应用电脑辅助：{mode}",
-    "assistDeclined": "已拒绝电脑辅助变更"
+    "assistDeclined": "已拒绝电脑辅助变更",
+    "errorBannerText": "发生意外错误，你可以重新加载或重置已保存的设置。",
+    "errorResetBtn": "重置设置",
+    "errorReloadBtn": "重新加载",
+    "errorDismiss": "关闭提示"
   },
   "ja": {
     "name": "日本語",
@@ -2366,7 +2457,11 @@ const messages = {
     "assistAccept": "承認",
     "assistDecline": "拒否",
     "assistApproved": "AIアシストを更新しました：{mode}",
-    "assistDeclined": "AIアシストの変更が拒否されました"
+    "assistDeclined": "AIアシストの変更が拒否されました",
+    "errorBannerText": "予期しないエラーが発生しました。再読み込みまたは設定のリセットができます。",
+    "errorResetBtn": "設定をリセット",
+    "errorReloadBtn": "再読み込み",
+    "errorDismiss": "閉じる"
   },
   "ko": {
     "name": "한국어",
@@ -2534,7 +2629,11 @@ const messages = {
     "assistAccept": "수락",
     "assistDecline": "거절",
     "assistApproved": "컴퓨터 보조가 변경되었습니다: {mode}",
-    "assistDeclined": "컴퓨터 보조 변경이 거절되었습니다"
+    "assistDeclined": "컴퓨터 보조 변경이 거절되었습니다",
+    "errorBannerText": "예기치 않은 오류가 발생했습니다. 새로고침하거나 저장된 설정을 초기화할 수 있습니다.",
+    "errorResetBtn": "설정 초기화",
+    "errorReloadBtn": "새로고침",
+    "errorDismiss": "닫기"
   },
   "es": {
     "name": "Español",
@@ -2702,7 +2801,11 @@ const messages = {
     "assistAccept": "Aceptar",
     "assistDecline": "Rechazar",
     "assistApproved": "Asistencia IA actualizada: {mode}",
-    "assistDeclined": "Cambio de asistencia rechazado"
+    "assistDeclined": "Cambio de asistencia rechazado",
+    "errorBannerText": "Algo salió mal. Puedes recargar o restablecer los ajustes guardados.",
+    "errorResetBtn": "Restablecer",
+    "errorReloadBtn": "Recargar",
+    "errorDismiss": "Cerrar"
   },
   "pt": {
     "name": "Português",
@@ -2870,7 +2973,11 @@ const messages = {
     "assistAccept": "Aceitar",
     "assistDecline": "Recusar",
     "assistApproved": "Assistência IA atualizada: {mode}",
-    "assistDeclined": "Alteração de assistência recusada"
+    "assistDeclined": "Alteração de assistência recusada",
+    "errorBannerText": "Algo deu errado. Você pode recarregar ou redefinir as configurações salvas.",
+    "errorResetBtn": "Redefinir",
+    "errorReloadBtn": "Recarregar",
+    "errorDismiss": "Fechar"
   },
   "fr": {
     "name": "Français",
@@ -3038,7 +3145,11 @@ const messages = {
     "assistAccept": "Accepter",
     "assistDecline": "Refuser",
     "assistApproved": "Aide IA mise à jour : {mode}",
-    "assistDeclined": "Changement d’aide IA refusé"
+    "assistDeclined": "Changement d’aide IA refusé",
+    "errorBannerText": "Une erreur est survenue. Vous pouvez recharger ou réinitialiser les réglages.",
+    "errorResetBtn": "Réinitialiser",
+    "errorReloadBtn": "Recharger",
+    "errorDismiss": "Fermer"
   },
   "de": {
     "name": "Deutsch",
@@ -3206,7 +3317,11 @@ const messages = {
     "assistAccept": "Annehmen",
     "assistDecline": "Ablehnen",
     "assistApproved": "KI-Hilfe aktualisiert: {mode}",
-    "assistDeclined": "Änderung der KI-Hilfe abgelehnt"
+    "assistDeclined": "Änderung der KI-Hilfe abgelehnt",
+    "errorBannerText": "Ein Fehler ist aufgetreten. Du kannst neu laden oder die Einstellungen zurücksetzen.",
+    "errorResetBtn": "Zurücksetzen",
+    "errorReloadBtn": "Neu laden",
+    "errorDismiss": "Schließen"
   },
   "it": {
     "name": "Italiano",
@@ -3374,7 +3489,11 @@ const messages = {
     "assistAccept": "Accetta",
     "assistDecline": "Rifiuta",
     "assistApproved": "Assistenza IA aggiornata: {mode}",
-    "assistDeclined": "Modifica assistenza rifiutata"
+    "assistDeclined": "Modifica assistenza rifiutata",
+    "errorBannerText": "Si è verificato un errore. Puoi ricaricare o reimpostare le preferenze salvate.",
+    "errorResetBtn": "Reimposta",
+    "errorReloadBtn": "Ricarica",
+    "errorDismiss": "Chiudi"
   },
   "ru": {
     "name": "Русский",
@@ -3542,7 +3661,11 @@ const messages = {
     "assistAccept": "Принять",
     "assistDecline": "Отклонить",
     "assistApproved": "Помощь ИИ обновлена: {mode}",
-    "assistDeclined": "Изменение помощи ИИ отклонено"
+    "assistDeclined": "Изменение помощи ИИ отклонено",
+    "errorBannerText": "Произошла ошибка. Вы можете перезагрузить страницу или сбросить настройки.",
+    "errorResetBtn": "Сбросить",
+    "errorReloadBtn": "Перезагрузить",
+    "errorDismiss": "Закрыть"
   },
   "tr": {
     "name": "Türkçe",
@@ -3710,7 +3833,11 @@ const messages = {
     "assistAccept": "Kabul et",
     "assistDecline": "Reddet",
     "assistApproved": "Yapay zeka desteği güncellendi: {mode}",
-    "assistDeclined": "Destek değişikliği reddedildi"
+    "assistDeclined": "Destek değişikliği reddedildi",
+    "errorBannerText": "Bir sorun oluştu. Sayfayı yenileyebilir veya kayıtlı ayarları sıfırlayabilirsiniz.",
+    "errorResetBtn": "Ayarları sıfırla",
+    "errorReloadBtn": "Yenile",
+    "errorDismiss": "Kapat"
   },
   "ar": {
     "name": "العربية",
@@ -3878,7 +4005,11 @@ const messages = {
     "assistAccept": "قبول",
     "assistDecline": "رفض",
     "assistApproved": "تم تحديث مساعدة الذكاء الاصطناعي: {mode}",
-    "assistDeclined": "تم رفض تغيير المساعدة"
+    "assistDeclined": "تم رفض تغيير المساعدة",
+    "errorBannerText": "حدث خطأ غير متوقع. يمكنك إعادة التحميل أو إعادة ضبط الإعدادات المحفوظة.",
+    "errorResetBtn": "إعادة الضبط",
+    "errorReloadBtn": "إعادة التحميل",
+    "errorDismiss": "إغلاق"
   },
   "hi": {
     "name": "हिन्दी",
@@ -4046,7 +4177,11 @@ const messages = {
     "assistAccept": "स्वीकार करें",
     "assistDecline": "अस्वीकार करें",
     "assistApproved": "कंप्यूटर सहायता अपडेट हुई: {mode}",
-    "assistDeclined": "सहायता बदलाव अस्वीकार किया गया"
+    "assistDeclined": "सहायता बदलाव अस्वीकार किया गया",
+    "errorBannerText": "कोई अनपेक्षित त्रुटि हुई। आप पृष्ठ पुनः लोड या सहेजी गई सेटिंग्स रीसेट कर सकते हैं।",
+    "errorResetBtn": "सेटिंग्स रीसेट",
+    "errorReloadBtn": "पुनः लोड",
+    "errorDismiss": "बंद करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -4214,7 +4349,11 @@ const messages = {
     "assistAccept": "গ্রহণ করুন",
     "assistDecline": "প্রত্যাখ্যান",
     "assistApproved": "কম্পিউটার সহায়তা আপডেট হয়েছে: {mode}",
-    "assistDeclined": "সহায়তা পরিবর্তন প্রত্যাখ্যাত হয়েছে"
+    "assistDeclined": "সহায়তা পরিবর্তন প্রত্যাখ্যাত হয়েছে",
+    "errorBannerText": "একটি অপ্রত্যাশিত ত্রুটি ঘটেছে। আপনি পুনরায় লোড বা সংরক্ষিত সেটিংস রিসেট করতে পারেন।",
+    "errorResetBtn": "রিসেট করুন",
+    "errorReloadBtn": "পুনরায় লোড",
+    "errorDismiss": "বন্ধ করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -4382,7 +4521,11 @@ const messages = {
     "assistAccept": "Setuju",
     "assistDecline": "Tolak",
     "assistApproved": "Bantuan komputer diperbarui: {mode}",
-    "assistDeclined": "Perubahan bantuan ditolak"
+    "assistDeclined": "Perubahan bantuan ditolak",
+    "errorBannerText": "Terjadi kesalahan. Anda dapat memuat ulang atau mereset pengaturan tersimpan.",
+    "errorResetBtn": "Reset pengaturan",
+    "errorReloadBtn": "Muat ulang",
+    "errorDismiss": "Tutup"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -4550,7 +4693,11 @@ const messages = {
     "assistAccept": "Đồng ý",
     "assistDecline": "Từ chối",
     "assistApproved": "Đã cập nhật hỗ trợ máy tính: {mode}",
-    "assistDeclined": "Đã từ chối thay đổi hỗ trợ"
+    "assistDeclined": "Đã từ chối thay đổi hỗ trợ",
+    "errorBannerText": "Đã xảy ra lỗi. Bạn có thể tải lại hoặc đặt lại cài đặt đã lưu.",
+    "errorResetBtn": "Đặt lại",
+    "errorReloadBtn": "Tải lại",
+    "errorDismiss": "Đóng"
   },
   "th": {
     "name": "ไทย",
@@ -4718,7 +4865,11 @@ const messages = {
     "assistAccept": "ยอมรับ",
     "assistDecline": "ปฏิเสธ",
     "assistApproved": "อัปเดตตัวช่วยคอมพิวเตอร์แล้ว: {mode}",
-    "assistDeclined": "ปฏิเสธการเปลี่ยนตัวช่วยคอมพิวเตอร์"
+    "assistDeclined": "ปฏิเสธการเปลี่ยนตัวช่วยคอมพิวเตอร์",
+    "errorBannerText": "เกิดข้อผิดพลาด คุณสามารถโหลดใหม่หรือรีเซ็ตการตั้งค่าที่บันทึกไว้ได้",
+    "errorResetBtn": "รีเซ็ตการตั้งค่า",
+    "errorReloadBtn": "โหลดใหม่",
+    "errorDismiss": "ปิด"
   }
 };
 
@@ -8235,6 +8386,8 @@ let count = 0;
 
   // Language & webapp-kit setup
   const storageKey = 'connect-four.language';
+  const prefsKey = 'connect-four.prefs';
+  const PREFS_SCHEMA = 1;
   const levelKey = 'connect-four.aiLevel';
   const evalProfileKey = 'connect-four.evalProfile';
   const language = el('language');
@@ -8247,7 +8400,46 @@ let count = 0;
   const ioDialog = el('ioDialog');
   const qrDialog = el('qrDialog');
   const pvpDialog = el('pvpDialog');
+  const errorBanner = el('errorBanner');
   const appToast = el('appToast');
+
+  function safeReload() {
+    try { history.go(0); } catch {
+      try { location.assign(location.href); } catch {}
+    }
+  }
+
+  function showErrorBanner() {
+    if (errorBanner) errorBanner.hidden = false;
+  }
+
+  function isBenignGlobalError(msg) {
+    const text = String(msg || '');
+    return /ResizeObserver loop|Script error\.?$/i.test(text);
+  }
+
+  window.addEventListener('error', ev => {
+    if (isBenignGlobalError(ev?.message)) return;
+    showErrorBanner();
+  });
+  window.addEventListener('unhandledrejection', ev => {
+    const reason = ev?.reason;
+    const text = reason && typeof reason === 'object' ? reason.message : String(reason || '');
+    if (isBenignGlobalError(text)) return;
+    showErrorBanner();
+  });
+
+  if (el('errorResetBtn')) {
+    el('errorResetBtn').onclick = () => {
+      try { localStorage.removeItem(prefsKey); } catch {}
+      try { localStorage.removeItem(storageKey); } catch {}
+      try { localStorage.removeItem(levelKey); } catch {}
+      try { localStorage.removeItem(evalProfileKey); } catch {}
+      safeReload();
+    };
+  }
+  if (el('errorReloadBtn')) el('errorReloadBtn').onclick = safeReload;
+  if (el('errorDismissBtn')) el('errorDismissBtn').onclick = () => { if (errorBanner) errorBanner.hidden = true; };
 
   let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
   try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
@@ -8262,16 +8454,50 @@ let count = 0;
     return messages[currentLang()]?.[key] || messages.en[key] || key;
   }
 
+  function loadPrefs() {
+    const defaults = { schemaVersion: PREFS_SCHEMA, aiLevel: 4, evalProfile: 'deep' };
+    try {
+      const raw = localStorage.getItem(prefsKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && parsed.schemaVersion === PREFS_SCHEMA) {
+          const lv = Number(parsed.aiLevel);
+          const prof = parsed.evalProfile;
+          return {
+            schemaVersion: PREFS_SCHEMA,
+            aiLevel: Number.isInteger(lv) && lv >= 1 && lv <= 6 ? lv : defaults.aiLevel,
+            evalProfile: (prof === 'fast' || prof === 'deep' || prof === 'ultra') ? prof : defaults.evalProfile
+          };
+        }
+      }
+    } catch { /* Corrupt JSON or restricted storage falls back cleanly. */ }
+    // Migrate legacy individual keys if present.
+    try {
+      const legacyLv = Number(localStorage.getItem(levelKey));
+      if (Number.isInteger(legacyLv) && legacyLv >= 1 && legacyLv <= 6) defaults.aiLevel = legacyLv;
+    } catch {}
+    try {
+      const legacyProf = localStorage.getItem(evalProfileKey);
+      if (legacyProf === 'fast' || legacyProf === 'deep' || legacyProf === 'ultra') defaults.evalProfile = legacyProf;
+    } catch {}
+    return defaults;
+  }
+
+  function savePrefs() {
+    try {
+      localStorage.setItem(prefsKey, JSON.stringify({
+        schemaVersion: PREFS_SCHEMA,
+        aiLevel,
+        evalProfile
+      }));
+    } catch {}
+  }
+
   // App state
   let mode = 'ai'; // 'ai' | 'local' | 'online' | 'study' | 'setup'
-  let aiLevel = 4;
-  let evalProfile = 'deep'; // 'fast' | 'deep' | 'ultra'
-  try {
-    const savedLv = Number(localStorage.getItem(levelKey));
-    if (savedLv >= 1 && savedLv <= 6) aiLevel = savedLv;
-    const savedProf = localStorage.getItem(evalProfileKey);
-    if (savedProf === 'fast' || savedProf === 'deep' || savedProf === 'ultra') evalProfile = savedProf;
-  } catch {}
+  const prefs = loadPrefs();
+  let aiLevel = prefs.aiLevel;
+  let evalProfile = prefs.evalProfile; // 'fast' | 'deep' | 'ultra'
   levelSelect.value = String(aiLevel);
   evalStrengthSelect.value = evalProfile;
 
@@ -8287,6 +8513,9 @@ let count = 0;
   let lastDropDurMs = 0;
 
   function dropDurationMs(row) {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
+    } catch {}
     return Math.round(150 + Math.max(0, row) * 32);
   }
   let pausedForReview = false; // true when user clicked a past ply or undid onto AI's turn
@@ -8355,11 +8584,14 @@ let count = 0;
     if (el('pvpActiveAssistSelect')) el('pvpActiveAssistSelect').value = assistMode;
   }
 
-  // Anchored top-layer toast
+  // Anchored top-layer toast (1.8s total with smooth fade-out, zero layout shift)
   let toastTimer = null;
+  let toastFadeTimer = null;
   function showToast(msg, anchorEl) {
     if (!appToast || !msg) return;
     if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    if (toastFadeTimer) { clearTimeout(toastFadeTimer); toastFadeTimer = null; }
+    appToast.classList.remove('is-hiding');
     appToast.textContent = msg;
     appToast.classList.remove('anchored');
     appToast.style.left = '';
@@ -8390,24 +8622,44 @@ let count = 0;
       }
     }
 
+    toastFadeTimer = setTimeout(() => {
+      toastFadeTimer = null;
+      appToast.classList.add('is-hiding');
+    }, 1620);
     toastTimer = setTimeout(() => {
       toastTimer = null;
       try {
         if (appToast.hidePopover && appToast.matches(':popover-open')) appToast.hidePopover();
       } catch {}
-      appToast.classList.remove('is-open');
-    }, 2000);
+      appToast.classList.remove('is-open', 'is-hiding');
+    }, 1800);
   }
 
-  // Build static SVG mask holes & rim circles once
+  // Build static SVG mask holes, rim circles, and subtle A-G column labels once
   const maskHoles = el('maskHoles');
   const ringLayer = el('ringLayer');
+  const colLabelLayer = el('colLabelLayer');
   const hitLayer = el('hitLayer');
   const discLayer = el('discLayer');
   const overlayLayer = el('overlayLayer');
   const hoverLayer = el('hoverLayer');
   const ghostLayer = el('ghostLayer');
   const evalLayer = el('evalLayer');
+
+  for (let c = 0; c < E.COLS; c++) {
+    if (!colLabelLayer) break;
+    const lbl = svgEl('text', {
+      x: c * 100 + 50,
+      y: 679,
+      'text-anchor': 'middle',
+      fill: '#5d564c',
+      'font-size': 18,
+      'font-weight': 700,
+      'font-family': 'system-ui, -apple-system, sans-serif'
+    });
+    lbl.textContent = COL_LETTERS[c];
+    colLabelLayer.appendChild(lbl);
+  }
 
   for (let r = 0; r < E.ROWS; r++) {
     for (let c = 0; c < E.COLS; c++) {
@@ -9131,7 +9383,9 @@ let count = 0;
         try {
           await navigator.share(data);
           return;
-        } catch {}
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
       }
     }
     if (blob) {
@@ -9759,6 +10013,7 @@ let count = 0;
     language.value = choice || 'auto';
     for (const id of ['language', 'help', 'close']) el(id).setAttribute('aria-label', t[id]);
     el('pvpClose').setAttribute('aria-label', t.close);
+    if (el('errorDismissBtn')) el('errorDismissBtn').setAttribute('aria-label', t.errorDismiss || t.close);
     el('quickShareBtn').setAttribute('aria-label', t.share);
     el('quickShareBtn').setAttribute('title', t.share);
     levelSelect.setAttribute('aria-label', t.level);
@@ -9923,14 +10178,14 @@ let count = 0;
 
   levelSelect.onchange = () => {
     aiLevel = Number(levelSelect.value) || 4;
-    try { localStorage.setItem(levelKey, String(aiLevel)); } catch {}
+    savePrefs();
     evalResults = null;
     render();
   };
 
   evalStrengthSelect.onchange = () => {
     evalProfile = evalStrengthSelect.value || 'deep';
-    try { localStorage.setItem(evalProfileKey, evalProfile); } catch {}
+    savePrefs();
     if (showEval) render();
   };
 
@@ -10052,12 +10307,27 @@ let count = 0;
     pvpDialog.close();
   };
 
-  // Keyboard shortcuts: 1-7 to drop, arrows + Enter/Space, Ctrl/Cmd+Z undo
+  // Allow clicking backdrop outside dialogs to dismiss cleanly
+  for (const d of [modeDialog, studyDialog, shareDialog, ioDialog, qrDialog, pvpDialog, helpDialog]) {
+    if (!d) continue;
+    d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
+  }
+
+  // Keyboard shortcuts: Esc dismisses banner, ? opens Help, 1-7 drop, arrows + Enter/Space, Ctrl/Cmd+Z undo
   window.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape' && errorBanner && !errorBanner.hidden) {
+      errorBanner.hidden = true;
+      return;
+    }
     if (helpDialog.open || pvpDialog.open || modeDialog.open || shareDialog.open || ioDialog.open || qrDialog.open || studyDialog.open) return;
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
 
+    if (ev.key === '?' && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+      ev.preventDefault();
+      helpDialog.showModal();
+      return;
+    }
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') {
       if (mode === 'study' || mode === 'setup') return;
       ev.preventDefault();

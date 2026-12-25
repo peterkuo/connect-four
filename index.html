@@ -6,6 +6,9 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Connect Four — offline-ready 7×6 strategy game with superhuman Bitboard AI, live move evaluation, interactive move log, local 2P, and P2P online play with spectators.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Connect Four">
+  <meta property="og:description" content="Connect Four — offline-ready 7×6 strategy game with superhuman Bitboard AI, live move evaluation, interactive move log, local 2P, and P2P online play with spectators.">
   <title>Connect Four</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
@@ -80,7 +83,7 @@
 
     <section class="board-stage" dir="ltr" aria-label="Connect Four board">
       <div class="board-wrap">
-        <svg id="boardSvg" class="board-svg" viewBox="0 -30 700 690" role="img" aria-label="Connect Four board">
+        <svg id="boardSvg" class="board-svg" viewBox="0 -30 700 714" role="img" aria-label="Connect Four board">
           <defs>
             <radialGradient id="discRedGrad" cx="35%" cy="30%" r="70%">
               <stop offset="0%" stop-color="#f5756c"/>
@@ -110,6 +113,7 @@
           <rect x="2" y="62" width="696" height="596" rx="24" ry="24" fill="none" stroke="#366282" stroke-width="3" opacity="0.55" pointer-events="none"/>
           <g id="ringLayer"></g>
           <g id="overlayLayer"></g>
+          <g id="colLabelLayer" pointer-events="none"></g>
           <g id="hitLayer"></g>
         </svg>
       </div>
@@ -446,6 +450,14 @@
     </footer>
   </dialog>
 
+  <div id="errorBanner" class="error-banner" role="alert" hidden>
+    <span id="errorBannerText" data-text="errorBannerText">Something went wrong. You can reload or reset saved settings.</span>
+    <div class="error-actions">
+      <button id="errorResetBtn" type="button" class="mini-pill" data-text="errorResetBtn">Reset settings</button>
+      <button id="errorReloadBtn" type="button" class="mini-pill primary-btn" data-text="errorReloadBtn">Reload</button>
+      <button id="errorDismissBtn" type="button" class="mini-pill" aria-label="Close">×</button>
+    </div>
+  </div>
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 </body>
 </html>

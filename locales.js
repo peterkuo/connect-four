@@ -167,7 +167,11 @@ const messages = {
     "assistAccept": "Accept",
     "assistDecline": "Decline",
     "assistApproved": "Computer assist updated: {mode}",
-    "assistDeclined": "Assist change declined"
+    "assistDeclined": "Assist change declined",
+    "errorBannerText": "Something went wrong. You can reload or reset saved settings.",
+    "errorResetBtn": "Reset settings",
+    "errorReloadBtn": "Reload",
+    "errorDismiss": "Dismiss"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -335,7 +339,11 @@ const messages = {
     "assistAccept": "同意",
     "assistDecline": "拒絕",
     "assistApproved": "已套用電腦輔助：{mode}",
-    "assistDeclined": "已拒絕電腦輔助變更"
+    "assistDeclined": "已拒絕電腦輔助變更",
+    "errorBannerText": "發生未預期錯誤，你可以重新載入或重設已儲存的設定。",
+    "errorResetBtn": "重設設定",
+    "errorReloadBtn": "重新載入",
+    "errorDismiss": "關閉提示"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -503,7 +511,11 @@ const messages = {
     "assistAccept": "同意",
     "assistDecline": "拒绝",
     "assistApproved": "已应用电脑辅助：{mode}",
-    "assistDeclined": "已拒绝电脑辅助变更"
+    "assistDeclined": "已拒绝电脑辅助变更",
+    "errorBannerText": "发生意外错误，你可以重新加载或重置已保存的设置。",
+    "errorResetBtn": "重置设置",
+    "errorReloadBtn": "重新加载",
+    "errorDismiss": "关闭提示"
   },
   "ja": {
     "name": "日本語",
@@ -671,7 +683,11 @@ const messages = {
     "assistAccept": "承認",
     "assistDecline": "拒否",
     "assistApproved": "AIアシストを更新しました：{mode}",
-    "assistDeclined": "AIアシストの変更が拒否されました"
+    "assistDeclined": "AIアシストの変更が拒否されました",
+    "errorBannerText": "予期しないエラーが発生しました。再読み込みまたは設定のリセットができます。",
+    "errorResetBtn": "設定をリセット",
+    "errorReloadBtn": "再読み込み",
+    "errorDismiss": "閉じる"
   },
   "ko": {
     "name": "한국어",
@@ -839,7 +855,11 @@ const messages = {
     "assistAccept": "수락",
     "assistDecline": "거절",
     "assistApproved": "컴퓨터 보조가 변경되었습니다: {mode}",
-    "assistDeclined": "컴퓨터 보조 변경이 거절되었습니다"
+    "assistDeclined": "컴퓨터 보조 변경이 거절되었습니다",
+    "errorBannerText": "예기치 않은 오류가 발생했습니다. 새로고침하거나 저장된 설정을 초기화할 수 있습니다.",
+    "errorResetBtn": "설정 초기화",
+    "errorReloadBtn": "새로고침",
+    "errorDismiss": "닫기"
   },
   "es": {
     "name": "Español",
@@ -1007,7 +1027,11 @@ const messages = {
     "assistAccept": "Aceptar",
     "assistDecline": "Rechazar",
     "assistApproved": "Asistencia IA actualizada: {mode}",
-    "assistDeclined": "Cambio de asistencia rechazado"
+    "assistDeclined": "Cambio de asistencia rechazado",
+    "errorBannerText": "Algo salió mal. Puedes recargar o restablecer los ajustes guardados.",
+    "errorResetBtn": "Restablecer",
+    "errorReloadBtn": "Recargar",
+    "errorDismiss": "Cerrar"
   },
   "pt": {
     "name": "Português",
@@ -1175,7 +1199,11 @@ const messages = {
     "assistAccept": "Aceitar",
     "assistDecline": "Recusar",
     "assistApproved": "Assistência IA atualizada: {mode}",
-    "assistDeclined": "Alteração de assistência recusada"
+    "assistDeclined": "Alteração de assistência recusada",
+    "errorBannerText": "Algo deu errado. Você pode recarregar ou redefinir as configurações salvas.",
+    "errorResetBtn": "Redefinir",
+    "errorReloadBtn": "Recarregar",
+    "errorDismiss": "Fechar"
   },
   "fr": {
     "name": "Français",
@@ -1343,7 +1371,11 @@ const messages = {
     "assistAccept": "Accepter",
     "assistDecline": "Refuser",
     "assistApproved": "Aide IA mise à jour : {mode}",
-    "assistDeclined": "Changement d’aide IA refusé"
+    "assistDeclined": "Changement d’aide IA refusé",
+    "errorBannerText": "Une erreur est survenue. Vous pouvez recharger ou réinitialiser les réglages.",
+    "errorResetBtn": "Réinitialiser",
+    "errorReloadBtn": "Recharger",
+    "errorDismiss": "Fermer"
   },
   "de": {
     "name": "Deutsch",
@@ -1511,7 +1543,11 @@ const messages = {
     "assistAccept": "Annehmen",
     "assistDecline": "Ablehnen",
     "assistApproved": "KI-Hilfe aktualisiert: {mode}",
-    "assistDeclined": "Änderung der KI-Hilfe abgelehnt"
+    "assistDeclined": "Änderung der KI-Hilfe abgelehnt",
+    "errorBannerText": "Ein Fehler ist aufgetreten. Du kannst neu laden oder die Einstellungen zurücksetzen.",
+    "errorResetBtn": "Zurücksetzen",
+    "errorReloadBtn": "Neu laden",
+    "errorDismiss": "Schließen"
   },
   "it": {
     "name": "Italiano",
@@ -1679,7 +1715,11 @@ const messages = {
     "assistAccept": "Accetta",
     "assistDecline": "Rifiuta",
     "assistApproved": "Assistenza IA aggiornata: {mode}",
-    "assistDeclined": "Modifica assistenza rifiutata"
+    "assistDeclined": "Modifica assistenza rifiutata",
+    "errorBannerText": "Si è verificato un errore. Puoi ricaricare o reimpostare le preferenze salvate.",
+    "errorResetBtn": "Reimposta",
+    "errorReloadBtn": "Ricarica",
+    "errorDismiss": "Chiudi"
   },
   "ru": {
     "name": "Русский",
@@ -1847,7 +1887,11 @@ const messages = {
     "assistAccept": "Принять",
     "assistDecline": "Отклонить",
     "assistApproved": "Помощь ИИ обновлена: {mode}",
-    "assistDeclined": "Изменение помощи ИИ отклонено"
+    "assistDeclined": "Изменение помощи ИИ отклонено",
+    "errorBannerText": "Произошла ошибка. Вы можете перезагрузить страницу или сбросить настройки.",
+    "errorResetBtn": "Сбросить",
+    "errorReloadBtn": "Перезагрузить",
+    "errorDismiss": "Закрыть"
   },
   "tr": {
     "name": "Türkçe",
@@ -2015,7 +2059,11 @@ const messages = {
     "assistAccept": "Kabul et",
     "assistDecline": "Reddet",
     "assistApproved": "Yapay zeka desteği güncellendi: {mode}",
-    "assistDeclined": "Destek değişikliği reddedildi"
+    "assistDeclined": "Destek değişikliği reddedildi",
+    "errorBannerText": "Bir sorun oluştu. Sayfayı yenileyebilir veya kayıtlı ayarları sıfırlayabilirsiniz.",
+    "errorResetBtn": "Ayarları sıfırla",
+    "errorReloadBtn": "Yenile",
+    "errorDismiss": "Kapat"
   },
   "ar": {
     "name": "العربية",
@@ -2183,7 +2231,11 @@ const messages = {
     "assistAccept": "قبول",
     "assistDecline": "رفض",
     "assistApproved": "تم تحديث مساعدة الذكاء الاصطناعي: {mode}",
-    "assistDeclined": "تم رفض تغيير المساعدة"
+    "assistDeclined": "تم رفض تغيير المساعدة",
+    "errorBannerText": "حدث خطأ غير متوقع. يمكنك إعادة التحميل أو إعادة ضبط الإعدادات المحفوظة.",
+    "errorResetBtn": "إعادة الضبط",
+    "errorReloadBtn": "إعادة التحميل",
+    "errorDismiss": "إغلاق"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2351,7 +2403,11 @@ const messages = {
     "assistAccept": "स्वीकार करें",
     "assistDecline": "अस्वीकार करें",
     "assistApproved": "कंप्यूटर सहायता अपडेट हुई: {mode}",
-    "assistDeclined": "सहायता बदलाव अस्वीकार किया गया"
+    "assistDeclined": "सहायता बदलाव अस्वीकार किया गया",
+    "errorBannerText": "कोई अनपेक्षित त्रुटि हुई। आप पृष्ठ पुनः लोड या सहेजी गई सेटिंग्स रीसेट कर सकते हैं।",
+    "errorResetBtn": "सेटिंग्स रीसेट",
+    "errorReloadBtn": "पुनः लोड",
+    "errorDismiss": "बंद करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -2519,7 +2575,11 @@ const messages = {
     "assistAccept": "গ্রহণ করুন",
     "assistDecline": "প্রত্যাখ্যান",
     "assistApproved": "কম্পিউটার সহায়তা আপডেট হয়েছে: {mode}",
-    "assistDeclined": "সহায়তা পরিবর্তন প্রত্যাখ্যাত হয়েছে"
+    "assistDeclined": "সহায়তা পরিবর্তন প্রত্যাখ্যাত হয়েছে",
+    "errorBannerText": "একটি অপ্রত্যাশিত ত্রুটি ঘটেছে। আপনি পুনরায় লোড বা সংরক্ষিত সেটিংস রিসেট করতে পারেন।",
+    "errorResetBtn": "রিসেট করুন",
+    "errorReloadBtn": "পুনরায় লোড",
+    "errorDismiss": "বন্ধ করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -2687,7 +2747,11 @@ const messages = {
     "assistAccept": "Setuju",
     "assistDecline": "Tolak",
     "assistApproved": "Bantuan komputer diperbarui: {mode}",
-    "assistDeclined": "Perubahan bantuan ditolak"
+    "assistDeclined": "Perubahan bantuan ditolak",
+    "errorBannerText": "Terjadi kesalahan. Anda dapat memuat ulang atau mereset pengaturan tersimpan.",
+    "errorResetBtn": "Reset pengaturan",
+    "errorReloadBtn": "Muat ulang",
+    "errorDismiss": "Tutup"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -2855,7 +2919,11 @@ const messages = {
     "assistAccept": "Đồng ý",
     "assistDecline": "Từ chối",
     "assistApproved": "Đã cập nhật hỗ trợ máy tính: {mode}",
-    "assistDeclined": "Đã từ chối thay đổi hỗ trợ"
+    "assistDeclined": "Đã từ chối thay đổi hỗ trợ",
+    "errorBannerText": "Đã xảy ra lỗi. Bạn có thể tải lại hoặc đặt lại cài đặt đã lưu.",
+    "errorResetBtn": "Đặt lại",
+    "errorReloadBtn": "Tải lại",
+    "errorDismiss": "Đóng"
   },
   "th": {
     "name": "ไทย",
@@ -3023,7 +3091,11 @@ const messages = {
     "assistAccept": "ยอมรับ",
     "assistDecline": "ปฏิเสธ",
     "assistApproved": "อัปเดตตัวช่วยคอมพิวเตอร์แล้ว: {mode}",
-    "assistDeclined": "ปฏิเสธการเปลี่ยนตัวช่วยคอมพิวเตอร์"
+    "assistDeclined": "ปฏิเสธการเปลี่ยนตัวช่วยคอมพิวเตอร์",
+    "errorBannerText": "เกิดข้อผิดพลาด คุณสามารถโหลดใหม่หรือรีเซ็ตการตั้งค่าที่บันทึกไว้ได้",
+    "errorResetBtn": "รีเซ็ตการตั้งค่า",
+    "errorReloadBtn": "โหลดใหม่",
+    "errorDismiss": "ปิด"
   }
 };
 

@@ -1,21 +1,38 @@
 # 專案交接｜connect-four（四子棋）
 
-> 家族共通規則與踩坑請見 [KNOWLEDGE-TWO-PLAYER.md](../../webapp-kit/docs/KNOWLEDGE-TWO-PLAYER.md) 與 [TWO-PLAYER-GAME-SPEC.md](../../webapp-kit/docs/TWO-PLAYER-GAME-SPEC.md)。
+> 家族共通規則與踩坑請見 [KNOWLEDGE-TWO-PLAYER.md](../../webapp-kit/docs/KNOWLEDGE-TWO-PLAYER.md) 與 [TWO-PLAYER-GAME-SPEC.md](../../webapp-kit/docs/TWO-PLAYER-GAME-SPEC.md)。專案專屬知識庫見 [KNOWLEDGE.md](KNOWLEDGE.md)（四層結構）。
 
-## 目前狀態（v001）
-- **授權**：MIT（純 JS 49-bit 雙 32-bit Bitboard 引擎，單一輕量版即達人類天花板／精確殘局解，免另出大師版）。
-- **正式站**：`https://peterkuo.github.io/connect-four/`（Repo：`peterkuo/connect-four`）。
-- **核心功能**：7×6 標準重力四子棋、L1–L6 校準 AI（PVS + 262K 置換表 + 非必敗剪枝，開局深度 15、中局深度 22、殘局 17 步精確秒解）、三檔漸進評估（依 `opponentLevel` 換算勝率）、名局打譜（`classics.js`）、擺殘局、棋譜匯出入、獨立分享／QR、線上 P2P＋觀戰、單檔離線 `offline.html`（`Ctrl+S`）。
+## 目前狀態（v002）
+- **授權**：MIT（純 JS 49-bit 雙 32-bit Bitboard 引擎，單一輕量版即達人類天花板／精確殘局解，免另分 `connect-four-master`）。
+- **正式站**：`https://peterkuo.github.io/connect-four/`（Repo：`peterkuo/connect-four`，分支 `main`）。
+- **歷史版本**：已封存 `v001`（`history/v001.html` 與 `history/index.json`，自 commit `1c8acbd687d2a897946d9a69206f4cd38bfcaa5b`）。
+- **核心功能**：7×6 標準重力四子棋、L1–L6 校準 AI（PVS + 262K 置換表 + 非必敗剪枝，開局深度 15、中局深度 22、殘局 17 步精確秒解）、三檔漸進評估（依 `opponentLevel` 換算勝率）、名局打譜（`classics.js`）、擺殘局、棋譜匯出入（`#ioDialog`）、獨立分享／QR（R053：`#quickShareBtn` 置於主頁右上角）、線上 P2P＋觀戰、單檔離線 `offline.html`（`Ctrl+S` / `⌘S`）。
+
+## R2 規範升級（`d6540e5`）與 UI 打磨重點（v001 → v002）
+- **四層知識庫與 AGENTS**：`docs/KNOWLEDGE.md` 升級為四層結構（保留憲法原則、補上給人看的技術真相與踩坑解法）；`AGENTS.md` 對齊四層閱讀與 `收尾` SOP。
+- **防禦性前端**：
+  - `connect-four.prefs` 改採 `{ schemaVersion: 1, aiLevel, evalProfile }` JSON，所有 `localStorage.getItem/setItem/removeItem(...)` 皆包 `try/catch`、損毀 JSON 安全降級且自動遷移舊鍵（維持 `history.mjs` 隔離正則相容）。
+  - 新增全域 `error` / `unhandledrejection` 逃生出口 `#errorBanner`（含「重設設定」「重新載入」「關閉提示」，採 `history.go(0)` 以符合 `verify.mjs` 禁用 `location.reload` 之離線規定）。
+  - 確認零外部執行期 CDN 依賴（Zero CDN Drift）。
+- **系列一致性、無障礙與 UI 打磨**：
+  - 補齊 Open Graph（`og:type`、`og:title`、`og:description`）與對齊 `manifest.webmanifest` 主題色（`#f4f1e8`）。
+  - 共用 CSS Tokens 補齊 `--radius: 12px`、`--tap-min: 44px`；頂欄控制項、彈窗關閉鍵、打譜／擺殘局／分享配對／分頁鍵提升至 `≥ 44px`。
+  - 修正 WCAG AA 對比：`--muted` 由 `#6c655a` 調深為 `#5d564c`（`--btn` 上 `5.60:1`、`--bg` 上 `6.41:1`），`.danger-btn` 改 `--red-btn: #b82f29`（`> 5.9:1`），`.move-chip.is-yellow` 改 `#7b5604`（`6.28:1`）。
+  - 補齊 `@media (prefers-reduced-motion: reduce)` 並在 JS `dropDurationMs` 同步停用等待延遲；`@media (hover: hover)` 避免觸控黏著 hover。
+  - Toast 改為 1.8 秒自動淡出（零版面擠動）；補齊 `?` 快捷鍵開說明、`Esc` 關閉錯誤提示、點擊彈窗背景關閉；棋盤下緣新增低調 `A`–`G` 欄座標（維持 `r=40` 1:1 懸停落子對齊）。
+  - 修復 `handleShareBoardPng` 在使用者取消原生分享（`AbortError`）後誤存 PNG 與覆蓋剪貼簿之問題。
+  - 18 語系補齊錯誤提示 4 鍵（現行每語系 **170 鍵**，先前文件誤記為 105）。
+- **GitHub Actions CI**：新增 `.github/workflows/verify.yml` 與 `tools/smoke.mjs`（靜態／離線／單元測試＋Playwright 桌面/手機煙霧測試＋Pages 部署後檢查）。
 
 ## 檔案分工
-- `engine.js`：7×6 重力盤面、4 方向勝敗與 42 步和局判定、殘局驗證、棋譜編解碼。
-- `ai.js`：雙 32-bit Bitboard 搜尋引擎（~4.4M nodes/sec）、L1–L6 難度階梯、`evaluateMoves`（含 `opponentLevel`）。
-- `app.js` / `style.css`：木質棋框、1:1 實體尺寸（`r=40`）懸停預覽與對齊落子動畫、Web Audio 音效、P2P 與觀戰介面。
-- `classics.js` / `pvp.js` / `qr.js` / `locales.js`：名局題庫、WebRTC/PeerJS 線上對戰、離線 SVG QR、18 語系（每語系 105 鍵）。
+- `engine.js` / `ai.js`：7×6 重力規則、4 方向勝敗、棋譜匯出入、雙 32-bit Bitboard 搜尋引擎。
+- `app.js` / `style.css` / `index.html`：棋盤與 `A`–`G` 標記、懸停預覽與動畫、偏好版控、錯誤逃生列、P2P／打譜／殘局／分享 UI。
+- `classics.js` / `pvp.js` / `qr.js` / `locales.js`：名局題庫、WebRTC/PeerJS 線上對戰、離線 SVG QR、18 語系（每語系 170 鍵）。
+- `tools/smoke.mjs` / `.github/workflows/verify.yml`：CI 自動化靜態與無頭瀏覽器煙霧測試。
 
 ## 驗證與建置指令
 ```powershell
-node tools/offline.mjs
+node tools/prepare-preview.mjs
 node --test tools/verify.mjs tests/connect-four.test.mjs
 node tools/audit-connect-four.mjs
 node tools/audit-mutation.mjs
@@ -23,7 +40,14 @@ node tools/calibrate-levels.mjs
 node tools/preview.mjs
 ```
 
-## 已驗收項目
-- `tools/verify.mjs`：16/16 PASS；`tests/connect-four.test.mjs`：6/6 PASS。
-- 6 層審計報告見 [AUDIT_REPORT.md](../AUDIT_REPORT.md)（含 100% 定向突變擊殺、L1–L6 分級校準與懸停落子 1:1 視覺驗證）。
-- 已同步更新 `tools/directory-names.json`（18 語系）與 `tools/preview.mjs`。
+## 已驗收項目（v002，2026-12-25）
+- `node --test tools/verify.mjs tests/connect-four.test.mjs`：**27/27 PASS**。
+- `tools/audit-connect-four.mjs`：3,500 局 / 73,902 步 / 167,022 項不變量 / 41/41 戰術 / 9/9 P2P 故障注入 **PASS**。
+- `tools/audit-mutation.mjs`：**12/12 KILLED (100%)**。
+- Edge Headless CDP 煙霧測試（`1280×800` 與 `390×844`、HTTP ＋ `file://offline.html`）：0 `console.error`/`pageerror`/失敗請求/外部 CDN 請求、0px 水平溢位、主要按鍵 `≥ 44px`、落子/悔棋/評估/`?` 說明/`#quickShareBtn`＋QR SVG（433 rects）/`history/index.json` 顯示 `v001`/Toast 1.8s 淡出/損毀 `localStorage` 還原與 `schemaVersion: 1` 重整持久化/錯誤提示逃生出口皆 **PASS**。
+- 6 層審計基準報告見 [AUDIT_REPORT.md](../AUDIT_REPORT.md)。
+
+## 公開清單與待決事項
+- **公開清單（`webApps`）**：本輪依規範不修改 `webApps`，待協調者統一批次同步版號至 `v002`。
+- **待討論**：線上 P2P 悔棋目前直接同步退步（`pvp.js` `undo`），後續可與使用者確認是否升級為雙向同意制（`undo_req` / `undo_res`）以對齊棋類憲法第 7 條。
+- **待實機**：iOS Safari / Android Chrome 主畫面安裝、實體觸控手感與原生分享選單（`navigator.share`）取消行為。
