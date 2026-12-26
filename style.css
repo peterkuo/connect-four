@@ -178,7 +178,15 @@ select {
 }
 
 #language {
-  max-width: 7.4rem;
+  max-width: 12rem;
+}
+
+.help-lang-row {
+  margin-bottom: 10px;
+}
+
+.help-lang-row label {
+  font-weight: 600;
 }
 
 #levelSelect {
@@ -200,12 +208,12 @@ select {
 }
 
 .pvp-badge {
-  min-height: 32px;
-  padding: 3px 10px;
+  min-height: var(--tap-min);
+  padding: 4px 12px;
   border-radius: 999px;
   background: #e6f0ea;
   color: #23523c;
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -254,6 +262,11 @@ button:disabled {
   margin-inline-start: auto;
 }
 
+.consent-actions .mini-pill {
+  min-height: var(--tap-min);
+  padding: 4px 12px;
+}
+
 .consent-actions .mini-pill:not(.primary-btn) {
   background: var(--btn);
   color: var(--ink);
@@ -265,7 +278,7 @@ button:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 1.5rem;
+  min-height: 34px;
   padding: 0 4px;
   font-size: 0.86rem;
   color: var(--muted);
@@ -314,14 +327,20 @@ button:disabled {
 
 .mini-pill {
   min-width: 0;
-  min-height: 28px;
-  padding: 2px 10px;
-  font-size: 0.76rem;
+  min-height: 32px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
   font-weight: 600;
   border-radius: 999px;
   background: var(--accent);
   color: var(--accent-ink);
   white-space: nowrap;
+}
+
+.eval-profile-pill {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
 }
 
 /* Scrollable interactive move log */
@@ -332,7 +351,7 @@ button:disabled {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 2px 4px;
-  min-height: 32px;
+  min-height: 38px;
   scrollbar-width: thin;
   min-width: 0;
 }
@@ -346,10 +365,10 @@ button:disabled {
 .move-chip {
   flex: 0 0 auto;
   min-width: 0;
-  min-height: 26px;
-  padding: 2px 8px;
-  border-radius: 7px;
-  font-size: 0.78rem;
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
   background: var(--surface);
   border: 1px solid var(--line);
   color: var(--ink);
@@ -465,10 +484,17 @@ button:disabled {
   border: 1px solid var(--line);
 }
 
-.action-bar button[aria-pressed="true"] {
+.action-bar button[aria-pressed="true"],
+.action-bar button.primary-btn {
   background: var(--accent);
   color: var(--accent-ink);
   border-color: var(--accent);
+}
+
+.action-bar button.confirm-pending {
+  background: #f5e6e4;
+  color: #7a2320;
+  border-color: var(--red-btn);
 }
 
 .btn-icon {
@@ -499,14 +525,6 @@ button:disabled {
   font-size: 0.78rem;
   font-weight: 700;
   text-align: center;
-}
-
-@media (max-width: 719px), (orientation: portrait) {
-  .action-bar.eval-open .eval-mini-sel:not([hidden]) {
-    display: block;
-    order: 10;
-    grid-column: 1 / -1;
-  }
 }
 
 /* Desktop / Wide Landscape 2-Column Layout (aligned 1:1 with xiangqi) */
@@ -559,10 +577,8 @@ button:disabled {
     flex: 1 1 0;
     max-width: none;
   }
-  #language {
-    flex: 1 1 0;
-    min-width: 0;
-    max-width: 112px;
+  .eval-profile-pill.is-play-mode {
+    display: none;
   }
   .status-area {
     grid-column: 2;
@@ -744,7 +760,7 @@ button:disabled {
   border-color: var(--accent);
 }
 .study-pills { display: flex; flex-wrap: wrap; gap: 5px; }
-.study-pills .pill-btn { flex: 0 1 auto; min-height: 30px; font-size: 0.76rem; }
+.study-pills .pill-btn { flex: 0 1 auto; min-height: 40px; padding: 6px 12px; font-size: 0.78rem; }
 .inline-status { margin: 0; font-size: 0.8rem; color: var(--accent); min-height: 1em; }
 .inline-status:empty { display: none; }
 
@@ -947,11 +963,35 @@ p { margin: 0.35rem 0; }
   color: var(--muted);
 }
 
-/* Save / Load Notation Dialog */
-.io-import-section {
-  margin-top: 12px;
-  padding-top: 10px;
+/* Save / Load Notation Collapsible in Share Dialog */
+.io-details {
+  margin-top: 4px;
   border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+
+.io-details summary {
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.io-details-body {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.io-import-section {
+  display: grid;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.io-import-section h3 {
+  margin: 0;
 }
 
 .io-textarea {
@@ -1169,6 +1209,11 @@ p { margin: 0.35rem 0; }
   align-items: center;
   gap: 6px;
   margin-inline-start: auto;
+}
+
+.error-actions .mini-pill {
+  min-height: var(--tap-min);
+  padding: 4px 12px;
 }
 
 .error-actions .mini-pill:not(.primary-btn) {

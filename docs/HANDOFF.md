@@ -2,11 +2,25 @@
 
 > 家族共通規則與踩坑請見 [KNOWLEDGE-TWO-PLAYER.md](../../webapp-kit/docs/KNOWLEDGE-TWO-PLAYER.md) 與 [TWO-PLAYER-GAME-SPEC.md](../../webapp-kit/docs/TWO-PLAYER-GAME-SPEC.md)。專案專屬知識庫見 [KNOWLEDGE.md](KNOWLEDGE.md)（四層結構）。
 
-## 目前狀態（v002）
+## 目前狀態（v003）
 - **授權**：MIT（純 JS 49-bit 雙 32-bit Bitboard 引擎，單一輕量版即達人類天花板／精確殘局解，免另分 `connect-four-master`）。
 - **正式站**：`https://peterkuo.github.io/connect-four/`（Repo：`peterkuo/connect-four`，分支 `main`）。
 - **歷史版本**：已封存 `v001`（`history/v001.html` 與 `history/index.json`，自 commit `1c8acbd687d2a897946d9a69206f4cd38bfcaa5b`）。
-- **核心功能**：7×6 標準重力四子棋、L1–L6 校準 AI（PVS + 262K 置換表 + 非必敗剪枝，開局深度 15、中局深度 22、殘局 17 步精確秒解）、三檔漸進評估（依 `opponentLevel` 換算勝率）、名局打譜（`classics.js`）、擺殘局、棋譜匯出入（`#ioDialog`）、獨立分享／QR（R053：`#quickShareBtn` 置於主頁右上角）、線上 P2P＋觀戰、單檔離線 `offline.html`（`Ctrl+S` / `⌘S`）。
+- **核心功能**：7×6 標準重力四子棋、L1–L6 校準 AI（PVS + 262K 置換表 + 非必敗剪枝，開局深度 15、中局深度 22、殘局 17 步精確秒解）、三檔漸進評估（依 `opponentLevel` 換算勝率；手機與打譜改採零跳動狀態列循環膠囊 `#evalProfilePill`）、名局打譜（`classics.js`，含防劇透猜棋與下一題）、擺殘局、統一分享與棋譜匯出入（`#quickShareBtn` → `#shareDialog` 內含摺疊匯入與 `.txt` 下載）、線上 P2P 雙向悔棋與電腦協助同意制＋8 人觀戰、單檔離線 `offline.html`（`Ctrl+S` / `⌘S`）。
+
+## REVIEW.md 產品打磨升級（v002 → v003，2026-12-26）
+- **修復三大高頻互動破綻**：
+  - **猜棋防劇透＋下一題**：`renderStudyBar()` 於 `studyGuess === true` 且未走到終局時自動隱藏 `#studyNote` 防劇透（通關或關閉猜棋後揭曉），並在 `.study-pills` 新增 `#studyNextGameBtn`（下一題）。
+  - **評估零跳動（0px 位移）**：移除手機端 `.action-bar.eval-open` 額外展開第 2 列的規則，改於 `.status-right` 放置緊湊循環膠囊 `#evalProfilePill`（`Fast / Deep / Max`），同步支援打譜模式且切換評估時棋盤位置零抖動；另於評估膠囊加入 `<title>` 說明 `W/L` 為半步數。
+  - **新一局防呆（R099）＋終局聚焦**：對局未結束且 `ply >= 2` 時點擊 `#newGameBtn` 須 3 秒內二次點擊確認並彈出 Top Layer Toast 提示；對局結束時為 `#newGameBtn` 套用 `.primary-btn` 引導開新局。
+- **頂欄減法與彈窗整併**：
+  - 預設 `mode === 'ai'` 時隱藏冗餘 `#modeBadge`；將低頻語系選單 `#language` 移入 `#helpDialog` 頂部 `.help-lang-row`，釋放手機 390px 頂欄寬度。
+  - 移除重複的 `#ioDialog` 與 `#modeDialog` 內的重複入口（`#modeDialog` 精簡為 4 個核心模式），將「下載 `.txt`」與「匯入棋譜／局面」收斂至 `#shareDialog` 下方 `<details id="ioDetails">`。
+- **觸控區、PNG 座標與 P2P 悔棋同意制**：
+  - 提升 `#pvpRoomBadge`、`.consent-actions .mini-pill`、`.error-actions .mini-pill` 至 `44px`，`.study-pills .pill-btn` 提升至 `40px`，`#moveLog .move-chip` 提升至 `34px`。
+  - `renderBoardPngBlob()` 畫布由 `700×660` 擴為 `700×696`，補畫與實機 SVG 一致的 `A`–`G` 欄座標。
+  - `pvp.js` / `app.js` 線上悔棋升級為雙向同意制（`undo_req` / `undo_res`，沿用 `#pvpConsentBanner`），同時保留 `undo` 封包向後相容 `v001`。
+  - 18 語系同步補齊 8 鍵（現行每語系 **178 鍵**）。
 
 ## R2 規範升級（`d6540e5`）與 UI 打磨重點（v001 → v002）
 - **四層知識庫與 AGENTS**：`docs/KNOWLEDGE.md` 升級為四層結構（保留憲法原則、補上給人看的技術真相與踩坑解法）；`AGENTS.md` 對齊四層閱讀與 `收尾` SOP。
@@ -40,14 +54,12 @@ node tools/calibrate-levels.mjs
 node tools/preview.mjs
 ```
 
-## 已驗收項目（v002，2026-12-25）
-- `node --test tools/verify.mjs tests/connect-four.test.mjs`：**27/27 PASS**。
-- `tools/audit-connect-four.mjs`：3,500 局 / 73,902 步 / 167,022 項不變量 / 41/41 戰術 / 9/9 P2P 故障注入 **PASS**。
-- `tools/audit-mutation.mjs`：**12/12 KILLED (100%)**。
-- Edge Headless CDP 煙霧測試（`1280×800` 與 `390×844`、HTTP ＋ `file://offline.html`）：0 `console.error`/`pageerror`/失敗請求/外部 CDN 請求、0px 水平溢位、主要按鍵 `≥ 44px`、落子/悔棋/評估/`?` 說明/`#quickShareBtn`＋QR SVG（433 rects）/`history/index.json` 顯示 `v001`/Toast 1.8s 淡出/損毀 `localStorage` 還原與 `schemaVersion: 1` 重整持久化/錯誤提示逃生出口皆 **PASS**。
-- 6 層審計基準報告見 [AUDIT_REPORT.md](../AUDIT_REPORT.md)。
+## 已驗收項目（v003，2026-12-26）
+- `node --test tools/verify.mjs tests/connect-four.test.mjs`：**27/27 PASS**（含 18 語系 178 鍵完整度、離線單檔同步、P2P `undo_req`/`undo_res` 驗證）。
+- `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs connect-four`：**PASS（0 error, 0 warn）**。
+- `node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs connect-four`：**PASS（5/5 gates）**。
+- 歷史基準（v002）：`tools/audit-connect-four.mjs`（3,500 局 / 73,902 步 / 167,022 項不變量 / 41/41 戰術 / 9/9 P2P 故障注入）與 `tools/audit-mutation.mjs`（12/12 KILLED）詳見 [AUDIT_REPORT.md](../AUDIT_REPORT.md)。
 
 ## 公開清單與待決事項
-- **公開清單（`webApps`）**：本輪依規範不修改 `webApps`，待協調者統一批次同步版號至 `v002`。
-- **待討論**：線上 P2P 悔棋目前直接同步退步（`pvp.js` `undo`），後續可與使用者確認是否升級為雙向同意制（`undo_req` / `undo_res`）以對齊棋類憲法第 7 條。
+- **公開清單（`webApps`）**：本輪依規範不直接修改 `webApps`，改入排程佇列待總控統一同步版號至 `v003`。
 - **待實機**：iOS Safari / Android Chrome 主畫面安裝、實體觸控手感與原生分享選單（`navigator.share`）取消行為。

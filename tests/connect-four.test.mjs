@@ -374,6 +374,30 @@ test('2P Computer Assist permissions (Local 2P + Online P2P) and P2P assist_req/
   const syncOk = P2P.validatePacket(s0, { type: 'sync', moves: [3], hostColor: E.RED, assistMode: 'both' }, {}, E);
   assert.equal(syncOk.ok, true);
   assert.equal(syncOk.assistMode, 'both');
+
+  // P2P bidirectional undo_req / undo_res validation
+  const s1 = E.applyMove(s0, 3);
+  assert.equal(P2P.validatePacket(s0, { type: 'undo_req', seq: 0, reqId: 'u0' }, {}, E).ok, false);
+  const uReq = P2P.validatePacket(s1, { type: 'undo_req', seq: 1, reqId: 'u1' }, {}, E);
+  assert.equal(uReq.ok, true);
+  assert.equal(uReq.kind, 'undo_req');
+  assert.equal(uReq.seq, 1);
+  assert.equal(P2P.validatePacket(s1, { type: 'undo_req', seq: 2, reqId: 'u1' }, {}, E).ok, false);
+  assert.equal(P2P.validatePacket(s1, { type: 'undo_req', seq: 1, reqId: 'u1' }, { fromSpectator: true }, E).ok, false);
+
+  const uResAccept = P2P.validatePacket(s1, { type: 'undo_res', accept: true, seq: 1, reqId: 'u1' }, {}, E);
+  assert.equal(uResAccept.ok, true);
+  assert.equal(uResAccept.kind, 'undo_res');
+  assert.equal(uResAccept.accept, true);
+  assert.equal(uResAccept.state.ply, 0);
+
+  const uResDecline = P2P.validatePacket(s1, { type: 'undo_res', accept: false, seq: 1, reqId: 'u1' }, {}, E);
+  assert.equal(uResDecline.ok, true);
+  assert.equal(uResDecline.accept, false);
+  assert.equal(uResDecline.state, null);
+
+  assert.equal(P2P.validatePacket(s1, { type: 'undo_res', accept: 'yes', seq: 1 }, {}, E).ok, false);
+  assert.equal(P2P.validatePacket(s1, { type: 'undo_res', accept: true, seq: 2 }, {}, E).ok, false);
 });
 
 test('evaluateMoves opponentLevel adapts expected win% monotonically while preserving tactical blunders', () => {

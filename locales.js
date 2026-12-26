@@ -171,7 +171,15 @@ const messages = {
     "errorBannerText": "Something went wrong. You can reload or reset saved settings.",
     "errorResetBtn": "Reset settings",
     "errorReloadBtn": "Reload",
-    "errorDismiss": "Dismiss"
+    "errorDismiss": "Dismiss",
+    "newGameConfirm": "Tap New Game again to restart",
+    "studyNextGame": "Next puzzle",
+    "undoReqSent": "Undo requested — waiting for opponent…",
+    "undoReqIncoming": "Opponent requests to undo the last move",
+    "undoApproved": "Undo accepted",
+    "undoDeclined": "Undo declined",
+    "evalWinIn": "Forced win in {n} plies",
+    "evalLossIn": "Forced loss in {n} plies"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -343,7 +351,15 @@ const messages = {
     "errorBannerText": "發生未預期錯誤，你可以重新載入或重設已儲存的設定。",
     "errorResetBtn": "重設設定",
     "errorReloadBtn": "重新載入",
-    "errorDismiss": "關閉提示"
+    "errorDismiss": "關閉提示",
+    "newGameConfirm": "再按一次「新一局」確認重開",
+    "studyNextGame": "下一題",
+    "undoReqSent": "已請求悔棋，等待對手同意…",
+    "undoReqIncoming": "對手請求悔棋（退回上一手）",
+    "undoApproved": "已同意悔棋",
+    "undoDeclined": "對手拒絕悔棋",
+    "evalWinIn": "{n} 半步必勝",
+    "evalLossIn": "{n} 半步必敗"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -515,7 +531,15 @@ const messages = {
     "errorBannerText": "发生意外错误，你可以重新加载或重置已保存的设置。",
     "errorResetBtn": "重置设置",
     "errorReloadBtn": "重新加载",
-    "errorDismiss": "关闭提示"
+    "errorDismiss": "关闭提示",
+    "newGameConfirm": "再按一次「新一局」确认重开",
+    "studyNextGame": "下一题",
+    "undoReqSent": "已请求悔棋，等待对手同意…",
+    "undoReqIncoming": "对手请求悔棋（退回上一手）",
+    "undoApproved": "已同意悔棋",
+    "undoDeclined": "对手拒绝悔棋",
+    "evalWinIn": "{n} 半步必胜",
+    "evalLossIn": "{n} 半步必败"
   },
   "ja": {
     "name": "日本語",
@@ -687,7 +711,15 @@ const messages = {
     "errorBannerText": "予期しないエラーが発生しました。再読み込みまたは設定のリセットができます。",
     "errorResetBtn": "設定をリセット",
     "errorReloadBtn": "再読み込み",
-    "errorDismiss": "閉じる"
+    "errorDismiss": "閉じる",
+    "newGameConfirm": "もう一度「新規対局」を押して開始",
+    "studyNextGame": "次の問題",
+    "undoReqSent": "待ったをリクエストしました…",
+    "undoReqIncoming": "相手が待った（1手戻す）をリクエストしています",
+    "undoApproved": "待ったが承認されました",
+    "undoDeclined": "待ったが拒否されました",
+    "evalWinIn": "{n}手先で必勝",
+    "evalLossIn": "{n}手先で必敗"
   },
   "ko": {
     "name": "한국어",
@@ -859,7 +891,15 @@ const messages = {
     "errorBannerText": "예기치 않은 오류가 발생했습니다. 새로고침하거나 저장된 설정을 초기화할 수 있습니다.",
     "errorResetBtn": "설정 초기화",
     "errorReloadBtn": "새로고침",
-    "errorDismiss": "닫기"
+    "errorDismiss": "닫기",
+    "newGameConfirm": "새 게임을 한 번 더 눌러 다시 시작",
+    "studyNextGame": "다음 문제",
+    "undoReqSent": "무르기를 요청했습니다…",
+    "undoReqIncoming": "상대가 무르기(한 수 되돌리기)를 요청했습니다",
+    "undoApproved": "무르기가 수락되었습니다",
+    "undoDeclined": "무르기가 거절되었습니다",
+    "evalWinIn": "{n}수 후 필승",
+    "evalLossIn": "{n}수 후 필패"
   },
   "es": {
     "name": "Español",
@@ -1031,7 +1071,15 @@ const messages = {
     "errorBannerText": "Algo salió mal. Puedes recargar o restablecer los ajustes guardados.",
     "errorResetBtn": "Restablecer",
     "errorReloadBtn": "Recargar",
-    "errorDismiss": "Cerrar"
+    "errorDismiss": "Cerrar",
+    "newGameConfirm": "Pulsa Nueva partida otra vez para reiniciar",
+    "studyNextGame": "Siguiente reto",
+    "undoReqSent": "Deshacer solicitado — esperando al rival…",
+    "undoReqIncoming": "El rival pide deshacer la última jugada",
+    "undoApproved": "Deshacer aceptado",
+    "undoDeclined": "Deshacer rechazado",
+    "evalWinIn": "Victoria forzada en {n} jugadas",
+    "evalLossIn": "Derrota forzada en {n} jugadas"
   },
   "pt": {
     "name": "Português",
@@ -1203,7 +1251,15 @@ const messages = {
     "errorBannerText": "Algo deu errado. Você pode recarregar ou redefinir as configurações salvas.",
     "errorResetBtn": "Redefinir",
     "errorReloadBtn": "Recarregar",
-    "errorDismiss": "Fechar"
+    "errorDismiss": "Fechar",
+    "newGameConfirm": "Toque em Novo jogo novamente para reiniciar",
+    "studyNextGame": "Próximo desafio",
+    "undoReqSent": "Desfazer solicitado — aguardando oponente…",
+    "undoReqIncoming": "O oponente pediu para desfazer a última jogada",
+    "undoApproved": "Desfazer aceito",
+    "undoDeclined": "Desfazer recusado",
+    "evalWinIn": "Vitória forçada em {n} lances",
+    "evalLossIn": "Derrota forçada em {n} lances"
   },
   "fr": {
     "name": "Français",
@@ -1375,7 +1431,15 @@ const messages = {
     "errorBannerText": "Une erreur est survenue. Vous pouvez recharger ou réinitialiser les réglages.",
     "errorResetBtn": "Réinitialiser",
     "errorReloadBtn": "Recharger",
-    "errorDismiss": "Fermer"
+    "errorDismiss": "Fermer",
+    "newGameConfirm": "Appuyez encore sur Nouvelle partie pour recommencer",
+    "studyNextGame": "Défi suivant",
+    "undoReqSent": "Annulation demandée — en attente…",
+    "undoReqIncoming": "L’adversaire demande à annuler le dernier coup",
+    "undoApproved": "Annulation acceptée",
+    "undoDeclined": "Annulation refusée",
+    "evalWinIn": "Victoire forcée en {n} demi-coups",
+    "evalLossIn": "Défaite forcée en {n} demi-coups"
   },
   "de": {
     "name": "Deutsch",
@@ -1547,7 +1611,15 @@ const messages = {
     "errorBannerText": "Ein Fehler ist aufgetreten. Du kannst neu laden oder die Einstellungen zurücksetzen.",
     "errorResetBtn": "Zurücksetzen",
     "errorReloadBtn": "Neu laden",
-    "errorDismiss": "Schließen"
+    "errorDismiss": "Schließen",
+    "newGameConfirm": "Erneut auf Neues Spiel tippen zum Neustart",
+    "studyNextGame": "Nächste Aufgabe",
+    "undoReqSent": "Rücknahme angefragt — warte auf Gegner…",
+    "undoReqIncoming": "Gegner möchte den letzten Zug zurücknehmen",
+    "undoApproved": "Rücknahme akzeptiert",
+    "undoDeclined": "Rücknahme abgelehnt",
+    "evalWinIn": "Erzwungener Sieg in {n} Halbzügen",
+    "evalLossIn": "Erzwungene Niederlage in {n} Halbzügen"
   },
   "it": {
     "name": "Italiano",
@@ -1719,7 +1791,15 @@ const messages = {
     "errorBannerText": "Si è verificato un errore. Puoi ricaricare o reimpostare le preferenze salvate.",
     "errorResetBtn": "Reimposta",
     "errorReloadBtn": "Ricarica",
-    "errorDismiss": "Chiudi"
+    "errorDismiss": "Chiudi",
+    "newGameConfirm": "Tocca ancora Nuova partita per ricominciare",
+    "studyNextGame": "Prossimo esercizio",
+    "undoReqSent": "Annullamento richiesto — in attesa…",
+    "undoReqIncoming": "L’avversario chiede di annullare l’ultima mossa",
+    "undoApproved": "Annullamento accettato",
+    "undoDeclined": "Annullamento rifiutato",
+    "evalWinIn": "Vittoria forzata in {n} semimosse",
+    "evalLossIn": "Sconfitta forzata in {n} semimosse"
   },
   "ru": {
     "name": "Русский",
@@ -1891,7 +1971,15 @@ const messages = {
     "errorBannerText": "Произошла ошибка. Вы можете перезагрузить страницу или сбросить настройки.",
     "errorResetBtn": "Сбросить",
     "errorReloadBtn": "Перезагрузить",
-    "errorDismiss": "Закрыть"
+    "errorDismiss": "Закрыть",
+    "newGameConfirm": "Нажмите «Новая игра» ещё раз для сброса",
+    "studyNextGame": "Следующая задача",
+    "undoReqSent": "Запрос отмены хода отправлен…",
+    "undoReqIncoming": "Соперник просит отменить последний ход",
+    "undoApproved": "Отмена хода принята",
+    "undoDeclined": "Отмена хода отклонена",
+    "evalWinIn": "Форсированная победа за {n} полуходов",
+    "evalLossIn": "Форсированное поражение за {n} полуходов"
   },
   "tr": {
     "name": "Türkçe",
@@ -2063,7 +2151,15 @@ const messages = {
     "errorBannerText": "Bir sorun oluştu. Sayfayı yenileyebilir veya kayıtlı ayarları sıfırlayabilirsiniz.",
     "errorResetBtn": "Ayarları sıfırla",
     "errorReloadBtn": "Yenile",
-    "errorDismiss": "Kapat"
+    "errorDismiss": "Kapat",
+    "newGameConfirm": "Yeniden başlatmak için Yeni Oyun’a tekrar dokunun",
+    "studyNextGame": "Sonraki bulmaca",
+    "undoReqSent": "Geri alma istendi — rakip bekleniyor…",
+    "undoReqIncoming": "Rakip son hamleyi geri almak istiyor",
+    "undoApproved": "Geri alma kabul edildi",
+    "undoDeclined": "Geri alma reddedildi",
+    "evalWinIn": "{n} yarım hamlede kesin galibiyet",
+    "evalLossIn": "{n} yarım hamlede kesin mağlubiyet"
   },
   "ar": {
     "name": "العربية",
@@ -2235,7 +2331,15 @@ const messages = {
     "errorBannerText": "حدث خطأ غير متوقع. يمكنك إعادة التحميل أو إعادة ضبط الإعدادات المحفوظة.",
     "errorResetBtn": "إعادة الضبط",
     "errorReloadBtn": "إعادة التحميل",
-    "errorDismiss": "إغلاق"
+    "errorDismiss": "إغلاق",
+    "newGameConfirm": "اضغط لعبة جديدة مرة أخرى لإعادة البدء",
+    "studyNextGame": "اللغز التالي",
+    "undoReqSent": "تم طلب التراجع — بانتظار الخصم…",
+    "undoReqIncoming": "الخصم يطلب التراجع عن آخر نقلة",
+    "undoApproved": "تمت الموافقة على التراجع",
+    "undoDeclined": "تم رفض التراجع",
+    "evalWinIn": "فوز حتمي خلال {n} نصف نقلة",
+    "evalLossIn": "خسارة حتمية خلال {n} نصف نقلة"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2407,7 +2511,15 @@ const messages = {
     "errorBannerText": "कोई अनपेक्षित त्रुटि हुई। आप पृष्ठ पुनः लोड या सहेजी गई सेटिंग्स रीसेट कर सकते हैं।",
     "errorResetBtn": "सेटिंग्स रीसेट",
     "errorReloadBtn": "पुनः लोड",
-    "errorDismiss": "बंद करें"
+    "errorDismiss": "बंद करें",
+    "newGameConfirm": "पुनः आरंभ करने के लिए नया खेल फिर से दबाएं",
+    "studyNextGame": "अगली पहेली",
+    "undoReqSent": "पूर्ववत करने का अनुरोध भेजा गया…",
+    "undoReqIncoming": "प्रतिद्वंद्वी पिछली चाल वापस लेना चाहता है",
+    "undoApproved": "पूर्ववत स्वीकार किया गया",
+    "undoDeclined": "पूर्ववत अस्वीकार किया गया",
+    "evalWinIn": "{n} चालों में निश्चित जीत",
+    "evalLossIn": "{n} चालों में निश्चित हार"
   },
   "bn": {
     "name": "বাংলা",
@@ -2579,7 +2691,15 @@ const messages = {
     "errorBannerText": "একটি অপ্রত্যাশিত ত্রুটি ঘটেছে। আপনি পুনরায় লোড বা সংরক্ষিত সেটিংস রিসেট করতে পারেন।",
     "errorResetBtn": "রিসেট করুন",
     "errorReloadBtn": "পুনরায় লোড",
-    "errorDismiss": "বন্ধ করুন"
+    "errorDismiss": "বন্ধ করুন",
+    "newGameConfirm": "পুনরায় শুরু করতে নতুন খেলা আবার চাপুন",
+    "studyNextGame": "পরবর্তী ধাঁধা",
+    "undoReqSent": "পূর্বাবস্থায় ফেরার অনুরোধ পাঠানো হয়েছে…",
+    "undoReqIncoming": "প্রতিপক্ষ শেষ চালটি ফিরিয়ে নিতে চায়",
+    "undoApproved": "পূর্বাবস্থা গৃহীত হয়েছে",
+    "undoDeclined": "পূর্বাবস্থা প্রত্যাখ্যাত হয়েছে",
+    "evalWinIn": "{n} চালে নিশ্চিত জয়",
+    "evalLossIn": "{n} চালে নিশ্চিত পরাজয়"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -2751,7 +2871,15 @@ const messages = {
     "errorBannerText": "Terjadi kesalahan. Anda dapat memuat ulang atau mereset pengaturan tersimpan.",
     "errorResetBtn": "Reset pengaturan",
     "errorReloadBtn": "Muat ulang",
-    "errorDismiss": "Tutup"
+    "errorDismiss": "Tutup",
+    "newGameConfirm": "Ketuk Permainan Baru lagi untuk mulai ulang",
+    "studyNextGame": "Soal berikutnya",
+    "undoReqSent": "Permintaan urungkan dikirim…",
+    "undoReqIncoming": "Lawan meminta mengurungkan langkah terakhir",
+    "undoApproved": "Urungkan disetujui",
+    "undoDeclined": "Urungkan ditolak",
+    "evalWinIn": "Menang pasti dalam {n} setengah langkah",
+    "evalLossIn": "Kalah pasti dalam {n} setengah langkah"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -2923,7 +3051,15 @@ const messages = {
     "errorBannerText": "Đã xảy ra lỗi. Bạn có thể tải lại hoặc đặt lại cài đặt đã lưu.",
     "errorResetBtn": "Đặt lại",
     "errorReloadBtn": "Tải lại",
-    "errorDismiss": "Đóng"
+    "errorDismiss": "Đóng",
+    "newGameConfirm": "Chạm Ván mới lần nữa để bắt đầu lại",
+    "studyNextGame": "Bài tiếp theo",
+    "undoReqSent": "Đã gửi yêu cầu đi lại — đang chờ…",
+    "undoReqIncoming": "Đối thủ muốn đi lại nước vừa đánh",
+    "undoApproved": "Đã đồng ý đi lại",
+    "undoDeclined": "Đối thủ từ chối đi lại",
+    "evalWinIn": "Chắc thắng sau {n} nửa nước",
+    "evalLossIn": "Chắc thua sau {n} nửa nước"
   },
   "th": {
     "name": "ไทย",
@@ -3095,7 +3231,15 @@ const messages = {
     "errorBannerText": "เกิดข้อผิดพลาด คุณสามารถโหลดใหม่หรือรีเซ็ตการตั้งค่าที่บันทึกไว้ได้",
     "errorResetBtn": "รีเซ็ตการตั้งค่า",
     "errorReloadBtn": "โหลดใหม่",
-    "errorDismiss": "ปิด"
+    "errorDismiss": "ปิด",
+    "newGameConfirm": "แตะเกมใหม่อีกครั้งเพื่อเริ่มใหม่",
+    "studyNextGame": "โจทย์ถัดไป",
+    "undoReqSent": "ส่งคำขอย้อนกลับแล้ว — รอฝ่ายตรงข้าม…",
+    "undoReqIncoming": "ฝ่ายตรงข้ามขอย้อนกลับตาเดินล่าสุด",
+    "undoApproved": "ยอมรับการย้อนกลับแล้ว",
+    "undoDeclined": "ปฏิเสธการย้อนกลับ",
+    "evalWinIn": "ชนะแน่นอนใน {n} ครึ่งตา",
+    "evalLossIn": "แพ้แน่นอนใน {n} ครึ่งตา"
   }
 };
 

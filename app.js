@@ -33,7 +33,6 @@ let count = 0;
   const modeDialog = el('modeDialog');
   const studyDialog = el('studyDialog');
   const shareDialog = el('shareDialog');
-  const ioDialog = el('ioDialog');
   const qrDialog = el('qrDialog');
   const pvpDialog = el('pvpDialog');
   const errorBanner = el('errorBanner');
@@ -147,6 +146,18 @@ let count = 0;
   let evalTimer = null;
   let animatedPly = 0;
   let lastDropDurMs = 0;
+  let newGameConfirmUntil = 0;
+  let newGameConfirmTimer = null;
+
+  function clearNewGameConfirm() {
+    newGameConfirmUntil = 0;
+    if (newGameConfirmTimer) {
+      clearTimeout(newGameConfirmTimer);
+      newGameConfirmTimer = null;
+    }
+    const btn = el('newGameBtn');
+    if (btn) btn.classList.remove('confirm-pending');
+  }
 
   function dropDurationMs(row) {
     try {
@@ -192,9 +203,10 @@ let count = 0;
   let pvpStale = false;
   let assistMode = 'off'; // 'off' | 'both' | 'red' | 'yellow'
   let pendingAssistReq = null; // { assistMode, reqId }
+  let pendingUndoReq = null; // { seq, reqId }
 
   function closeAllDialogs() {
-    for (const d of [modeDialog, studyDialog, shareDialog, ioDialog, qrDialog, pvpDialog, helpDialog]) {
+    for (const d of [modeDialog, studyDialog, shareDialog, qrDialog, pvpDialog, helpDialog]) {
       if (d && d.open) d.close();
     }
   }
@@ -401,6 +413,7 @@ let count = 0;
   function applyLocalMove(col, animate = true) {
     const next = E.applyMove(state, col);
     if (!next) return false;
+    clearNewGameConfirm();
     state = next;
     count = state.ply;
     animatedPly = animate ? state.ply : 0;
@@ -494,17 +507,12 @@ let count = 0;
 
   function handleUndo() {
     if (state.history.length === 0) return;
+    clearNewGameConfirm();
     if (mode === 'online') {
       if (!pvpSession || !pvpSession.isOpen() || pvpIsSpectator) return;
-      const seq = state.ply;
-      const prev = E.undoMove(state);
-      if (!prev) return;
-      state = prev;
-      count = state.ply;
-      animatedPly = 0;
-      pvpSession.send({ type: 'undo', seq });
-      broadcastSpectatorSync();
-      render();
+      const reqId = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      pvpSession.send({ type: 'undo_req', seq: state.ply, reqId });
+      showToast(T('undoReqSent'), el('undoBtn'));
       return;
     }
 
@@ -521,6 +529,7 @@ let count = 0;
 
   function handleRedo() {
     if (mode === 'online' || state.redoStack.length === 0) return;
+    clearNewGameConfirm();
     cancelAI();
     const next = E.redoMove(state);
     if (next) {
@@ -533,12 +542,26 @@ let count = 0;
   }
 
   function handleNewGame() {
+    const needsConfirm = mode !== 'study' && mode !== 'setup' && !state.finished && state.ply >= 2;
+    if (needsConfirm && Date.now() > newGameConfirmUntil) {
+      newGameConfirmUntil = Date.now() + 3000;
+      if (newGameConfirmTimer) clearTimeout(newGameConfirmTimer);
+      const btn = el('newGameBtn');
+      if (btn) btn.classList.add('confirm-pending');
+      showToast(T('newGameConfirm'), btn);
+      newGameConfirmTimer = setTimeout(() => {
+        clearNewGameConfirm();
+      }, 3000);
+      return;
+    }
+    clearNewGameConfirm();
     cancelAI();
     stopStudyAuto();
     pausedForReview = false;
     studyReturnBackup = null;
     if (mode === 'online') {
       if (!pvpSession || !pvpSession.isOpen() || pvpIsSpectator) return;
+      pendingUndoReq = null;
       state = E.createInitialState();
       count = 0;
       animatedPly = 0;
@@ -583,6 +606,7 @@ let count = 0;
   }
 
   function setMode(nextMode) {
+    clearNewGameConfirm();
     if (nextMode !== 'online' && pvpSession) {
       leaveOnlineRoom(false);
     }
@@ -656,8 +680,9 @@ let count = 0;
     el('studyTitle').textContent = Classics.getTitle(studyGame, lang);
     const note = Classics.getNote(studyGame, lang);
     const noteEl = el('studyNote');
+    const hideSpoiler = studyGuess && studyPly < studyStates.length - 1;
     noteEl.textContent = note;
-    noteEl.hidden = !note;
+    noteEl.hidden = !note || hideSpoiler;
 
     const movesBox = el('studyMoves');
     movesBox.textContent = '';
@@ -930,19 +955,19 @@ let count = 0;
     }
   }
 
-  // Render crisp 700x660 PNG of the current Connect Four board using pure 2D Canvas
+  // Render crisp 700x696 PNG of the current Connect Four board with A-G coordinates using pure 2D Canvas
   function renderBoardPngBlob() {
     const cur = activeBoardState();
     return new Promise(resolve => {
       const canvas = document.createElement('canvas');
       canvas.width = 700;
-      canvas.height = 660;
+      canvas.height = 696;
       const ctx = canvas.getContext('2d');
       if (!ctx) { resolve(null); return; }
 
       // Background
       ctx.fillStyle = '#f4f1e8';
-      ctx.fillRect(0, 0, 700, 660);
+      ctx.fillRect(0, 0, 700, 696);
 
       // Frame
       const grad = ctx.createLinearGradient(0, 60, 0, 660);
@@ -999,9 +1024,19 @@ let count = 0;
         ctx.fill();
       }
 
+      // Column A-G coordinates below board frame
+      ctx.fillStyle = '#5d564c';
+      ctx.font = 'bold 18px system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let c = 0; c < E.COLS; c++) {
+        ctx.fillText(COL_LETTERS[c], c * 100 + 50, 679);
+      }
+
       // Header text above board
       ctx.fillStyle = '#2c2a26';
       ctx.font = 'bold 24px system-ui, sans-serif';
+      ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
       ctx.fillText(`${T('title')} · ${el('statusText').textContent}`, 16, 30);
 
@@ -1070,7 +1105,7 @@ let count = 0;
     pausedForReview = (mode === 'ai' && !state.finished && state.turn !== humanColor);
     evalResults = null;
     el('ioImportInput').value = '';
-    if (ioDialog.open) ioDialog.close();
+    if (shareDialog.open) shareDialog.close();
     render();
     showToast(T('ioImportOk'));
   }
@@ -1126,7 +1161,24 @@ let count = 0;
       state = res.state;
       count = state.ply;
       animatedPly = 0;
+      pendingUndoReq = null;
       if (pvpRole === 'host') broadcastSpectatorSync();
+      render();
+    } else if (res.kind === 'undo_req') {
+      if (pvpIsSpectator) return;
+      pendingUndoReq = { seq: res.seq, reqId: res.reqId };
+      render();
+    } else if (res.kind === 'undo_res') {
+      if (pvpIsSpectator) return;
+      if (res.accept && res.state) {
+        state = res.state;
+        count = state.ply;
+        animatedPly = 0;
+        if (pvpRole === 'host') broadcastSpectatorSync();
+        showToast(T('undoApproved'));
+      } else {
+        showToast(T('undoDeclined'));
+      }
       render();
     } else if (res.kind === 'hello') {
       pvpHostColor = res.hostColor;
@@ -1162,6 +1214,7 @@ let count = 0;
     pvpSpectatorCount = 0;
     pvpStale = false;
     pendingAssistReq = null;
+    pendingUndoReq = null;
     assistMode = role === 'host' ? E.normalizeAssistMode(initialAssist || 'off') : 'off';
     if (!isEvalAllowedNow()) showEval = false;
     syncAssistSelects();
@@ -1243,6 +1296,7 @@ let count = 0;
     pvpSpectatorCount = 0;
     pvpStale = false;
     pendingAssistReq = null;
+    pendingUndoReq = null;
     if (location.protocol !== 'file:') {
       const url = new URL(location.href);
       if (url.searchParams.has('room')) {
@@ -1403,7 +1457,17 @@ let count = 0;
         bg = '#f2d3d0';
         fg = '#7a1f1c';
       }
-      evalLayer.appendChild(svgEl('rect', {
+      const g = svgEl('g');
+      const title = svgEl('title');
+      if (/^W(\d+)$/.test(item.label)) {
+        title.textContent = T('evalWinIn').replace('{n}', item.label.slice(1));
+      } else if (/^L(\d+)$/.test(item.label)) {
+        title.textContent = T('evalLossIn').replace('{n}', item.label.slice(1));
+      } else {
+        title.textContent = `${COL_LETTERS[item.col]}: ${item.label}`;
+      }
+      g.appendChild(title);
+      g.appendChild(svgEl('rect', {
         x: cx - 35,
         y: 11,
         width: 70,
@@ -1421,7 +1485,8 @@ let count = 0;
         'font-family': 'system-ui, sans-serif'
       });
       txt.textContent = item.label;
-      evalLayer.appendChild(txt);
+      g.appendChild(txt);
+      evalLayer.appendChild(g);
     }
   }
 
@@ -1538,7 +1603,10 @@ let count = 0;
 
     const consentBanner = el('pvpConsentBanner');
     if (consentBanner) {
-      if (mode === 'online' && pendingAssistReq && !pvpIsSpectator) {
+      if (mode === 'online' && pendingUndoReq && !pvpIsSpectator) {
+        el('pvpConsentText').textContent = T('undoReqIncoming');
+        consentBanner.hidden = false;
+      } else if (mode === 'online' && pendingAssistReq && !pvpIsSpectator) {
         el('pvpConsentText').textContent = T('assistReqIncoming').replace('{mode}', assistModeLabel(pendingAssistReq.assistMode));
         consentBanner.hidden = false;
       } else {
@@ -1557,18 +1625,23 @@ let count = 0;
     modeBadge.className = 'mode-badge';
     if (mode === 'ai') {
       modeBadge.textContent = T('modeAi');
+      modeBadge.hidden = true;
     } else if (mode === 'local') {
       modeBadge.textContent = T('modeLocal');
       modeBadge.classList.add('is-local');
+      modeBadge.hidden = false;
     } else if (mode === 'study') {
       modeBadge.textContent = T('badgeStudy');
       modeBadge.classList.add('is-study');
+      modeBadge.hidden = false;
     } else if (mode === 'setup') {
       modeBadge.textContent = T('badgeSetup');
       modeBadge.classList.add('is-endgame');
+      modeBadge.hidden = false;
     } else {
       modeBadge.textContent = pvpIsSpectator ? T('spectating') : T('modeOnline');
       modeBadge.classList.add('is-pvp');
+      modeBadge.hidden = false;
     }
 
     if (mode === 'online') {
@@ -1600,8 +1673,19 @@ let count = 0;
     el('evalBtn').disabled = !evalAllowed;
     el('evalBtn').setAttribute('aria-pressed', String(showEval && evalAllowed));
     evalStrengthSelect.hidden = !evalAllowed;
+    const evalPill = el('evalProfilePill');
+    if (evalPill) {
+      const showPill = showEval && evalAllowed && mode !== 'setup';
+      evalPill.hidden = !showPill;
+      evalPill.classList.toggle('is-play-mode', mode !== 'study');
+      const profKey = evalProfile === 'fast' ? 'evalFast' : (evalProfile === 'ultra' ? 'evalUltra' : 'evalDeep');
+      evalPill.textContent = `◎ ${T(profKey)}`;
+      evalPill.setAttribute('aria-label', `${T('evalStrengthLabel')}: ${T(profKey)}`);
+    }
     el('swapBtn').disabled = mode === 'local' || (mode === 'online' && (!pvpSession?.isOpen() || pvpRole !== 'host'));
-    el('newGameBtn').disabled = mode === 'online' && (!pvpSession?.isOpen() || pvpIsSpectator);
+    const newGameBtn = el('newGameBtn');
+    newGameBtn.disabled = mode === 'online' && (!pvpSession?.isOpen() || pvpIsSpectator);
+    newGameBtn.classList.toggle('primary-btn', state.finished && mode !== 'study' && mode !== 'setup');
   }
 
   function render() {
@@ -1720,14 +1804,6 @@ let count = 0;
     modeDialog.close();
     enterSetupMode();
   };
-  el('ioMenuBtn').onclick = () => {
-    modeDialog.close();
-    ioDialog.showModal();
-  };
-  el('openShareFromMenuBtn').onclick = () => {
-    modeDialog.close();
-    shareDialog.showModal();
-  };
 
   el('backToStudyBtn').onclick = () => {
     if (!studyReturnBackup) return;
@@ -1784,6 +1860,14 @@ let count = 0;
     el('studyStatus').textContent = studyGuess ? T('studyGuessPrompt') : '';
     render();
   };
+  if (el('studyNextGameBtn')) {
+    el('studyNextGameBtn').onclick = () => {
+      if (!Classics.GAMES.length) return;
+      const idx = studyGame ? Classics.GAMES.findIndex(g => g.id === studyGame.id) : -1;
+      const next = Classics.GAMES[(idx + 1) % Classics.GAMES.length];
+      loadStudyGame(next);
+    };
+  }
   el('studyTakeoverBtn').onclick = () => {
     stopStudyAuto();
     const cur = studyStates[studyPly];
@@ -1825,6 +1909,16 @@ let count = 0;
     if (showEval) render();
   };
 
+  if (el('evalProfilePill')) {
+    el('evalProfilePill').onclick = () => {
+      const order = ['fast', 'deep', 'ultra'];
+      evalProfile = order[(order.indexOf(evalProfile) + 1) % order.length];
+      evalStrengthSelect.value = evalProfile;
+      savePrefs();
+      render();
+    };
+  }
+
   el('undoBtn').onclick = handleUndo;
   el('redoBtn').onclick = handleRedo;
   el('evalBtn').onclick = ev => {
@@ -1838,9 +1932,7 @@ let count = 0;
   el('swapBtn').onclick = handleSwap;
   el('newGameBtn').onclick = handleNewGame;
 
-  // Save / Load Notation (#ioDialog) actions
-  el('ioCopyNotationBtn').onclick = ev => copyText(buildNotationText(), T('notationCopied'), ev.currentTarget);
-  el('ioCopyUrlBtn').onclick = ev => copyText(buildPositionUrl(), T('linkCopied'), ev.currentTarget);
+  // Save / Load Notation (merged into #shareDialog) actions
   el('ioDownloadTxtBtn').onclick = ev => handleDownloadTxtNotation(ev.currentTarget);
   el('ioImportBtn').onclick = ev => handleImportNotation(ev.currentTarget);
 
@@ -1868,7 +1960,25 @@ let count = 0;
     showToast(T('assistReqSent'), ev.currentTarget);
   };
   el('pvpConsentAcceptBtn').onclick = () => {
-    if (!pendingAssistReq || !pvpSession || !pvpSession.isOpen()) return;
+    if (!pvpSession || !pvpSession.isOpen()) return;
+    if (pendingUndoReq) {
+      const req = pendingUndoReq;
+      pendingUndoReq = null;
+      if (state.ply === req.seq && state.history.length > 0) {
+        const prev = E.undoMove(state);
+        if (prev) {
+          state = prev;
+          count = state.ply;
+          animatedPly = 0;
+          pvpSession.send({ type: 'undo_res', accept: true, seq: req.seq, reqId: req.reqId });
+          if (pvpRole === 'host') broadcastSpectatorSync();
+          showToast(T('undoApproved'));
+        }
+      }
+      render();
+      return;
+    }
+    if (!pendingAssistReq) return;
     const req = pendingAssistReq;
     pendingAssistReq = null;
     assistMode = E.normalizeAssistMode(req.assistMode);
@@ -1881,7 +1991,16 @@ let count = 0;
     render();
   };
   el('pvpConsentDeclineBtn').onclick = () => {
-    if (!pendingAssistReq || !pvpSession || !pvpSession.isOpen()) return;
+    if (!pvpSession || !pvpSession.isOpen()) return;
+    if (pendingUndoReq) {
+      const req = pendingUndoReq;
+      pendingUndoReq = null;
+      pvpSession.send({ type: 'undo_res', accept: false, seq: req.seq, reqId: req.reqId });
+      showToast(T('undoDeclined'));
+      render();
+      return;
+    }
+    if (!pendingAssistReq) return;
     const req = pendingAssistReq;
     pendingAssistReq = null;
     pvpSession.send({ type: 'assist_res', accept: false, assistMode: req.assistMode, reqId: req.reqId });
@@ -1944,7 +2063,7 @@ let count = 0;
   };
 
   // Allow clicking backdrop outside dialogs to dismiss cleanly
-  for (const d of [modeDialog, studyDialog, shareDialog, ioDialog, qrDialog, pvpDialog, helpDialog]) {
+  for (const d of [modeDialog, studyDialog, shareDialog, qrDialog, pvpDialog, helpDialog]) {
     if (!d) continue;
     d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
   }
@@ -1955,7 +2074,7 @@ let count = 0;
       errorBanner.hidden = true;
       return;
     }
-    if (helpDialog.open || pvpDialog.open || modeDialog.open || shareDialog.open || ioDialog.open || qrDialog.open || studyDialog.open) return;
+    if (helpDialog.open || pvpDialog.open || modeDialog.open || shareDialog.open || qrDialog.open || studyDialog.open) return;
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
 

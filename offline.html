@@ -192,7 +192,15 @@ select {
 }
 
 #language {
-  max-width: 7.4rem;
+  max-width: 12rem;
+}
+
+.help-lang-row {
+  margin-bottom: 10px;
+}
+
+.help-lang-row label {
+  font-weight: 600;
 }
 
 #levelSelect {
@@ -214,12 +222,12 @@ select {
 }
 
 .pvp-badge {
-  min-height: 32px;
-  padding: 3px 10px;
+  min-height: var(--tap-min);
+  padding: 4px 12px;
   border-radius: 999px;
   background: #e6f0ea;
   color: #23523c;
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -268,6 +276,11 @@ button:disabled {
   margin-inline-start: auto;
 }
 
+.consent-actions .mini-pill {
+  min-height: var(--tap-min);
+  padding: 4px 12px;
+}
+
 .consent-actions .mini-pill:not(.primary-btn) {
   background: var(--btn);
   color: var(--ink);
@@ -279,7 +292,7 @@ button:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 1.5rem;
+  min-height: 34px;
   padding: 0 4px;
   font-size: 0.86rem;
   color: var(--muted);
@@ -328,14 +341,20 @@ button:disabled {
 
 .mini-pill {
   min-width: 0;
-  min-height: 28px;
-  padding: 2px 10px;
-  font-size: 0.76rem;
+  min-height: 32px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
   font-weight: 600;
   border-radius: 999px;
   background: var(--accent);
   color: var(--accent-ink);
   white-space: nowrap;
+}
+
+.eval-profile-pill {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
 }
 
 /* Scrollable interactive move log */
@@ -346,7 +365,7 @@ button:disabled {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 2px 4px;
-  min-height: 32px;
+  min-height: 38px;
   scrollbar-width: thin;
   min-width: 0;
 }
@@ -360,10 +379,10 @@ button:disabled {
 .move-chip {
   flex: 0 0 auto;
   min-width: 0;
-  min-height: 26px;
-  padding: 2px 8px;
-  border-radius: 7px;
-  font-size: 0.78rem;
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
   background: var(--surface);
   border: 1px solid var(--line);
   color: var(--ink);
@@ -479,10 +498,17 @@ button:disabled {
   border: 1px solid var(--line);
 }
 
-.action-bar button[aria-pressed="true"] {
+.action-bar button[aria-pressed="true"],
+.action-bar button.primary-btn {
   background: var(--accent);
   color: var(--accent-ink);
   border-color: var(--accent);
+}
+
+.action-bar button.confirm-pending {
+  background: #f5e6e4;
+  color: #7a2320;
+  border-color: var(--red-btn);
 }
 
 .btn-icon {
@@ -513,14 +539,6 @@ button:disabled {
   font-size: 0.78rem;
   font-weight: 700;
   text-align: center;
-}
-
-@media (max-width: 719px), (orientation: portrait) {
-  .action-bar.eval-open .eval-mini-sel:not([hidden]) {
-    display: block;
-    order: 10;
-    grid-column: 1 / -1;
-  }
 }
 
 /* Desktop / Wide Landscape 2-Column Layout (aligned 1:1 with xiangqi) */
@@ -573,10 +591,8 @@ button:disabled {
     flex: 1 1 0;
     max-width: none;
   }
-  #language {
-    flex: 1 1 0;
-    min-width: 0;
-    max-width: 112px;
+  .eval-profile-pill.is-play-mode {
+    display: none;
   }
   .status-area {
     grid-column: 2;
@@ -758,7 +774,7 @@ button:disabled {
   border-color: var(--accent);
 }
 .study-pills { display: flex; flex-wrap: wrap; gap: 5px; }
-.study-pills .pill-btn { flex: 0 1 auto; min-height: 30px; font-size: 0.76rem; }
+.study-pills .pill-btn { flex: 0 1 auto; min-height: 40px; padding: 6px 12px; font-size: 0.78rem; }
 .inline-status { margin: 0; font-size: 0.8rem; color: var(--accent); min-height: 1em; }
 .inline-status:empty { display: none; }
 
@@ -961,11 +977,35 @@ p { margin: 0.35rem 0; }
   color: var(--muted);
 }
 
-/* Save / Load Notation Dialog */
-.io-import-section {
-  margin-top: 12px;
-  padding-top: 10px;
+/* Save / Load Notation Collapsible in Share Dialog */
+.io-details {
+  margin-top: 4px;
   border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+
+.io-details summary {
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.io-details-body {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.io-import-section {
+  display: grid;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.io-import-section h3 {
+  margin: 0;
 }
 
 .io-textarea {
@@ -1185,6 +1225,11 @@ p { margin: 0.35rem 0; }
   margin-inline-start: auto;
 }
 
+.error-actions .mini-pill {
+  min-height: var(--tap-min);
+  padding: 4px 12px;
+}
+
 .error-actions .mini-pill:not(.primary-btn) {
   background: var(--btn);
   color: var(--ink);
@@ -1342,7 +1387,7 @@ pre {
     <header class="topbar">
       <div class="title-group">
         <strong id="appTitle" data-text="title">Connect Four</strong>
-        <span id="modeBadge" class="mode-badge"></span>
+        <span id="modeBadge" class="mode-badge" hidden></span>
         <span class="version-line" dir="ltr"><small id="version"></small> <small class="author-tag">by TaiOne</small></span>
       </div>
       <div class="top-controls">
@@ -1361,7 +1406,6 @@ pre {
           <option value="yellow" data-text="assistYellow">Yellow only</option>
         </select>
         <button id="pvpRoomBadge" type="button" class="pvp-badge" hidden></button>
-        <select id="language" aria-label="Language"></select>
         <button id="quickShareBtn" type="button" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l7 7-7 7"/><path d="M21 12H10a7 7 0 0 0-7 7v1"/></svg></button>
         <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
       </div>
@@ -1374,6 +1418,7 @@ pre {
           <span id="statusText" data-text="redTurn">Red’s turn</span>
         </div>
         <div class="status-right">
+          <button id="evalProfilePill" type="button" class="mini-pill eval-profile-pill" hidden></button>
           <button id="resumeAiBtn" type="button" class="mini-pill" hidden data-text="resumeAiFromHere">▶ Let AI move</button>
           <button id="backToStudyBtn" type="button" class="mini-pill" hidden data-text="backToStudy">↩ Back to study</button>
           <span id="statusMeta" dir="ltr"></span>
@@ -1516,6 +1561,7 @@ pre {
       </div>
       <div class="study-pills">
         <button id="studyGuessBtn" type="button" class="pill-btn" aria-pressed="false" data-text="studyGuessMode">Guess move</button>
+        <button id="studyNextGameBtn" type="button" class="pill-btn" data-text="studyNextGame">Next puzzle</button>
         <button id="studyTakeoverBtn" type="button" class="pill-btn" data-text="studyTakeover">Play from here</button>
         <button id="studyShareBtn" type="button" class="pill-btn" data-text="studyShare">Share</button>
         <button id="studyListBtn" type="button" class="pill-btn" data-text="studyLibrary">Library</button>
@@ -1548,44 +1594,6 @@ pre {
         <strong data-text="endgameMode">Endgame setup</strong>
         <span data-text="endgameDesc">Build any gravity-legal 7×6 position and play or share</span>
       </button>
-      <button id="ioMenuBtn" type="button" class="menu-item">
-        <strong data-text="ioTitle">Save / Load notation</strong>
-        <span data-text="ioMenuDesc">Export or paste move lists, column sequences, 42-char boards, or share URLs</span>
-      </button>
-      <button id="openShareFromMenuBtn" type="button" class="menu-item">
-        <strong data-text="shareTitle">Share &amp; Notation</strong>
-        <span data-text="shareMenuDesc">Share board image, QR code, position link, or copy game notation</span>
-      </button>
-    </div>
-  </dialog>
-
-  <!-- Save / Load Notation Dialog -->
-  <dialog id="ioDialog" aria-labelledby="ioDialogTitle">
-    <form method="dialog" class="dialog-head">
-      <h2 id="ioDialogTitle" data-text="ioTitle">Save / Load notation</h2>
-      <button type="submit" class="icon-close" aria-label="Close">×</button>
-    </form>
-    <div class="notation-section">
-      <h3 data-text="ioExportHeading">Export current game</h3>
-      <div class="export-grid">
-        <button id="ioCopyNotationBtn" type="button" class="export-card">
-          <strong data-text="copyNotation">Copy game notation</strong>
-          <span data-text="copyNotationDesc">Copy move list (e.g. 1. D1 D2) to clipboard</span>
-        </button>
-        <button id="ioCopyUrlBtn" type="button" class="export-card">
-          <strong data-text="copyShareUrl">Copy position link</strong>
-          <span data-text="copyShareUrlDesc">URL restoring every move played</span>
-        </button>
-        <button id="ioDownloadTxtBtn" type="button" class="export-card export-card-wide">
-          <strong data-text="ioDownloadTxt">Download .txt notation</strong>
-          <span data-text="ioDownloadTxtDesc">Save move list and column string as a text file</span>
-        </button>
-      </div>
-    </div>
-    <div class="notation-section io-import-section">
-      <h3 data-text="ioImportHeading">Import notation / position</h3>
-      <textarea id="ioImportInput" class="io-textarea" rows="4" spellcheck="false" dir="auto"></textarea>
-      <button id="ioImportBtn" type="button" class="primary-btn full-btn" data-text="ioImportBtn">Load notation / position</button>
     </div>
   </dialog>
 
@@ -1632,6 +1640,20 @@ pre {
           <span data-text="copyNotationDesc">Copy move list (e.g. 1. D1 D2) to clipboard</span>
         </button>
       </div>
+      <details id="ioDetails" class="io-details">
+        <summary data-text="ioTitle">Save / Load notation</summary>
+        <div class="io-details-body">
+          <button id="ioDownloadTxtBtn" type="button" class="export-card export-card-wide">
+            <strong data-text="ioDownloadTxt">Download .txt notation</strong>
+            <span data-text="ioDownloadTxtDesc">Save move list and column string as a text file</span>
+          </button>
+          <div class="io-import-section">
+            <h3 data-text="ioImportHeading">Import notation / position</h3>
+            <textarea id="ioImportInput" class="io-textarea" rows="3" spellcheck="false" dir="auto"></textarea>
+            <button id="ioImportBtn" type="button" class="primary-btn full-btn" data-text="ioImportBtn">Load notation / position</button>
+          </div>
+        </div>
+      </details>
     </div>
   </dialog>
 
@@ -1730,6 +1752,10 @@ pre {
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" type="submit" class="icon-close" aria-label="Close">×</button>
     </form>
+    <div class="pref-row help-lang-row">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
     <h3 data-text="rulesTitle">How to Play</h3>
     <p data-text="rulesText"></p>
     <p data-text="fixedVersion"></p>
@@ -1769,7 +1795,7 @@ SOFTWARE.</pre></details>
   </div>
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
@@ -1945,7 +1971,15 @@ const messages = {
     "errorBannerText": "Something went wrong. You can reload or reset saved settings.",
     "errorResetBtn": "Reset settings",
     "errorReloadBtn": "Reload",
-    "errorDismiss": "Dismiss"
+    "errorDismiss": "Dismiss",
+    "newGameConfirm": "Tap New Game again to restart",
+    "studyNextGame": "Next puzzle",
+    "undoReqSent": "Undo requested — waiting for opponent…",
+    "undoReqIncoming": "Opponent requests to undo the last move",
+    "undoApproved": "Undo accepted",
+    "undoDeclined": "Undo declined",
+    "evalWinIn": "Forced win in {n} plies",
+    "evalLossIn": "Forced loss in {n} plies"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -2117,7 +2151,15 @@ const messages = {
     "errorBannerText": "發生未預期錯誤，你可以重新載入或重設已儲存的設定。",
     "errorResetBtn": "重設設定",
     "errorReloadBtn": "重新載入",
-    "errorDismiss": "關閉提示"
+    "errorDismiss": "關閉提示",
+    "newGameConfirm": "再按一次「新一局」確認重開",
+    "studyNextGame": "下一題",
+    "undoReqSent": "已請求悔棋，等待對手同意…",
+    "undoReqIncoming": "對手請求悔棋（退回上一手）",
+    "undoApproved": "已同意悔棋",
+    "undoDeclined": "對手拒絕悔棋",
+    "evalWinIn": "{n} 半步必勝",
+    "evalLossIn": "{n} 半步必敗"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -2289,7 +2331,15 @@ const messages = {
     "errorBannerText": "发生意外错误，你可以重新加载或重置已保存的设置。",
     "errorResetBtn": "重置设置",
     "errorReloadBtn": "重新加载",
-    "errorDismiss": "关闭提示"
+    "errorDismiss": "关闭提示",
+    "newGameConfirm": "再按一次「新一局」确认重开",
+    "studyNextGame": "下一题",
+    "undoReqSent": "已请求悔棋，等待对手同意…",
+    "undoReqIncoming": "对手请求悔棋（退回上一手）",
+    "undoApproved": "已同意悔棋",
+    "undoDeclined": "对手拒绝悔棋",
+    "evalWinIn": "{n} 半步必胜",
+    "evalLossIn": "{n} 半步必败"
   },
   "ja": {
     "name": "日本語",
@@ -2461,7 +2511,15 @@ const messages = {
     "errorBannerText": "予期しないエラーが発生しました。再読み込みまたは設定のリセットができます。",
     "errorResetBtn": "設定をリセット",
     "errorReloadBtn": "再読み込み",
-    "errorDismiss": "閉じる"
+    "errorDismiss": "閉じる",
+    "newGameConfirm": "もう一度「新規対局」を押して開始",
+    "studyNextGame": "次の問題",
+    "undoReqSent": "待ったをリクエストしました…",
+    "undoReqIncoming": "相手が待った（1手戻す）をリクエストしています",
+    "undoApproved": "待ったが承認されました",
+    "undoDeclined": "待ったが拒否されました",
+    "evalWinIn": "{n}手先で必勝",
+    "evalLossIn": "{n}手先で必敗"
   },
   "ko": {
     "name": "한국어",
@@ -2633,7 +2691,15 @@ const messages = {
     "errorBannerText": "예기치 않은 오류가 발생했습니다. 새로고침하거나 저장된 설정을 초기화할 수 있습니다.",
     "errorResetBtn": "설정 초기화",
     "errorReloadBtn": "새로고침",
-    "errorDismiss": "닫기"
+    "errorDismiss": "닫기",
+    "newGameConfirm": "새 게임을 한 번 더 눌러 다시 시작",
+    "studyNextGame": "다음 문제",
+    "undoReqSent": "무르기를 요청했습니다…",
+    "undoReqIncoming": "상대가 무르기(한 수 되돌리기)를 요청했습니다",
+    "undoApproved": "무르기가 수락되었습니다",
+    "undoDeclined": "무르기가 거절되었습니다",
+    "evalWinIn": "{n}수 후 필승",
+    "evalLossIn": "{n}수 후 필패"
   },
   "es": {
     "name": "Español",
@@ -2805,7 +2871,15 @@ const messages = {
     "errorBannerText": "Algo salió mal. Puedes recargar o restablecer los ajustes guardados.",
     "errorResetBtn": "Restablecer",
     "errorReloadBtn": "Recargar",
-    "errorDismiss": "Cerrar"
+    "errorDismiss": "Cerrar",
+    "newGameConfirm": "Pulsa Nueva partida otra vez para reiniciar",
+    "studyNextGame": "Siguiente reto",
+    "undoReqSent": "Deshacer solicitado — esperando al rival…",
+    "undoReqIncoming": "El rival pide deshacer la última jugada",
+    "undoApproved": "Deshacer aceptado",
+    "undoDeclined": "Deshacer rechazado",
+    "evalWinIn": "Victoria forzada en {n} jugadas",
+    "evalLossIn": "Derrota forzada en {n} jugadas"
   },
   "pt": {
     "name": "Português",
@@ -2977,7 +3051,15 @@ const messages = {
     "errorBannerText": "Algo deu errado. Você pode recarregar ou redefinir as configurações salvas.",
     "errorResetBtn": "Redefinir",
     "errorReloadBtn": "Recarregar",
-    "errorDismiss": "Fechar"
+    "errorDismiss": "Fechar",
+    "newGameConfirm": "Toque em Novo jogo novamente para reiniciar",
+    "studyNextGame": "Próximo desafio",
+    "undoReqSent": "Desfazer solicitado — aguardando oponente…",
+    "undoReqIncoming": "O oponente pediu para desfazer a última jogada",
+    "undoApproved": "Desfazer aceito",
+    "undoDeclined": "Desfazer recusado",
+    "evalWinIn": "Vitória forçada em {n} lances",
+    "evalLossIn": "Derrota forçada em {n} lances"
   },
   "fr": {
     "name": "Français",
@@ -3149,7 +3231,15 @@ const messages = {
     "errorBannerText": "Une erreur est survenue. Vous pouvez recharger ou réinitialiser les réglages.",
     "errorResetBtn": "Réinitialiser",
     "errorReloadBtn": "Recharger",
-    "errorDismiss": "Fermer"
+    "errorDismiss": "Fermer",
+    "newGameConfirm": "Appuyez encore sur Nouvelle partie pour recommencer",
+    "studyNextGame": "Défi suivant",
+    "undoReqSent": "Annulation demandée — en attente…",
+    "undoReqIncoming": "L’adversaire demande à annuler le dernier coup",
+    "undoApproved": "Annulation acceptée",
+    "undoDeclined": "Annulation refusée",
+    "evalWinIn": "Victoire forcée en {n} demi-coups",
+    "evalLossIn": "Défaite forcée en {n} demi-coups"
   },
   "de": {
     "name": "Deutsch",
@@ -3321,7 +3411,15 @@ const messages = {
     "errorBannerText": "Ein Fehler ist aufgetreten. Du kannst neu laden oder die Einstellungen zurücksetzen.",
     "errorResetBtn": "Zurücksetzen",
     "errorReloadBtn": "Neu laden",
-    "errorDismiss": "Schließen"
+    "errorDismiss": "Schließen",
+    "newGameConfirm": "Erneut auf Neues Spiel tippen zum Neustart",
+    "studyNextGame": "Nächste Aufgabe",
+    "undoReqSent": "Rücknahme angefragt — warte auf Gegner…",
+    "undoReqIncoming": "Gegner möchte den letzten Zug zurücknehmen",
+    "undoApproved": "Rücknahme akzeptiert",
+    "undoDeclined": "Rücknahme abgelehnt",
+    "evalWinIn": "Erzwungener Sieg in {n} Halbzügen",
+    "evalLossIn": "Erzwungene Niederlage in {n} Halbzügen"
   },
   "it": {
     "name": "Italiano",
@@ -3493,7 +3591,15 @@ const messages = {
     "errorBannerText": "Si è verificato un errore. Puoi ricaricare o reimpostare le preferenze salvate.",
     "errorResetBtn": "Reimposta",
     "errorReloadBtn": "Ricarica",
-    "errorDismiss": "Chiudi"
+    "errorDismiss": "Chiudi",
+    "newGameConfirm": "Tocca ancora Nuova partita per ricominciare",
+    "studyNextGame": "Prossimo esercizio",
+    "undoReqSent": "Annullamento richiesto — in attesa…",
+    "undoReqIncoming": "L’avversario chiede di annullare l’ultima mossa",
+    "undoApproved": "Annullamento accettato",
+    "undoDeclined": "Annullamento rifiutato",
+    "evalWinIn": "Vittoria forzata in {n} semimosse",
+    "evalLossIn": "Sconfitta forzata in {n} semimosse"
   },
   "ru": {
     "name": "Русский",
@@ -3665,7 +3771,15 @@ const messages = {
     "errorBannerText": "Произошла ошибка. Вы можете перезагрузить страницу или сбросить настройки.",
     "errorResetBtn": "Сбросить",
     "errorReloadBtn": "Перезагрузить",
-    "errorDismiss": "Закрыть"
+    "errorDismiss": "Закрыть",
+    "newGameConfirm": "Нажмите «Новая игра» ещё раз для сброса",
+    "studyNextGame": "Следующая задача",
+    "undoReqSent": "Запрос отмены хода отправлен…",
+    "undoReqIncoming": "Соперник просит отменить последний ход",
+    "undoApproved": "Отмена хода принята",
+    "undoDeclined": "Отмена хода отклонена",
+    "evalWinIn": "Форсированная победа за {n} полуходов",
+    "evalLossIn": "Форсированное поражение за {n} полуходов"
   },
   "tr": {
     "name": "Türkçe",
@@ -3837,7 +3951,15 @@ const messages = {
     "errorBannerText": "Bir sorun oluştu. Sayfayı yenileyebilir veya kayıtlı ayarları sıfırlayabilirsiniz.",
     "errorResetBtn": "Ayarları sıfırla",
     "errorReloadBtn": "Yenile",
-    "errorDismiss": "Kapat"
+    "errorDismiss": "Kapat",
+    "newGameConfirm": "Yeniden başlatmak için Yeni Oyun’a tekrar dokunun",
+    "studyNextGame": "Sonraki bulmaca",
+    "undoReqSent": "Geri alma istendi — rakip bekleniyor…",
+    "undoReqIncoming": "Rakip son hamleyi geri almak istiyor",
+    "undoApproved": "Geri alma kabul edildi",
+    "undoDeclined": "Geri alma reddedildi",
+    "evalWinIn": "{n} yarım hamlede kesin galibiyet",
+    "evalLossIn": "{n} yarım hamlede kesin mağlubiyet"
   },
   "ar": {
     "name": "العربية",
@@ -4009,7 +4131,15 @@ const messages = {
     "errorBannerText": "حدث خطأ غير متوقع. يمكنك إعادة التحميل أو إعادة ضبط الإعدادات المحفوظة.",
     "errorResetBtn": "إعادة الضبط",
     "errorReloadBtn": "إعادة التحميل",
-    "errorDismiss": "إغلاق"
+    "errorDismiss": "إغلاق",
+    "newGameConfirm": "اضغط لعبة جديدة مرة أخرى لإعادة البدء",
+    "studyNextGame": "اللغز التالي",
+    "undoReqSent": "تم طلب التراجع — بانتظار الخصم…",
+    "undoReqIncoming": "الخصم يطلب التراجع عن آخر نقلة",
+    "undoApproved": "تمت الموافقة على التراجع",
+    "undoDeclined": "تم رفض التراجع",
+    "evalWinIn": "فوز حتمي خلال {n} نصف نقلة",
+    "evalLossIn": "خسارة حتمية خلال {n} نصف نقلة"
   },
   "hi": {
     "name": "हिन्दी",
@@ -4181,7 +4311,15 @@ const messages = {
     "errorBannerText": "कोई अनपेक्षित त्रुटि हुई। आप पृष्ठ पुनः लोड या सहेजी गई सेटिंग्स रीसेट कर सकते हैं।",
     "errorResetBtn": "सेटिंग्स रीसेट",
     "errorReloadBtn": "पुनः लोड",
-    "errorDismiss": "बंद करें"
+    "errorDismiss": "बंद करें",
+    "newGameConfirm": "पुनः आरंभ करने के लिए नया खेल फिर से दबाएं",
+    "studyNextGame": "अगली पहेली",
+    "undoReqSent": "पूर्ववत करने का अनुरोध भेजा गया…",
+    "undoReqIncoming": "प्रतिद्वंद्वी पिछली चाल वापस लेना चाहता है",
+    "undoApproved": "पूर्ववत स्वीकार किया गया",
+    "undoDeclined": "पूर्ववत अस्वीकार किया गया",
+    "evalWinIn": "{n} चालों में निश्चित जीत",
+    "evalLossIn": "{n} चालों में निश्चित हार"
   },
   "bn": {
     "name": "বাংলা",
@@ -4353,7 +4491,15 @@ const messages = {
     "errorBannerText": "একটি অপ্রত্যাশিত ত্রুটি ঘটেছে। আপনি পুনরায় লোড বা সংরক্ষিত সেটিংস রিসেট করতে পারেন।",
     "errorResetBtn": "রিসেট করুন",
     "errorReloadBtn": "পুনরায় লোড",
-    "errorDismiss": "বন্ধ করুন"
+    "errorDismiss": "বন্ধ করুন",
+    "newGameConfirm": "পুনরায় শুরু করতে নতুন খেলা আবার চাপুন",
+    "studyNextGame": "পরবর্তী ধাঁধা",
+    "undoReqSent": "পূর্বাবস্থায় ফেরার অনুরোধ পাঠানো হয়েছে…",
+    "undoReqIncoming": "প্রতিপক্ষ শেষ চালটি ফিরিয়ে নিতে চায়",
+    "undoApproved": "পূর্বাবস্থা গৃহীত হয়েছে",
+    "undoDeclined": "পূর্বাবস্থা প্রত্যাখ্যাত হয়েছে",
+    "evalWinIn": "{n} চালে নিশ্চিত জয়",
+    "evalLossIn": "{n} চালে নিশ্চিত পরাজয়"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -4525,7 +4671,15 @@ const messages = {
     "errorBannerText": "Terjadi kesalahan. Anda dapat memuat ulang atau mereset pengaturan tersimpan.",
     "errorResetBtn": "Reset pengaturan",
     "errorReloadBtn": "Muat ulang",
-    "errorDismiss": "Tutup"
+    "errorDismiss": "Tutup",
+    "newGameConfirm": "Ketuk Permainan Baru lagi untuk mulai ulang",
+    "studyNextGame": "Soal berikutnya",
+    "undoReqSent": "Permintaan urungkan dikirim…",
+    "undoReqIncoming": "Lawan meminta mengurungkan langkah terakhir",
+    "undoApproved": "Urungkan disetujui",
+    "undoDeclined": "Urungkan ditolak",
+    "evalWinIn": "Menang pasti dalam {n} setengah langkah",
+    "evalLossIn": "Kalah pasti dalam {n} setengah langkah"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -4697,7 +4851,15 @@ const messages = {
     "errorBannerText": "Đã xảy ra lỗi. Bạn có thể tải lại hoặc đặt lại cài đặt đã lưu.",
     "errorResetBtn": "Đặt lại",
     "errorReloadBtn": "Tải lại",
-    "errorDismiss": "Đóng"
+    "errorDismiss": "Đóng",
+    "newGameConfirm": "Chạm Ván mới lần nữa để bắt đầu lại",
+    "studyNextGame": "Bài tiếp theo",
+    "undoReqSent": "Đã gửi yêu cầu đi lại — đang chờ…",
+    "undoReqIncoming": "Đối thủ muốn đi lại nước vừa đánh",
+    "undoApproved": "Đã đồng ý đi lại",
+    "undoDeclined": "Đối thủ từ chối đi lại",
+    "evalWinIn": "Chắc thắng sau {n} nửa nước",
+    "evalLossIn": "Chắc thua sau {n} nửa nước"
   },
   "th": {
     "name": "ไทย",
@@ -4869,7 +5031,15 @@ const messages = {
     "errorBannerText": "เกิดข้อผิดพลาด คุณสามารถโหลดใหม่หรือรีเซ็ตการตั้งค่าที่บันทึกไว้ได้",
     "errorResetBtn": "รีเซ็ตการตั้งค่า",
     "errorReloadBtn": "โหลดใหม่",
-    "errorDismiss": "ปิด"
+    "errorDismiss": "ปิด",
+    "newGameConfirm": "แตะเกมใหม่อีกครั้งเพื่อเริ่มใหม่",
+    "studyNextGame": "โจทย์ถัดไป",
+    "undoReqSent": "ส่งคำขอย้อนกลับแล้ว — รอฝ่ายตรงข้าม…",
+    "undoReqIncoming": "ฝ่ายตรงข้ามขอย้อนกลับตาเดินล่าสุด",
+    "undoApproved": "ยอมรับการย้อนกลับแล้ว",
+    "undoDeclined": "ปฏิเสธการย้อนกลับ",
+    "evalWinIn": "ชนะแน่นอนใน {n} ครึ่งตา",
+    "evalLossIn": "แพ้แน่นอนใน {n} ครึ่งตา"
   }
 };
 
@@ -7873,6 +8043,51 @@ const ConnectFourP2P = (() => {
       return { ok: true, kind: 'undo', state: prev };
     }
 
+    if (packet.type === 'undo_req') {
+      if (!state || state.ply === 0) return { ok: false, reason: 'nothingToUndo' };
+      if (!Number.isInteger(packet.seq) || packet.seq !== state.ply) {
+        return { ok: false, reason: 'undoSeqMismatch' };
+      }
+      return {
+        ok: true,
+        kind: 'undo_req',
+        seq: packet.seq,
+        reqId: typeof packet.reqId === 'string' ? packet.reqId : ''
+      };
+    }
+
+    if (packet.type === 'undo_res') {
+      if (typeof packet.accept !== 'boolean') {
+        return { ok: false, reason: 'invalidUndoRes' };
+      }
+      if (!Number.isInteger(packet.seq)) {
+        return { ok: false, reason: 'undoSeqMismatch' };
+      }
+      if (packet.accept) {
+        if (!state || state.ply === 0 || packet.seq !== state.ply) {
+          return { ok: false, reason: 'undoSeqMismatch' };
+        }
+        const prev = engine.undoMove(state);
+        if (!prev) return { ok: false, reason: 'undoFailed' };
+        return {
+          ok: true,
+          kind: 'undo_res',
+          accept: true,
+          seq: packet.seq,
+          state: prev,
+          reqId: typeof packet.reqId === 'string' ? packet.reqId : ''
+        };
+      }
+      return {
+        ok: true,
+        kind: 'undo_res',
+        accept: false,
+        seq: packet.seq,
+        state: null,
+        reqId: typeof packet.reqId === 'string' ? packet.reqId : ''
+      };
+    }
+
     if (packet.type === 'hello') {
       if (packet.hostColor !== engine.RED && packet.hostColor !== engine.YELLOW) {
         return { ok: false, reason: 'invalidHostColor' };
@@ -8397,7 +8612,6 @@ let count = 0;
   const modeDialog = el('modeDialog');
   const studyDialog = el('studyDialog');
   const shareDialog = el('shareDialog');
-  const ioDialog = el('ioDialog');
   const qrDialog = el('qrDialog');
   const pvpDialog = el('pvpDialog');
   const errorBanner = el('errorBanner');
@@ -8511,6 +8725,18 @@ let count = 0;
   let evalTimer = null;
   let animatedPly = 0;
   let lastDropDurMs = 0;
+  let newGameConfirmUntil = 0;
+  let newGameConfirmTimer = null;
+
+  function clearNewGameConfirm() {
+    newGameConfirmUntil = 0;
+    if (newGameConfirmTimer) {
+      clearTimeout(newGameConfirmTimer);
+      newGameConfirmTimer = null;
+    }
+    const btn = el('newGameBtn');
+    if (btn) btn.classList.remove('confirm-pending');
+  }
 
   function dropDurationMs(row) {
     try {
@@ -8556,9 +8782,10 @@ let count = 0;
   let pvpStale = false;
   let assistMode = 'off'; // 'off' | 'both' | 'red' | 'yellow'
   let pendingAssistReq = null; // { assistMode, reqId }
+  let pendingUndoReq = null; // { seq, reqId }
 
   function closeAllDialogs() {
-    for (const d of [modeDialog, studyDialog, shareDialog, ioDialog, qrDialog, pvpDialog, helpDialog]) {
+    for (const d of [modeDialog, studyDialog, shareDialog, qrDialog, pvpDialog, helpDialog]) {
       if (d && d.open) d.close();
     }
   }
@@ -8765,6 +8992,7 @@ let count = 0;
   function applyLocalMove(col, animate = true) {
     const next = E.applyMove(state, col);
     if (!next) return false;
+    clearNewGameConfirm();
     state = next;
     count = state.ply;
     animatedPly = animate ? state.ply : 0;
@@ -8858,17 +9086,12 @@ let count = 0;
 
   function handleUndo() {
     if (state.history.length === 0) return;
+    clearNewGameConfirm();
     if (mode === 'online') {
       if (!pvpSession || !pvpSession.isOpen() || pvpIsSpectator) return;
-      const seq = state.ply;
-      const prev = E.undoMove(state);
-      if (!prev) return;
-      state = prev;
-      count = state.ply;
-      animatedPly = 0;
-      pvpSession.send({ type: 'undo', seq });
-      broadcastSpectatorSync();
-      render();
+      const reqId = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      pvpSession.send({ type: 'undo_req', seq: state.ply, reqId });
+      showToast(T('undoReqSent'), el('undoBtn'));
       return;
     }
 
@@ -8885,6 +9108,7 @@ let count = 0;
 
   function handleRedo() {
     if (mode === 'online' || state.redoStack.length === 0) return;
+    clearNewGameConfirm();
     cancelAI();
     const next = E.redoMove(state);
     if (next) {
@@ -8897,12 +9121,26 @@ let count = 0;
   }
 
   function handleNewGame() {
+    const needsConfirm = mode !== 'study' && mode !== 'setup' && !state.finished && state.ply >= 2;
+    if (needsConfirm && Date.now() > newGameConfirmUntil) {
+      newGameConfirmUntil = Date.now() + 3000;
+      if (newGameConfirmTimer) clearTimeout(newGameConfirmTimer);
+      const btn = el('newGameBtn');
+      if (btn) btn.classList.add('confirm-pending');
+      showToast(T('newGameConfirm'), btn);
+      newGameConfirmTimer = setTimeout(() => {
+        clearNewGameConfirm();
+      }, 3000);
+      return;
+    }
+    clearNewGameConfirm();
     cancelAI();
     stopStudyAuto();
     pausedForReview = false;
     studyReturnBackup = null;
     if (mode === 'online') {
       if (!pvpSession || !pvpSession.isOpen() || pvpIsSpectator) return;
+      pendingUndoReq = null;
       state = E.createInitialState();
       count = 0;
       animatedPly = 0;
@@ -8947,6 +9185,7 @@ let count = 0;
   }
 
   function setMode(nextMode) {
+    clearNewGameConfirm();
     if (nextMode !== 'online' && pvpSession) {
       leaveOnlineRoom(false);
     }
@@ -9020,8 +9259,9 @@ let count = 0;
     el('studyTitle').textContent = Classics.getTitle(studyGame, lang);
     const note = Classics.getNote(studyGame, lang);
     const noteEl = el('studyNote');
+    const hideSpoiler = studyGuess && studyPly < studyStates.length - 1;
     noteEl.textContent = note;
-    noteEl.hidden = !note;
+    noteEl.hidden = !note || hideSpoiler;
 
     const movesBox = el('studyMoves');
     movesBox.textContent = '';
@@ -9294,19 +9534,19 @@ let count = 0;
     }
   }
 
-  // Render crisp 700x660 PNG of the current Connect Four board using pure 2D Canvas
+  // Render crisp 700x696 PNG of the current Connect Four board with A-G coordinates using pure 2D Canvas
   function renderBoardPngBlob() {
     const cur = activeBoardState();
     return new Promise(resolve => {
       const canvas = document.createElement('canvas');
       canvas.width = 700;
-      canvas.height = 660;
+      canvas.height = 696;
       const ctx = canvas.getContext('2d');
       if (!ctx) { resolve(null); return; }
 
       // Background
       ctx.fillStyle = '#f4f1e8';
-      ctx.fillRect(0, 0, 700, 660);
+      ctx.fillRect(0, 0, 700, 696);
 
       // Frame
       const grad = ctx.createLinearGradient(0, 60, 0, 660);
@@ -9363,9 +9603,19 @@ let count = 0;
         ctx.fill();
       }
 
+      // Column A-G coordinates below board frame
+      ctx.fillStyle = '#5d564c';
+      ctx.font = 'bold 18px system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let c = 0; c < E.COLS; c++) {
+        ctx.fillText(COL_LETTERS[c], c * 100 + 50, 679);
+      }
+
       // Header text above board
       ctx.fillStyle = '#2c2a26';
       ctx.font = 'bold 24px system-ui, sans-serif';
+      ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
       ctx.fillText(`${T('title')} · ${el('statusText').textContent}`, 16, 30);
 
@@ -9434,7 +9684,7 @@ let count = 0;
     pausedForReview = (mode === 'ai' && !state.finished && state.turn !== humanColor);
     evalResults = null;
     el('ioImportInput').value = '';
-    if (ioDialog.open) ioDialog.close();
+    if (shareDialog.open) shareDialog.close();
     render();
     showToast(T('ioImportOk'));
   }
@@ -9490,7 +9740,24 @@ let count = 0;
       state = res.state;
       count = state.ply;
       animatedPly = 0;
+      pendingUndoReq = null;
       if (pvpRole === 'host') broadcastSpectatorSync();
+      render();
+    } else if (res.kind === 'undo_req') {
+      if (pvpIsSpectator) return;
+      pendingUndoReq = { seq: res.seq, reqId: res.reqId };
+      render();
+    } else if (res.kind === 'undo_res') {
+      if (pvpIsSpectator) return;
+      if (res.accept && res.state) {
+        state = res.state;
+        count = state.ply;
+        animatedPly = 0;
+        if (pvpRole === 'host') broadcastSpectatorSync();
+        showToast(T('undoApproved'));
+      } else {
+        showToast(T('undoDeclined'));
+      }
       render();
     } else if (res.kind === 'hello') {
       pvpHostColor = res.hostColor;
@@ -9526,6 +9793,7 @@ let count = 0;
     pvpSpectatorCount = 0;
     pvpStale = false;
     pendingAssistReq = null;
+    pendingUndoReq = null;
     assistMode = role === 'host' ? E.normalizeAssistMode(initialAssist || 'off') : 'off';
     if (!isEvalAllowedNow()) showEval = false;
     syncAssistSelects();
@@ -9607,6 +9875,7 @@ let count = 0;
     pvpSpectatorCount = 0;
     pvpStale = false;
     pendingAssistReq = null;
+    pendingUndoReq = null;
     if (location.protocol !== 'file:') {
       const url = new URL(location.href);
       if (url.searchParams.has('room')) {
@@ -9767,7 +10036,17 @@ let count = 0;
         bg = '#f2d3d0';
         fg = '#7a1f1c';
       }
-      evalLayer.appendChild(svgEl('rect', {
+      const g = svgEl('g');
+      const title = svgEl('title');
+      if (/^W(\d+)$/.test(item.label)) {
+        title.textContent = T('evalWinIn').replace('{n}', item.label.slice(1));
+      } else if (/^L(\d+)$/.test(item.label)) {
+        title.textContent = T('evalLossIn').replace('{n}', item.label.slice(1));
+      } else {
+        title.textContent = `${COL_LETTERS[item.col]}: ${item.label}`;
+      }
+      g.appendChild(title);
+      g.appendChild(svgEl('rect', {
         x: cx - 35,
         y: 11,
         width: 70,
@@ -9785,7 +10064,8 @@ let count = 0;
         'font-family': 'system-ui, sans-serif'
       });
       txt.textContent = item.label;
-      evalLayer.appendChild(txt);
+      g.appendChild(txt);
+      evalLayer.appendChild(g);
     }
   }
 
@@ -9902,7 +10182,10 @@ let count = 0;
 
     const consentBanner = el('pvpConsentBanner');
     if (consentBanner) {
-      if (mode === 'online' && pendingAssistReq && !pvpIsSpectator) {
+      if (mode === 'online' && pendingUndoReq && !pvpIsSpectator) {
+        el('pvpConsentText').textContent = T('undoReqIncoming');
+        consentBanner.hidden = false;
+      } else if (mode === 'online' && pendingAssistReq && !pvpIsSpectator) {
         el('pvpConsentText').textContent = T('assistReqIncoming').replace('{mode}', assistModeLabel(pendingAssistReq.assistMode));
         consentBanner.hidden = false;
       } else {
@@ -9921,18 +10204,23 @@ let count = 0;
     modeBadge.className = 'mode-badge';
     if (mode === 'ai') {
       modeBadge.textContent = T('modeAi');
+      modeBadge.hidden = true;
     } else if (mode === 'local') {
       modeBadge.textContent = T('modeLocal');
       modeBadge.classList.add('is-local');
+      modeBadge.hidden = false;
     } else if (mode === 'study') {
       modeBadge.textContent = T('badgeStudy');
       modeBadge.classList.add('is-study');
+      modeBadge.hidden = false;
     } else if (mode === 'setup') {
       modeBadge.textContent = T('badgeSetup');
       modeBadge.classList.add('is-endgame');
+      modeBadge.hidden = false;
     } else {
       modeBadge.textContent = pvpIsSpectator ? T('spectating') : T('modeOnline');
       modeBadge.classList.add('is-pvp');
+      modeBadge.hidden = false;
     }
 
     if (mode === 'online') {
@@ -9964,8 +10252,19 @@ let count = 0;
     el('evalBtn').disabled = !evalAllowed;
     el('evalBtn').setAttribute('aria-pressed', String(showEval && evalAllowed));
     evalStrengthSelect.hidden = !evalAllowed;
+    const evalPill = el('evalProfilePill');
+    if (evalPill) {
+      const showPill = showEval && evalAllowed && mode !== 'setup';
+      evalPill.hidden = !showPill;
+      evalPill.classList.toggle('is-play-mode', mode !== 'study');
+      const profKey = evalProfile === 'fast' ? 'evalFast' : (evalProfile === 'ultra' ? 'evalUltra' : 'evalDeep');
+      evalPill.textContent = `◎ ${T(profKey)}`;
+      evalPill.setAttribute('aria-label', `${T('evalStrengthLabel')}: ${T(profKey)}`);
+    }
     el('swapBtn').disabled = mode === 'local' || (mode === 'online' && (!pvpSession?.isOpen() || pvpRole !== 'host'));
-    el('newGameBtn').disabled = mode === 'online' && (!pvpSession?.isOpen() || pvpIsSpectator);
+    const newGameBtn = el('newGameBtn');
+    newGameBtn.disabled = mode === 'online' && (!pvpSession?.isOpen() || pvpIsSpectator);
+    newGameBtn.classList.toggle('primary-btn', state.finished && mode !== 'study' && mode !== 'setup');
   }
 
   function render() {
@@ -10084,14 +10383,6 @@ let count = 0;
     modeDialog.close();
     enterSetupMode();
   };
-  el('ioMenuBtn').onclick = () => {
-    modeDialog.close();
-    ioDialog.showModal();
-  };
-  el('openShareFromMenuBtn').onclick = () => {
-    modeDialog.close();
-    shareDialog.showModal();
-  };
 
   el('backToStudyBtn').onclick = () => {
     if (!studyReturnBackup) return;
@@ -10148,6 +10439,14 @@ let count = 0;
     el('studyStatus').textContent = studyGuess ? T('studyGuessPrompt') : '';
     render();
   };
+  if (el('studyNextGameBtn')) {
+    el('studyNextGameBtn').onclick = () => {
+      if (!Classics.GAMES.length) return;
+      const idx = studyGame ? Classics.GAMES.findIndex(g => g.id === studyGame.id) : -1;
+      const next = Classics.GAMES[(idx + 1) % Classics.GAMES.length];
+      loadStudyGame(next);
+    };
+  }
   el('studyTakeoverBtn').onclick = () => {
     stopStudyAuto();
     const cur = studyStates[studyPly];
@@ -10189,6 +10488,16 @@ let count = 0;
     if (showEval) render();
   };
 
+  if (el('evalProfilePill')) {
+    el('evalProfilePill').onclick = () => {
+      const order = ['fast', 'deep', 'ultra'];
+      evalProfile = order[(order.indexOf(evalProfile) + 1) % order.length];
+      evalStrengthSelect.value = evalProfile;
+      savePrefs();
+      render();
+    };
+  }
+
   el('undoBtn').onclick = handleUndo;
   el('redoBtn').onclick = handleRedo;
   el('evalBtn').onclick = ev => {
@@ -10202,9 +10511,7 @@ let count = 0;
   el('swapBtn').onclick = handleSwap;
   el('newGameBtn').onclick = handleNewGame;
 
-  // Save / Load Notation (#ioDialog) actions
-  el('ioCopyNotationBtn').onclick = ev => copyText(buildNotationText(), T('notationCopied'), ev.currentTarget);
-  el('ioCopyUrlBtn').onclick = ev => copyText(buildPositionUrl(), T('linkCopied'), ev.currentTarget);
+  // Save / Load Notation (merged into #shareDialog) actions
   el('ioDownloadTxtBtn').onclick = ev => handleDownloadTxtNotation(ev.currentTarget);
   el('ioImportBtn').onclick = ev => handleImportNotation(ev.currentTarget);
 
@@ -10232,7 +10539,25 @@ let count = 0;
     showToast(T('assistReqSent'), ev.currentTarget);
   };
   el('pvpConsentAcceptBtn').onclick = () => {
-    if (!pendingAssistReq || !pvpSession || !pvpSession.isOpen()) return;
+    if (!pvpSession || !pvpSession.isOpen()) return;
+    if (pendingUndoReq) {
+      const req = pendingUndoReq;
+      pendingUndoReq = null;
+      if (state.ply === req.seq && state.history.length > 0) {
+        const prev = E.undoMove(state);
+        if (prev) {
+          state = prev;
+          count = state.ply;
+          animatedPly = 0;
+          pvpSession.send({ type: 'undo_res', accept: true, seq: req.seq, reqId: req.reqId });
+          if (pvpRole === 'host') broadcastSpectatorSync();
+          showToast(T('undoApproved'));
+        }
+      }
+      render();
+      return;
+    }
+    if (!pendingAssistReq) return;
     const req = pendingAssistReq;
     pendingAssistReq = null;
     assistMode = E.normalizeAssistMode(req.assistMode);
@@ -10245,7 +10570,16 @@ let count = 0;
     render();
   };
   el('pvpConsentDeclineBtn').onclick = () => {
-    if (!pendingAssistReq || !pvpSession || !pvpSession.isOpen()) return;
+    if (!pvpSession || !pvpSession.isOpen()) return;
+    if (pendingUndoReq) {
+      const req = pendingUndoReq;
+      pendingUndoReq = null;
+      pvpSession.send({ type: 'undo_res', accept: false, seq: req.seq, reqId: req.reqId });
+      showToast(T('undoDeclined'));
+      render();
+      return;
+    }
+    if (!pendingAssistReq) return;
     const req = pendingAssistReq;
     pendingAssistReq = null;
     pvpSession.send({ type: 'assist_res', accept: false, assistMode: req.assistMode, reqId: req.reqId });
@@ -10308,7 +10642,7 @@ let count = 0;
   };
 
   // Allow clicking backdrop outside dialogs to dismiss cleanly
-  for (const d of [modeDialog, studyDialog, shareDialog, ioDialog, qrDialog, pvpDialog, helpDialog]) {
+  for (const d of [modeDialog, studyDialog, shareDialog, qrDialog, pvpDialog, helpDialog]) {
     if (!d) continue;
     d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
   }
@@ -10319,7 +10653,7 @@ let count = 0;
       errorBanner.hidden = true;
       return;
     }
-    if (helpDialog.open || pvpDialog.open || modeDialog.open || shareDialog.open || ioDialog.open || qrDialog.open || studyDialog.open) return;
+    if (helpDialog.open || pvpDialog.open || modeDialog.open || shareDialog.open || qrDialog.open || studyDialog.open) return;
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
 
