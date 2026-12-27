@@ -2,11 +2,18 @@
 
 > 家族共通規則與踩坑請見 [KNOWLEDGE-TWO-PLAYER.md](../../webapp-kit/docs/KNOWLEDGE-TWO-PLAYER.md) 與 [TWO-PLAYER-GAME-SPEC.md](../../webapp-kit/docs/TWO-PLAYER-GAME-SPEC.md)。專案專屬知識庫見 [KNOWLEDGE.md](KNOWLEDGE.md)（四層結構）。
 
-## 目前狀態（v003）
+## 目前狀態（v004）
 - **授權**：MIT（純 JS 49-bit 雙 32-bit Bitboard 引擎，單一輕量版即達人類天花板／精確殘局解，免另分 `connect-four-master`）。
 - **正式站**：`https://peterkuo.github.io/connect-four/`（Repo：`peterkuo/connect-four`，分支 `main`）。
 - **歷史版本**：已封存 `v001`（`history/v001.html` 與 `history/index.json`，自 commit `1c8acbd687d2a897946d9a69206f4cd38bfcaa5b`）。
-- **核心功能**：7×6 標準重力四子棋、L1–L6 校準 AI（PVS + 262K 置換表 + 非必敗剪枝，開局深度 15、中局深度 22、殘局 17 步精確秒解）、三檔漸進評估（依 `opponentLevel` 換算勝率；手機與打譜改採零跳動狀態列循環膠囊 `#evalProfilePill`）、名局打譜（`classics.js`，含防劇透猜棋與下一題）、擺殘局、統一分享與棋譜匯出入（`#quickShareBtn` → `#shareDialog` 內含摺疊匯入與 `.txt` 下載）、線上 P2P 雙向悔棋與電腦協助同意制＋8 人觀戰、單檔離線 `offline.html`（`Ctrl+S` / `⌘S`）。
+- **核心功能**：7×6 標準重力四子棋、L1–L6 校準 AI（PVS + 262K 置換表 + 非必敗剪枝，開局深度 15、中局深度 22、殘局 17 步精確秒解）、三檔漸進評估（依 `opponentLevel` 換算勝率；手機與打譜改採零跳動狀態列循環膠囊 `#evalProfilePill`）、`#evalBar` 勝率條（桌機左緣垂直／手機上緣水平 0px 擠移）、名局打譜（`classics.js`，含猜棋防洩題與下一題）、擺殘局（清空 3 秒確認）、統一分享與棋譜匯出入、線上 P2P 雙向悔棋與電腦協助同意制＋8 人觀戰、R163 護眼背景與功能區同步配色、單檔離線 `offline.html`（`Ctrl+S` / `⌘S`）。
+
+## Wave 2 對齊紀錄（v003 → v004，2026-12-27）
+- **stability-lint 全綠（0 error / 0 warn）**：`.pvp-section`/`.pvp-pane` 補 `grid-template-columns: minmax(0, 1fr)`（R157/R170）；`#helpDialog` footer 補精確 `https://peterkuo.github.io/webApps/` 回主頁連結並加 `verify.mjs`/`history.mjs` 精確白名單（R110）；`site.js` 改以 `getElementById('helpDialog')` 判讀說明彈窗（R168）。
+- **手機直向 390×844 改採 5 層 Flex 直列**：修復 `board-status-gap: 171px > 24px`（`.topbar` 單行 `≤52px`、`.board-stage { flex: 0 0 auto; }`、`#moveLog` `order: 4; flex: 1 1 auto;`、`#playBar` 貼底鎖 `44px–56px`）。
+- **R163 護眼背景與功能區配色**：6 組校準預設色票＋自訂 `<input type="color">`（WCAG 亮度推導並持久化至 `connect-four.prefs`，深色同步轉暗彈窗／徽章／棋譜與微降棋盤亮度），補齊 18 語系（每語系 **188 鍵**）。
+- **v2 體驗檢查**：新增 `#evalBar` 勝率條（0px 位移）與 `?` 勝率依據說明；猜棋模式同步隱藏／停用 AI 評估防洩題；擺殘局清空新增 3 秒二次確認（R099）。
+- **驗收結果（v004）**：重建 `offline.html`、`node --test tools/verify.mjs tests/connect-four.test.mjs` **27/27 PASS**、`stability-lint` **0 error / 0 warn**、`stability-smoke` **8/8 gates PASS**。
 
 ## REVIEW.md 產品打磨升級（v002 → v003，2026-12-26）
 - **修復三大高頻互動破綻**：

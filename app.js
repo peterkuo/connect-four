@@ -90,7 +90,7 @@ let count = 0;
   }
 
   function loadPrefs() {
-    const defaults = { schemaVersion: PREFS_SCHEMA, aiLevel: 4, evalProfile: 'deep' };
+    const defaults = { schemaVersion: PREFS_SCHEMA, aiLevel: 4, evalProfile: 'deep', bgTheme: 'warm', bgCustom: '#f4f1e8' };
     try {
       const raw = localStorage.getItem(prefsKey);
       if (raw) {
@@ -98,10 +98,14 @@ let count = 0;
         if (parsed && typeof parsed === 'object' && parsed.schemaVersion === PREFS_SCHEMA) {
           const lv = Number(parsed.aiLevel);
           const prof = parsed.evalProfile;
+          const bt = typeof parsed.bgTheme === 'string' ? parsed.bgTheme : 'warm';
+          const bc = /^#[0-9a-f]{6}$/i.test(String(parsed.bgCustom || '')) ? parsed.bgCustom : '#f4f1e8';
           return {
             schemaVersion: PREFS_SCHEMA,
             aiLevel: Number.isInteger(lv) && lv >= 1 && lv <= 6 ? lv : defaults.aiLevel,
-            evalProfile: (prof === 'fast' || prof === 'deep' || prof === 'ultra') ? prof : defaults.evalProfile
+            evalProfile: (prof === 'fast' || prof === 'deep' || prof === 'ultra') ? prof : defaults.evalProfile,
+            bgTheme: ['warm','parchment','sage','slate','walnut','charcoal','custom'].includes(bt) ? bt : 'warm',
+            bgCustom: bc
           };
         }
       }
@@ -123,7 +127,9 @@ let count = 0;
       localStorage.setItem(prefsKey, JSON.stringify({
         schemaVersion: PREFS_SCHEMA,
         aiLevel,
-        evalProfile
+        evalProfile,
+        bgTheme,
+        bgCustom
       }));
     } catch {}
   }
@@ -133,8 +139,92 @@ let count = 0;
   const prefs = loadPrefs();
   let aiLevel = prefs.aiLevel;
   let evalProfile = prefs.evalProfile; // 'fast' | 'deep' | 'ultra'
+  let bgTheme = prefs.bgTheme;
+  let bgCustom = prefs.bgCustom;
   levelSelect.value = String(aiLevel);
   evalStrengthSelect.value = evalProfile;
+
+  // R163 eye-care background presets & WCAG luminance derivation
+  const BG_PRESETS = {
+    warm: { bg: '#f4f1e8', surface: '#fbf9f3', btn: '#e7e2d5', btnActive: '#dcd5c4', ink: '#2c2a26', muted: '#5d564c', line: '#d6cfc0', accent: '#38574a', accentInk: '#ffffff', red: '#c93832', redBtn: '#b82f29', dark: false },
+    parchment: { bg: '#dfd9cb', surface: '#e8e2d5', btn: '#d5cebe', btnActive: '#cac1af', ink: '#27231e', muted: '#524b41', line: '#c4bba8', accent: '#355245', accentInk: '#ffffff', red: '#b22e28', redBtn: '#9f2822', dark: false },
+    sage: { bg: '#d3dfd4', surface: '#dfe9e0', btn: '#c8d6c9', btnActive: '#bacbbb', ink: '#1e2820', muted: '#465448', line: '#b4c6b6', accent: '#2c5540', accentInk: '#ffffff', red: '#b02e28', redBtn: '#9c2721', dark: false },
+    slate: { bg: '#d4dce3', surface: '#e0e7ed', btn: '#c8d2dc', btnActive: '#bac6d2', ink: '#1d252d', muted: '#47535f', line: '#b2beca', accent: '#2b4f6e', accentInk: '#ffffff', red: '#b02e28', redBtn: '#9c2721', dark: false },
+    walnut: { bg: '#231f1b', surface: '#2e2923', btn: '#3a332b', btnActive: '#463e34', ink: '#f3ece0', muted: '#c2b6a3', line: '#4d443a', accent: '#7da68d', accentInk: '#141c17', red: '#f28b82', redBtn: '#c94a42', dark: true },
+    charcoal: { bg: '#161918', surface: '#202523', btn: '#2a312e', btnActive: '#343d39', ink: '#eef1ed', muted: '#b1bbb5', line: '#3b4440', accent: '#7bb396', accentInk: '#111814', red: '#f28b82', redBtn: '#c94a42', dark: true }
+  };
+  function hexToRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) {
+    const c = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+    return '#' + c(r) + c(g) + c(b);
+  }
+  function relLum([r, g, b]) {
+    const f = c => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function deriveCustomPalette(hex) {
+    const rgb = hexToRgb(hex) || [244, 241, 232];
+    const dark = relLum(rgb) < 0.32;
+    const sh = d => rgbToHex(rgb[0] + d, rgb[1] + d, rgb[2] + d);
+    return {
+      bg: rgbToHex(...rgb),
+      surface: sh(dark ? 14 : 11),
+      btn: sh(dark ? 26 : -14),
+      btnActive: sh(dark ? 36 : -26),
+      ink: dark ? '#f2f0eb' : '#1f1d1a',
+      muted: dark ? '#c2beb5' : '#4a4640',
+      line: sh(dark ? 44 : -32),
+      accent: dark ? '#7cb396' : '#2f5242',
+      accentInk: dark ? '#101814' : '#ffffff',
+      red: dark ? '#f28b82' : '#b82f29',
+      redBtn: dark ? '#c94a42' : '#b82f29',
+      dark
+    };
+  }
+  function applyBgTheme(key, customHex) {
+    const p = key === 'custom' ? deriveCustomPalette(customHex) : (BG_PRESETS[key] || BG_PRESETS.warm);
+    const rs = document.documentElement.style;
+    rs.setProperty('--bg', p.bg);
+    rs.setProperty('--surface', p.surface);
+    rs.setProperty('--btn', p.btn);
+    rs.setProperty('--btn-active', p.btnActive);
+    rs.setProperty('--ink', p.ink);
+    rs.setProperty('--muted', p.muted);
+    rs.setProperty('--line', p.line);
+    rs.setProperty('--accent', p.accent);
+    rs.setProperty('--accent-ink', p.accentInk);
+    rs.setProperty('--red', p.red);
+    rs.setProperty('--red-btn', p.redBtn);
+    document.body.dataset.bgDark = p.dark ? '1' : '0';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', p.bg);
+    const picker = el('bgColorPicker');
+    if (picker) picker.value = key === 'custom' ? p.bg : (BG_PRESETS[key]?.bg || '#f4f1e8');
+    document.querySelectorAll('.bg-swatch').forEach(btn => {
+      btn.setAttribute('aria-checked', String(btn.dataset.bgTheme === key));
+    });
+  }
+  applyBgTheme(bgTheme, bgCustom);
+  document.querySelectorAll('.bg-swatch').forEach(btn => {
+    btn.onclick = () => {
+      bgTheme = btn.dataset.bgTheme || 'warm';
+      applyBgTheme(bgTheme, bgCustom);
+      savePrefs();
+    };
+  });
+  if (el('bgColorPicker')) {
+    el('bgColorPicker').oninput = e => {
+      bgCustom = e.target.value;
+      bgTheme = 'custom';
+      applyBgTheme(bgTheme, bgCustom);
+      savePrefs();
+    };
+  }
 
   let state = E.createInitialState();
   let humanColor = E.RED; // in AI mode
@@ -387,7 +477,8 @@ let count = 0;
 
   function computeEvalIfNeeded() {
     const cur = activeBoardState();
-    if (!showEval || mode === 'setup' || cur.finished || aiThinking || !isEvalAllowedNow()) {
+    const guessHide = mode === 'study' && studyGuess && studyPly < studyStates.length - 1;
+    if (!showEval || mode === 'setup' || cur.finished || aiThinking || !isEvalAllowedNow() || guessHide) {
       evalResults = null;
       return;
     }
@@ -1438,10 +1529,35 @@ let count = 0;
     }
   }
 
+  function updateEvalBar() {
+    const bar = el('evalBar');
+    const fill = el('evalBarFill');
+    if (!bar || !fill) return;
+    const cur = activeBoardState();
+    const guessHide = mode === 'study' && studyGuess && studyPly < studyStates.length - 1;
+    if (!showEval || !evalResults || mode === 'setup' || cur.finished || !isEvalAllowedNow() || guessHide) {
+      bar.hidden = true;
+      return;
+    }
+    const best = evalResults.find(x => x.legal && x.best) || evalResults.find(x => x.legal);
+    if (!best) {
+      bar.hidden = true;
+      return;
+    }
+    const pct = Math.max(2, Math.min(98, cur.turn === E.RED ? best.winProb : 100 - best.winProb));
+    const isDesktop = window.matchMedia && window.matchMedia('(min-width: 720px) and (orientation: landscape)').matches;
+    fill.style.width = isDesktop ? '100%' : pct + '%';
+    fill.style.height = isDesktop ? pct + '%' : '100%';
+    bar.title = `${T('evalBarLabel')}: ${T('red')} ${Math.round(pct)}%`;
+    bar.hidden = false;
+  }
+
   function renderEvalPills() {
     const cur = activeBoardState();
     evalLayer.textContent = '';
-    if (!showEval || !evalResults || mode === 'setup' || cur.finished || !isEvalAllowedNow()) return;
+    updateEvalBar();
+    const guessHide = mode === 'study' && studyGuess && studyPly < studyStates.length - 1;
+    if (!showEval || !evalResults || mode === 'setup' || cur.finished || !isEvalAllowedNow() || guessHide) return;
     for (const item of evalResults) {
       if (!item.legal) continue;
       const cx = item.col * 100 + 50;
@@ -1748,6 +1864,14 @@ let count = 0;
       const key = node.dataset.text;
       if (t[key]) node.textContent = t[key];
     }
+    const swatchNames = { warm: 'bgWarm', parchment: 'bgParchment', sage: 'bgSage', slate: 'bgSlate', walnut: 'bgWalnut', charcoal: 'bgCharcoal' };
+    document.querySelectorAll('.bg-swatch').forEach(btn => {
+      const lbl = t[swatchNames[btn.dataset.bgTheme]] || btn.dataset.bgTheme;
+      btn.title = lbl;
+      btn.setAttribute('aria-label', lbl);
+    });
+    if (el('bgColorPicker')) el('bgColorPicker').setAttribute('aria-label', t.bgCustom || t.bgThemeLabel);
+    if (el('evalBar')) el('evalBar').setAttribute('aria-label', t.evalBarLabel || t.evaluate);
     if (studyDialog.open) renderStudyLibrary();
     render();
   }
@@ -1891,7 +2015,25 @@ let count = 0;
   el('setupBrushYellow').onclick = () => { setupBrush = E.YELLOW; updateSetupUI(); renderHoverAndGhost(); };
   el('setupBrushClear').onclick = () => { setupBrush = E.EMPTY; updateSetupUI(); renderHoverAndGhost(); };
   el('setupTurnBtn').onclick = () => { setupTurn = E.otherPlayer(setupTurn); render(); };
-  el('setupClearBtn').onclick = () => { setupBoard = new Array(E.CELLS).fill(E.EMPTY); render(); };
+  let setupClearConfirmUntil = 0;
+  let setupClearConfirmTimer = null;
+  el('setupClearBtn').onclick = ev => {
+    const hasDiscs = setupBoard.some(v => v !== E.EMPTY);
+    const btn = ev.currentTarget;
+    if (hasDiscs && Date.now() > setupClearConfirmUntil) {
+      setupClearConfirmUntil = Date.now() + 3000;
+      btn.classList.add('confirm-pending');
+      showToast(T('setupClear'), btn);
+      if (setupClearConfirmTimer) clearTimeout(setupClearConfirmTimer);
+      setupClearConfirmTimer = setTimeout(() => { setupClearConfirmUntil = 0; btn.classList.remove('confirm-pending'); }, 3000);
+      return;
+    }
+    setupClearConfirmUntil = 0;
+    btn.classList.remove('confirm-pending');
+    if (setupClearConfirmTimer) { clearTimeout(setupClearConfirmTimer); setupClearConfirmTimer = null; }
+    setupBoard = new Array(E.CELLS).fill(E.EMPTY);
+    render();
+  };
   el('setupCancelBtn').onclick = () => { mode = setupPrevMode === 'online' ? 'ai' : setupPrevMode; render(); };
   el('setupStartBtn').onclick = () => startFromSetup();
   el('setupShareBtn').onclick = () => shareDialog.showModal();

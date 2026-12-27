@@ -421,6 +421,7 @@ button:disabled {
 }
 
 .board-wrap {
+  position: relative;
   width: 100%;
   height: auto;
   max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 208px) * 1.02));
@@ -432,6 +433,26 @@ button:disabled {
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
+}
+
+.eval-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #eab32e;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.eval-bar-fill {
+  height: 100%;
+  width: 50%;
+  background: #d6403a;
+  transition: width 220ms ease, height 220ms ease;
 }
 
 .board-svg {
@@ -567,12 +588,28 @@ button:disabled {
     grid-row: 1 / 5;
     height: 100%;
     min-height: 0;
+    padding-inline-start: 18px;
   }
   .board-wrap {
     height: 100%;
     width: auto;
     max-width: 100%;
     max-height: 100%;
+  }
+  .eval-bar {
+    top: 12%;
+    bottom: 4%;
+    left: -16px;
+    right: auto;
+    width: 10px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .eval-bar-fill {
+    width: 100%;
+    height: 50%;
   }
   .topbar {
     grid-column: 2;
@@ -707,6 +744,91 @@ button:disabled {
   }
 }
 
+/* Mobile Portrait 5-Layer Flex Layout (prevents status->board gap & tall buttons) */
+@media (max-width: 719px), (orientation: portrait) {
+  :root {
+    --top-gap: 6px;
+  }
+  body {
+    padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+             max(6px, env(safe-area-inset-right))
+             max(8px, env(safe-area-inset-bottom))
+             max(6px, env(safe-area-inset-left));
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    height: 100%;
+  }
+  .topbar {
+    order: 1;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    max-height: 52px;
+    padding: 0 2px;
+    gap: 6px;
+  }
+  .title-group {
+    flex-wrap: nowrap;
+    gap: 5px;
+    overflow: hidden;
+  }
+  .title-group strong {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .version-line {
+    display: none;
+  }
+  .top-controls {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+    margin-inline-start: 0;
+    gap: 4px;
+  }
+  #levelSelect {
+    max-width: 4.8rem;
+    padding-inline: 6px;
+    font-size: 0.82rem;
+  }
+  .status-area {
+    order: 2;
+    flex: 0 0 auto;
+  }
+  .board-stage {
+    order: 3;
+    flex: 0 0 auto;
+    width: 100%;
+  }
+  .board-wrap {
+    max-width: min(100%, 56dvh);
+    max-height: none;
+    height: auto;
+  }
+  .move-log {
+    order: 4;
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: flex-start;
+    align-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 2px;
+  }
+  #playBar, #setupBar, #studyBar {
+    order: 5;
+    flex: 0 0 auto;
+    margin-top: auto;
+  }
+  #playBar button {
+    min-height: 44px;
+    max-height: 56px;
+  }
+}
+
 /* Setup & Study Bars */
 .setup-bar, .study-bar {
   display: grid;
@@ -835,7 +957,7 @@ dialog {
   overflow: auto;
   border: 0;
   border-radius: 18px;
-  background: #fffef9;
+  background: var(--surface);
   padding: 18px;
   box-shadow: 0 18px 40px rgba(34, 28, 18, 0.24);
 }
@@ -1092,6 +1214,7 @@ p { margin: 0.35rem 0; }
 /* PvP Dialog */
 .pvp-section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 
@@ -1121,6 +1244,7 @@ p { margin: 0.35rem 0; }
 
 .pvp-pane {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -1372,6 +1496,58 @@ pre {
 #versions :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 #pastVersions a:active { opacity: 0.72; }
 
+.help-setting-stack {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.help-setting-stack > span { font-size: 0.9rem; font-weight: 600; }
+.bg-theme-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; width: 100%; }
+.bg-swatches { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.bg-swatch {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  cursor: pointer;
+}
+.bg-swatch[aria-checked="true"] { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+.bg-custom-label { display: inline-flex; align-items: center; }
+#bgColorPicker {
+  width: 38px;
+  height: 34px;
+  min-width: 38px;
+  min-height: 34px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.eval-basis-note { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; }
+.help-footer-links { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+/* R163 Dark mode surface & contrast sync */
+body[data-bg-dark="1"] .board-svg { filter: brightness(0.93) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45)); }
+body[data-bg-dark="1"] dialog { box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55); border: 1px solid var(--line); }
+body[data-bg-dark="1"] .consent-banner { background: #23342c; border-color: #3f5f4f; color: var(--ink); }
+body[data-bg-dark="1"] .error-banner { background: #3b2422; border-color: #7d4540; color: var(--ink); }
+body[data-bg-dark="1"] .mode-badge.is-local { background: #3d3320; color: #f1cf86; }
+body[data-bg-dark="1"] .mode-badge.is-pvp { background: #223247; color: #9fc5f0; }
+body[data-bg-dark="1"] .mode-badge.is-study { background: #20372b; color: #9ad1b0; }
+body[data-bg-dark="1"] .mode-badge.is-endgame { background: #3d2422; color: #f2a29b; }
+body[data-bg-dark="1"] .pvp-badge { background: #20372b; color: #9ad1b0; }
+body[data-bg-dark="1"] .move-chip.is-red { color: #f2918a; }
+body[data-bg-dark="1"] .move-chip.is-yellow { color: #f0cb6d; }
+body[data-bg-dark="1"] .action-bar button.confirm-pending,
+body[data-bg-dark="1"] .setup-actions button.confirm-pending { background: #4a2523; color: #ffd4d0; border-color: #e06c62; }
+body[data-bg-dark="1"] .qr-box,
+body[data-bg-dark="1"] .qr-wrap { background: #f7f5ee; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -1437,6 +1613,9 @@ pre {
 
     <section class="board-stage" dir="ltr" aria-label="Connect Four board">
       <div class="board-wrap">
+        <div id="evalBar" class="eval-bar" hidden aria-label="Win probability">
+          <div id="evalBarFill" class="eval-bar-fill"></div>
+        </div>
         <svg id="boardSvg" class="board-svg" viewBox="0 -30 700 714" role="img" aria-label="Connect Four board">
           <defs>
             <radialGradient id="discRedGrad" cx="35%" cy="30%" r="70%">
@@ -1756,12 +1935,30 @@ pre {
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
+    <div class="pref-row help-setting-stack">
+      <span data-text="bgThemeLabel">Eye-care background</span>
+      <div class="bg-theme-controls">
+        <div class="bg-swatches" role="radiogroup" aria-label="Eye-care background">
+          <button type="button" class="bg-swatch" data-bg-theme="warm" aria-checked="true" style="background:#f4f1e8" title="Warm ivory"></button>
+          <button type="button" class="bg-swatch" data-bg-theme="parchment" aria-checked="false" style="background:#dfd9cb" title="Parchment"></button>
+          <button type="button" class="bg-swatch" data-bg-theme="sage" aria-checked="false" style="background:#d3dfd4" title="Sage green"></button>
+          <button type="button" class="bg-swatch" data-bg-theme="slate" aria-checked="false" style="background:#d4dce3" title="Slate mist"></button>
+          <button type="button" class="bg-swatch" data-bg-theme="walnut" aria-checked="false" style="background:#231f1b" title="Dark walnut"></button>
+          <button type="button" class="bg-swatch" data-bg-theme="charcoal" aria-checked="false" style="background:#161918" title="Night charcoal"></button>
+        </div>
+        <label class="bg-custom-label" for="bgColorPicker">
+          <input id="bgColorPicker" type="color" value="#f4f1e8" aria-label="Custom color">
+        </label>
+      </div>
+    </div>
+    <p class="eval-basis-note" data-text="evalBasisNote"></p>
     <h3 data-text="rulesTitle">How to Play</h3>
     <p data-text="rulesText"></p>
     <p data-text="fixedVersion"></p>
     <footer>
       <p data-text="author"></p>
-      <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+      <div class="help-footer-links">
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
 
 Copyright (c) 2026 TaiOne
 
@@ -1782,6 +1979,8 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
+        <a href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">View more apps by TaiOne ↗</a>
+      </div>
     </footer>
   </dialog>
 
@@ -1795,7 +1994,7 @@ SOFTWARE.</pre></details>
   </div>
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -1979,7 +2178,17 @@ const messages = {
     "undoApproved": "Undo accepted",
     "undoDeclined": "Undo declined",
     "evalWinIn": "Forced win in {n} plies",
-    "evalLossIn": "Forced loss in {n} plies"
+    "evalLossIn": "Forced loss in {n} plies",
+    "bgThemeLabel": "Page background",
+    "bgWarm": "Warm ivory",
+    "bgParchment": "Parchment",
+    "bgSage": "Sage green",
+    "bgSlate": "Mist blue",
+    "bgWalnut": "Study dark wood",
+    "bgCharcoal": "Midnight charcoal",
+    "bgCustom": "Custom color",
+    "evalBasisNote": "Win% reflects opponent difficulty on Lv.1–5; Lv.6, two-player, and study use objective engine win%.",
+    "evalBarLabel": "Red win rate {pct}%"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -2159,7 +2368,17 @@ const messages = {
     "undoApproved": "已同意悔棋",
     "undoDeclined": "對手拒絕悔棋",
     "evalWinIn": "{n} 半步必勝",
-    "evalLossIn": "{n} 半步必敗"
+    "evalLossIn": "{n} 半步必敗",
+    "bgThemeLabel": "護眼背景配色",
+    "bgWarm": "暖米白",
+    "bgParchment": "護眼羊皮紙",
+    "bgSage": "護眼豆沙綠",
+    "bgSlate": "霧藍冷灰",
+    "bgWalnut": "書房深茶木",
+    "bgCharcoal": "深夜炭墨",
+    "bgCustom": "自訂顏色",
+    "evalBasisNote": "單人 Lv.1–5 評估勝率會依對手難度換算；Lv.6、雙人與打譜顯示客觀引擎勝率。",
+    "evalBarLabel": "紅方勝率 {pct}%"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -2339,7 +2558,17 @@ const messages = {
     "undoApproved": "已同意悔棋",
     "undoDeclined": "对手拒绝悔棋",
     "evalWinIn": "{n} 半步必胜",
-    "evalLossIn": "{n} 半步必败"
+    "evalLossIn": "{n} 半步必败",
+    "bgThemeLabel": "护眼背景配色",
+    "bgWarm": "暖米白",
+    "bgParchment": "护眼羊皮纸",
+    "bgSage": "护眼豆沙绿",
+    "bgSlate": "雾蓝冷灰",
+    "bgWalnut": "书房深茶木",
+    "bgCharcoal": "深夜炭墨",
+    "bgCustom": "自定义颜色",
+    "evalBasisNote": "单人 Lv.1–5 评估胜率会按对手难度换算；Lv.6、双人与打谱显示客观引擎胜率。",
+    "evalBarLabel": "红方胜率 {pct}%"
   },
   "ja": {
     "name": "日本語",
@@ -2519,7 +2748,17 @@ const messages = {
     "undoApproved": "待ったが承認されました",
     "undoDeclined": "待ったが拒否されました",
     "evalWinIn": "{n}手先で必勝",
-    "evalLossIn": "{n}手先で必敗"
+    "evalLossIn": "{n}手先で必敗",
+    "bgThemeLabel": "背景テーマ",
+    "bgWarm": "ウォームアイボリー",
+    "bgParchment": "パーチメント",
+    "bgSage": "セージグリーン",
+    "bgSlate": "ミストブルー",
+    "bgWalnut": "書斎ダークウッド",
+    "bgCharcoal": "ミッドナイト墨",
+    "bgCustom": "カスタム色",
+    "evalBasisNote": "Lv.1–5の勝率は相手の強さを反映し、Lv.6・対人・棋譜研究は客観評価です。",
+    "evalBarLabel": "紅の勝率 {pct}%"
   },
   "ko": {
     "name": "한국어",
@@ -2699,7 +2938,17 @@ const messages = {
     "undoApproved": "무르기가 수락되었습니다",
     "undoDeclined": "무르기가 거절되었습니다",
     "evalWinIn": "{n}수 후 필승",
-    "evalLossIn": "{n}수 후 필패"
+    "evalLossIn": "{n}수 후 필패",
+    "bgThemeLabel": "배경 색상",
+    "bgWarm": "따뜻한 아이보리",
+    "bgParchment": "양피지",
+    "bgSage": "세이지 그린",
+    "bgSlate": "미스트 블루",
+    "bgWalnut": "다크 우드",
+    "bgCharcoal": "미드나잇 차콜",
+    "bgCustom": "사용자 지정 색",
+    "evalBasisNote": "Lv.1–5 승률은 상대 난이도를 반영하며 Lv.6·대인전·복기는 객관적 엔진 승률입니다.",
+    "evalBarLabel": "홍 승률 {pct}%"
   },
   "es": {
     "name": "Español",
@@ -2879,7 +3128,17 @@ const messages = {
     "undoApproved": "Deshacer aceptado",
     "undoDeclined": "Deshacer rechazado",
     "evalWinIn": "Victoria forzada en {n} jugadas",
-    "evalLossIn": "Derrota forzada en {n} jugadas"
+    "evalLossIn": "Derrota forzada en {n} jugadas",
+    "bgThemeLabel": "Fondo de página",
+    "bgWarm": "Marfil cálido",
+    "bgParchment": "Pergamino",
+    "bgSage": "Verde salvia",
+    "bgSlate": "Azul bruma",
+    "bgWalnut": "Madera oscura",
+    "bgCharcoal": "Carbón nocturno",
+    "bgCustom": "Color personalizado",
+    "evalBasisNote": "En Nv.1–5 el % refleja la fuerza rival; en Nv.6, 2 jugadores y estudio es objetivo.",
+    "evalBarLabel": "Victoria de Rojas {pct}%"
   },
   "pt": {
     "name": "Português",
@@ -3059,7 +3318,17 @@ const messages = {
     "undoApproved": "Desfazer aceito",
     "undoDeclined": "Desfazer recusado",
     "evalWinIn": "Vitória forçada em {n} lances",
-    "evalLossIn": "Derrota forçada em {n} lances"
+    "evalLossIn": "Derrota forçada em {n} lances",
+    "bgThemeLabel": "Fundo da página",
+    "bgWarm": "Marfim quente",
+    "bgParchment": "Pergaminho",
+    "bgSage": "Verde sálvia",
+    "bgSlate": "Azul névoa",
+    "bgWalnut": "Madeira escura",
+    "bgCharcoal": "Carvão noturno",
+    "bgCustom": "Cor personalizada",
+    "evalBasisNote": "No Nv.1–5 a taxa reflete o nível rival; no Nv.6, 2 jogadores e estudo é objetiva.",
+    "evalBarLabel": "Vitória das Vermelhas {pct}%"
   },
   "fr": {
     "name": "Français",
@@ -3239,7 +3508,17 @@ const messages = {
     "undoApproved": "Annulation acceptée",
     "undoDeclined": "Annulation refusée",
     "evalWinIn": "Victoire forcée en {n} demi-coups",
-    "evalLossIn": "Défaite forcée en {n} demi-coups"
+    "evalLossIn": "Défaite forcée en {n} demi-coups",
+    "bgThemeLabel": "Fond de page",
+    "bgWarm": "Ivoire chaud",
+    "bgParchment": "Parchemin",
+    "bgSage": "Vert sauge",
+    "bgSlate": "Bleu brume",
+    "bgWalnut": "Bois sombre",
+    "bgCharcoal": "Charbon nocturne",
+    "bgCustom": "Couleur personnalisée",
+    "evalBasisNote": "Niv.1–5 reflète la force adverse ; Niv.6, 2 joueurs et étude sont objectifs.",
+    "evalBarLabel": "Victoire des Rouges {pct}%"
   },
   "de": {
     "name": "Deutsch",
@@ -3419,7 +3698,17 @@ const messages = {
     "undoApproved": "Rücknahme akzeptiert",
     "undoDeclined": "Rücknahme abgelehnt",
     "evalWinIn": "Erzwungener Sieg in {n} Halbzügen",
-    "evalLossIn": "Erzwungene Niederlage in {n} Halbzügen"
+    "evalLossIn": "Erzwungene Niederlage in {n} Halbzügen",
+    "bgThemeLabel": "Seitenhintergrund",
+    "bgWarm": "Warmes Elfenbein",
+    "bgParchment": "Pergament",
+    "bgSage": "Salbeigrün",
+    "bgSlate": "Nebelblau",
+    "bgWalnut": "Dunkles Holz",
+    "bgCharcoal": "Mitternachtskohle",
+    "bgCustom": "Eigene Farbe",
+    "evalBasisNote": "Stufe 1–5 berücksichtigt die Gegnerstärke; Stufe 6, 2 Spieler & Studium sind objektiv.",
+    "evalBarLabel": "Rot-Siegquote {pct}%"
   },
   "it": {
     "name": "Italiano",
@@ -3599,7 +3888,17 @@ const messages = {
     "undoApproved": "Annullamento accettato",
     "undoDeclined": "Annullamento rifiutato",
     "evalWinIn": "Vittoria forzata in {n} semimosse",
-    "evalLossIn": "Sconfitta forzata in {n} semimosse"
+    "evalLossIn": "Sconfitta forzata in {n} semimosse",
+    "bgThemeLabel": "Sfondo pagina",
+    "bgWarm": "Avorio caldo",
+    "bgParchment": "Pergamena",
+    "bgSage": "Verde salvia",
+    "bgSlate": "Blu nebbia",
+    "bgWalnut": "Legno scuro",
+    "bgCharcoal": "Carbone notturno",
+    "bgCustom": "Colore personalizzato",
+    "evalBasisNote": "Lv.1–5 riflette la forza avversaria; Lv.6, 2 giocatori e studio sono oggettivi.",
+    "evalBarLabel": "Vittoria Rossi {pct}%"
   },
   "ru": {
     "name": "Русский",
@@ -3779,7 +4078,17 @@ const messages = {
     "undoApproved": "Отмена хода принята",
     "undoDeclined": "Отмена хода отклонена",
     "evalWinIn": "Форсированная победа за {n} полуходов",
-    "evalLossIn": "Форсированное поражение за {n} полуходов"
+    "evalLossIn": "Форсированное поражение за {n} полуходов",
+    "bgThemeLabel": "Фон страницы",
+    "bgWarm": "Тёплый кремовый",
+    "bgParchment": "Пергамент",
+    "bgSage": "Шалфейный",
+    "bgSlate": "Дымчато-синий",
+    "bgWalnut": "Тёмное дерево",
+    "bgCharcoal": "Ночной уголь",
+    "bgCustom": "Свой цвет",
+    "evalBasisNote": "На ур. 1–5 учитывается сила соперника; ур. 6, 2 игрока и разбор объективны.",
+    "evalBarLabel": "Шанс Красных {pct}%"
   },
   "tr": {
     "name": "Türkçe",
@@ -3959,7 +4268,17 @@ const messages = {
     "undoApproved": "Geri alma kabul edildi",
     "undoDeclined": "Geri alma reddedildi",
     "evalWinIn": "{n} yarım hamlede kesin galibiyet",
-    "evalLossIn": "{n} yarım hamlede kesin mağlubiyet"
+    "evalLossIn": "{n} yarım hamlede kesin mağlubiyet",
+    "bgThemeLabel": "Sayfa arka planı",
+    "bgWarm": "Sıcak fildişi",
+    "bgParchment": "Parşömen",
+    "bgSage": "Adaçayı yeşili",
+    "bgSlate": "Sis mavisi",
+    "bgWalnut": "Koyu ahşap",
+    "bgCharcoal": "Gece kömürü",
+    "bgCustom": "Özel renk",
+    "evalBasisNote": "Sv.1–5 rakip gücünü yansıtır; Sv.6, 2 oyuncu ve analiz nesnel oran gösterir.",
+    "evalBarLabel": "Kırmızı kazanma {pct}%"
   },
   "ar": {
     "name": "العربية",
@@ -4139,7 +4458,17 @@ const messages = {
     "undoApproved": "تمت الموافقة على التراجع",
     "undoDeclined": "تم رفض التراجع",
     "evalWinIn": "فوز حتمي خلال {n} نصف نقلة",
-    "evalLossIn": "خسارة حتمية خلال {n} نصف نقلة"
+    "evalLossIn": "خسارة حتمية خلال {n} نصف نقلة",
+    "bgThemeLabel": "خلفية الصفحة",
+    "bgWarm": "عاجي دافئ",
+    "bgParchment": "رق قديم",
+    "bgSage": "أخضر مريمي",
+    "bgSlate": "أزرق ضبابي",
+    "bgWalnut": "خشب داكن",
+    "bgCharcoal": "فحمي ليلي",
+    "bgCustom": "لون مخصص",
+    "evalBasisNote": "المستويات 1–5 تعكس قوة الخصم؛ المستوى 6 واللعب الثنائي والدراسة تقييم موضوعي.",
+    "evalBarLabel": "احتمال فوز الأحمر {pct}%"
   },
   "hi": {
     "name": "हिन्दी",
@@ -4319,7 +4648,17 @@ const messages = {
     "undoApproved": "पूर्ववत स्वीकार किया गया",
     "undoDeclined": "पूर्ववत अस्वीकार किया गया",
     "evalWinIn": "{n} चालों में निश्चित जीत",
-    "evalLossIn": "{n} चालों में निश्चित हार"
+    "evalLossIn": "{n} चालों में निश्चित हार",
+    "bgThemeLabel": "पृष्ठ पृष्ठभूमि",
+    "bgWarm": "हल्का आइवरी",
+    "bgParchment": "पार्चमेंट",
+    "bgSage": "सेज हरा",
+    "bgSlate": "धुंधला नीला",
+    "bgWalnut": "गहरी लकड़ी",
+    "bgCharcoal": "रात्रि चारकोल",
+    "bgCustom": "कस्टम रंग",
+    "evalBasisNote": "स्तर 1–5 प्रतिद्वंद्वी क्षमता दिखाता है; स्तर 6, 2-खिलाड़ी और अध्ययन निष्पक्ष हैं।",
+    "evalBarLabel": "लाल जीत दर {pct}%"
   },
   "bn": {
     "name": "বাংলা",
@@ -4499,7 +4838,17 @@ const messages = {
     "undoApproved": "পূর্বাবস্থা গৃহীত হয়েছে",
     "undoDeclined": "পূর্বাবস্থা প্রত্যাখ্যাত হয়েছে",
     "evalWinIn": "{n} চালে নিশ্চিত জয়",
-    "evalLossIn": "{n} চালে নিশ্চিত পরাজয়"
+    "evalLossIn": "{n} চালে নিশ্চিত পরাজয়",
+    "bgThemeLabel": "পৃষ্ঠার পটভূমি",
+    "bgWarm": "উষ্ণ আইভরি",
+    "bgParchment": "পার্চমেন্ট",
+    "bgSage": "সেজ সবুজ",
+    "bgSlate": "কুয়াশা নীল",
+    "bgWalnut": "গাঢ় কাঠ",
+    "bgCharcoal": "রাতের চারকোল",
+    "bgCustom": "কাস্টম রঙ",
+    "evalBasisNote": "স্তর ১–৫ প্রতিপক্ষের মান দেখায়; স্তর ৬, ২-খেলোয়াড় ও অধ্যয়ন নিরপেক্ষ।",
+    "evalBarLabel": "লাল জয়ের হার {pct}%"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -4679,7 +5028,17 @@ const messages = {
     "undoApproved": "Urungkan disetujui",
     "undoDeclined": "Urungkan ditolak",
     "evalWinIn": "Menang pasti dalam {n} setengah langkah",
-    "evalLossIn": "Kalah pasti dalam {n} setengah langkah"
+    "evalLossIn": "Kalah pasti dalam {n} setengah langkah",
+    "bgThemeLabel": "Latar halaman",
+    "bgWarm": "Gading hangat",
+    "bgParchment": "Perkamen",
+    "bgSage": "Hijau sage",
+    "bgSlate": "Biru kabut",
+    "bgWalnut": "Kayu gelap",
+    "bgCharcoal": "Arang malam",
+    "bgCustom": "Warna kustom",
+    "evalBasisNote": "Lv.1–5 menyesuaikan kekuatan lawan; Lv.6, 2 pemain & studi bersifat objektif.",
+    "evalBarLabel": "Peluang menang Merah {pct}%"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -4859,7 +5218,17 @@ const messages = {
     "undoApproved": "Đã đồng ý đi lại",
     "undoDeclined": "Đối thủ từ chối đi lại",
     "evalWinIn": "Chắc thắng sau {n} nửa nước",
-    "evalLossIn": "Chắc thua sau {n} nửa nước"
+    "evalLossIn": "Chắc thua sau {n} nửa nước",
+    "bgThemeLabel": "Nền trang",
+    "bgWarm": "Trắng ngà ấm",
+    "bgParchment": "Giấy da",
+    "bgSage": "Xanh xô thơm",
+    "bgSlate": "Xanh sương",
+    "bgWalnut": "Gỗ tối",
+    "bgCharcoal": "Than đêm",
+    "bgCustom": "Màu tùy chỉnh",
+    "evalBasisNote": "Cấp 1–5 tính theo sức đối thủ; Cấp 6, 2 người và xem ván là đánh giá khách quan.",
+    "evalBarLabel": "Tỷ lệ thắng Đỏ {pct}%"
   },
   "th": {
     "name": "ไทย",
@@ -5039,7 +5408,17 @@ const messages = {
     "undoApproved": "ยอมรับการย้อนกลับแล้ว",
     "undoDeclined": "ปฏิเสธการย้อนกลับ",
     "evalWinIn": "ชนะแน่นอนใน {n} ครึ่งตา",
-    "evalLossIn": "แพ้แน่นอนใน {n} ครึ่งตา"
+    "evalLossIn": "แพ้แน่นอนใน {n} ครึ่งตา",
+    "bgThemeLabel": "สีพื้นหลังหน้า",
+    "bgWarm": "งาช้างอุ่น",
+    "bgParchment": "กระดาษเก่า",
+    "bgSage": "เขียวเสจ",
+    "bgSlate": "ฟ้าหมอก",
+    "bgWalnut": "ไม้เข้ม",
+    "bgCharcoal": "ถ่านยามค่ำ",
+    "bgCustom": "สีที่กำหนดเอง",
+    "evalBasisNote": "ระดับ 1–5 ปรับตามคู่ต่อสู้ ส่วนระดับ 6 เล่น 2 คน และศึกษาเกมเป็นค่าประเมินกลาง",
+    "evalBarLabel": "โอกาสชนะฝ่ายแดง {pct}%"
   }
 };
 
@@ -8669,7 +9048,7 @@ let count = 0;
   }
 
   function loadPrefs() {
-    const defaults = { schemaVersion: PREFS_SCHEMA, aiLevel: 4, evalProfile: 'deep' };
+    const defaults = { schemaVersion: PREFS_SCHEMA, aiLevel: 4, evalProfile: 'deep', bgTheme: 'warm', bgCustom: '#f4f1e8' };
     try {
       const raw = localStorage.getItem(prefsKey);
       if (raw) {
@@ -8677,10 +9056,14 @@ let count = 0;
         if (parsed && typeof parsed === 'object' && parsed.schemaVersion === PREFS_SCHEMA) {
           const lv = Number(parsed.aiLevel);
           const prof = parsed.evalProfile;
+          const bt = typeof parsed.bgTheme === 'string' ? parsed.bgTheme : 'warm';
+          const bc = /^#[0-9a-f]{6}$/i.test(String(parsed.bgCustom || '')) ? parsed.bgCustom : '#f4f1e8';
           return {
             schemaVersion: PREFS_SCHEMA,
             aiLevel: Number.isInteger(lv) && lv >= 1 && lv <= 6 ? lv : defaults.aiLevel,
-            evalProfile: (prof === 'fast' || prof === 'deep' || prof === 'ultra') ? prof : defaults.evalProfile
+            evalProfile: (prof === 'fast' || prof === 'deep' || prof === 'ultra') ? prof : defaults.evalProfile,
+            bgTheme: ['warm','parchment','sage','slate','walnut','charcoal','custom'].includes(bt) ? bt : 'warm',
+            bgCustom: bc
           };
         }
       }
@@ -8702,7 +9085,9 @@ let count = 0;
       localStorage.setItem(prefsKey, JSON.stringify({
         schemaVersion: PREFS_SCHEMA,
         aiLevel,
-        evalProfile
+        evalProfile,
+        bgTheme,
+        bgCustom
       }));
     } catch {}
   }
@@ -8712,8 +9097,92 @@ let count = 0;
   const prefs = loadPrefs();
   let aiLevel = prefs.aiLevel;
   let evalProfile = prefs.evalProfile; // 'fast' | 'deep' | 'ultra'
+  let bgTheme = prefs.bgTheme;
+  let bgCustom = prefs.bgCustom;
   levelSelect.value = String(aiLevel);
   evalStrengthSelect.value = evalProfile;
+
+  // R163 eye-care background presets & WCAG luminance derivation
+  const BG_PRESETS = {
+    warm: { bg: '#f4f1e8', surface: '#fbf9f3', btn: '#e7e2d5', btnActive: '#dcd5c4', ink: '#2c2a26', muted: '#5d564c', line: '#d6cfc0', accent: '#38574a', accentInk: '#ffffff', red: '#c93832', redBtn: '#b82f29', dark: false },
+    parchment: { bg: '#dfd9cb', surface: '#e8e2d5', btn: '#d5cebe', btnActive: '#cac1af', ink: '#27231e', muted: '#524b41', line: '#c4bba8', accent: '#355245', accentInk: '#ffffff', red: '#b22e28', redBtn: '#9f2822', dark: false },
+    sage: { bg: '#d3dfd4', surface: '#dfe9e0', btn: '#c8d6c9', btnActive: '#bacbbb', ink: '#1e2820', muted: '#465448', line: '#b4c6b6', accent: '#2c5540', accentInk: '#ffffff', red: '#b02e28', redBtn: '#9c2721', dark: false },
+    slate: { bg: '#d4dce3', surface: '#e0e7ed', btn: '#c8d2dc', btnActive: '#bac6d2', ink: '#1d252d', muted: '#47535f', line: '#b2beca', accent: '#2b4f6e', accentInk: '#ffffff', red: '#b02e28', redBtn: '#9c2721', dark: false },
+    walnut: { bg: '#231f1b', surface: '#2e2923', btn: '#3a332b', btnActive: '#463e34', ink: '#f3ece0', muted: '#c2b6a3', line: '#4d443a', accent: '#7da68d', accentInk: '#141c17', red: '#f28b82', redBtn: '#c94a42', dark: true },
+    charcoal: { bg: '#161918', surface: '#202523', btn: '#2a312e', btnActive: '#343d39', ink: '#eef1ed', muted: '#b1bbb5', line: '#3b4440', accent: '#7bb396', accentInk: '#111814', red: '#f28b82', redBtn: '#c94a42', dark: true }
+  };
+  function hexToRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) {
+    const c = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+    return '#' + c(r) + c(g) + c(b);
+  }
+  function relLum([r, g, b]) {
+    const f = c => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function deriveCustomPalette(hex) {
+    const rgb = hexToRgb(hex) || [244, 241, 232];
+    const dark = relLum(rgb) < 0.32;
+    const sh = d => rgbToHex(rgb[0] + d, rgb[1] + d, rgb[2] + d);
+    return {
+      bg: rgbToHex(...rgb),
+      surface: sh(dark ? 14 : 11),
+      btn: sh(dark ? 26 : -14),
+      btnActive: sh(dark ? 36 : -26),
+      ink: dark ? '#f2f0eb' : '#1f1d1a',
+      muted: dark ? '#c2beb5' : '#4a4640',
+      line: sh(dark ? 44 : -32),
+      accent: dark ? '#7cb396' : '#2f5242',
+      accentInk: dark ? '#101814' : '#ffffff',
+      red: dark ? '#f28b82' : '#b82f29',
+      redBtn: dark ? '#c94a42' : '#b82f29',
+      dark
+    };
+  }
+  function applyBgTheme(key, customHex) {
+    const p = key === 'custom' ? deriveCustomPalette(customHex) : (BG_PRESETS[key] || BG_PRESETS.warm);
+    const rs = document.documentElement.style;
+    rs.setProperty('--bg', p.bg);
+    rs.setProperty('--surface', p.surface);
+    rs.setProperty('--btn', p.btn);
+    rs.setProperty('--btn-active', p.btnActive);
+    rs.setProperty('--ink', p.ink);
+    rs.setProperty('--muted', p.muted);
+    rs.setProperty('--line', p.line);
+    rs.setProperty('--accent', p.accent);
+    rs.setProperty('--accent-ink', p.accentInk);
+    rs.setProperty('--red', p.red);
+    rs.setProperty('--red-btn', p.redBtn);
+    document.body.dataset.bgDark = p.dark ? '1' : '0';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', p.bg);
+    const picker = el('bgColorPicker');
+    if (picker) picker.value = key === 'custom' ? p.bg : (BG_PRESETS[key]?.bg || '#f4f1e8');
+    document.querySelectorAll('.bg-swatch').forEach(btn => {
+      btn.setAttribute('aria-checked', String(btn.dataset.bgTheme === key));
+    });
+  }
+  applyBgTheme(bgTheme, bgCustom);
+  document.querySelectorAll('.bg-swatch').forEach(btn => {
+    btn.onclick = () => {
+      bgTheme = btn.dataset.bgTheme || 'warm';
+      applyBgTheme(bgTheme, bgCustom);
+      savePrefs();
+    };
+  });
+  if (el('bgColorPicker')) {
+    el('bgColorPicker').oninput = e => {
+      bgCustom = e.target.value;
+      bgTheme = 'custom';
+      applyBgTheme(bgTheme, bgCustom);
+      savePrefs();
+    };
+  }
 
   let state = E.createInitialState();
   let humanColor = E.RED; // in AI mode
@@ -8966,7 +9435,8 @@ let count = 0;
 
   function computeEvalIfNeeded() {
     const cur = activeBoardState();
-    if (!showEval || mode === 'setup' || cur.finished || aiThinking || !isEvalAllowedNow()) {
+    const guessHide = mode === 'study' && studyGuess && studyPly < studyStates.length - 1;
+    if (!showEval || mode === 'setup' || cur.finished || aiThinking || !isEvalAllowedNow() || guessHide) {
       evalResults = null;
       return;
     }
@@ -10017,10 +10487,35 @@ let count = 0;
     }
   }
 
+  function updateEvalBar() {
+    const bar = el('evalBar');
+    const fill = el('evalBarFill');
+    if (!bar || !fill) return;
+    const cur = activeBoardState();
+    const guessHide = mode === 'study' && studyGuess && studyPly < studyStates.length - 1;
+    if (!showEval || !evalResults || mode === 'setup' || cur.finished || !isEvalAllowedNow() || guessHide) {
+      bar.hidden = true;
+      return;
+    }
+    const best = evalResults.find(x => x.legal && x.best) || evalResults.find(x => x.legal);
+    if (!best) {
+      bar.hidden = true;
+      return;
+    }
+    const pct = Math.max(2, Math.min(98, cur.turn === E.RED ? best.winProb : 100 - best.winProb));
+    const isDesktop = window.matchMedia && window.matchMedia('(min-width: 720px) and (orientation: landscape)').matches;
+    fill.style.width = isDesktop ? '100%' : pct + '%';
+    fill.style.height = isDesktop ? pct + '%' : '100%';
+    bar.title = `${T('evalBarLabel')}: ${T('red')} ${Math.round(pct)}%`;
+    bar.hidden = false;
+  }
+
   function renderEvalPills() {
     const cur = activeBoardState();
     evalLayer.textContent = '';
-    if (!showEval || !evalResults || mode === 'setup' || cur.finished || !isEvalAllowedNow()) return;
+    updateEvalBar();
+    const guessHide = mode === 'study' && studyGuess && studyPly < studyStates.length - 1;
+    if (!showEval || !evalResults || mode === 'setup' || cur.finished || !isEvalAllowedNow() || guessHide) return;
     for (const item of evalResults) {
       if (!item.legal) continue;
       const cx = item.col * 100 + 50;
@@ -10327,6 +10822,14 @@ let count = 0;
       const key = node.dataset.text;
       if (t[key]) node.textContent = t[key];
     }
+    const swatchNames = { warm: 'bgWarm', parchment: 'bgParchment', sage: 'bgSage', slate: 'bgSlate', walnut: 'bgWalnut', charcoal: 'bgCharcoal' };
+    document.querySelectorAll('.bg-swatch').forEach(btn => {
+      const lbl = t[swatchNames[btn.dataset.bgTheme]] || btn.dataset.bgTheme;
+      btn.title = lbl;
+      btn.setAttribute('aria-label', lbl);
+    });
+    if (el('bgColorPicker')) el('bgColorPicker').setAttribute('aria-label', t.bgCustom || t.bgThemeLabel);
+    if (el('evalBar')) el('evalBar').setAttribute('aria-label', t.evalBarLabel || t.evaluate);
     if (studyDialog.open) renderStudyLibrary();
     render();
   }
@@ -10470,7 +10973,25 @@ let count = 0;
   el('setupBrushYellow').onclick = () => { setupBrush = E.YELLOW; updateSetupUI(); renderHoverAndGhost(); };
   el('setupBrushClear').onclick = () => { setupBrush = E.EMPTY; updateSetupUI(); renderHoverAndGhost(); };
   el('setupTurnBtn').onclick = () => { setupTurn = E.otherPlayer(setupTurn); render(); };
-  el('setupClearBtn').onclick = () => { setupBoard = new Array(E.CELLS).fill(E.EMPTY); render(); };
+  let setupClearConfirmUntil = 0;
+  let setupClearConfirmTimer = null;
+  el('setupClearBtn').onclick = ev => {
+    const hasDiscs = setupBoard.some(v => v !== E.EMPTY);
+    const btn = ev.currentTarget;
+    if (hasDiscs && Date.now() > setupClearConfirmUntil) {
+      setupClearConfirmUntil = Date.now() + 3000;
+      btn.classList.add('confirm-pending');
+      showToast(T('setupClear'), btn);
+      if (setupClearConfirmTimer) clearTimeout(setupClearConfirmTimer);
+      setupClearConfirmTimer = setTimeout(() => { setupClearConfirmUntil = 0; btn.classList.remove('confirm-pending'); }, 3000);
+      return;
+    }
+    setupClearConfirmUntil = 0;
+    btn.classList.remove('confirm-pending');
+    if (setupClearConfirmTimer) { clearTimeout(setupClearConfirmTimer); setupClearConfirmTimer = null; }
+    setupBoard = new Array(E.CELLS).fill(E.EMPTY);
+    render();
+  };
   el('setupCancelBtn').onclick = () => { mode = setupPrevMode === 'online' ? 'ai' : setupPrevMode; render(); };
   el('setupStartBtn').onclick = () => startFromSetup();
   el('setupShareBtn').onclick = () => shareDialog.showModal();

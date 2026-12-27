@@ -407,6 +407,7 @@ button:disabled {
 }
 
 .board-wrap {
+  position: relative;
   width: 100%;
   height: auto;
   max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 208px) * 1.02));
@@ -418,6 +419,26 @@ button:disabled {
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
+}
+
+.eval-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #eab32e;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.eval-bar-fill {
+  height: 100%;
+  width: 50%;
+  background: #d6403a;
+  transition: width 220ms ease, height 220ms ease;
 }
 
 .board-svg {
@@ -553,12 +574,28 @@ button:disabled {
     grid-row: 1 / 5;
     height: 100%;
     min-height: 0;
+    padding-inline-start: 18px;
   }
   .board-wrap {
     height: 100%;
     width: auto;
     max-width: 100%;
     max-height: 100%;
+  }
+  .eval-bar {
+    top: 12%;
+    bottom: 4%;
+    left: -16px;
+    right: auto;
+    width: 10px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .eval-bar-fill {
+    width: 100%;
+    height: 50%;
   }
   .topbar {
     grid-column: 2;
@@ -693,6 +730,91 @@ button:disabled {
   }
 }
 
+/* Mobile Portrait 5-Layer Flex Layout (prevents status->board gap & tall buttons) */
+@media (max-width: 719px), (orientation: portrait) {
+  :root {
+    --top-gap: 6px;
+  }
+  body {
+    padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+             max(6px, env(safe-area-inset-right))
+             max(8px, env(safe-area-inset-bottom))
+             max(6px, env(safe-area-inset-left));
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    height: 100%;
+  }
+  .topbar {
+    order: 1;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    max-height: 52px;
+    padding: 0 2px;
+    gap: 6px;
+  }
+  .title-group {
+    flex-wrap: nowrap;
+    gap: 5px;
+    overflow: hidden;
+  }
+  .title-group strong {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .version-line {
+    display: none;
+  }
+  .top-controls {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+    margin-inline-start: 0;
+    gap: 4px;
+  }
+  #levelSelect {
+    max-width: 4.8rem;
+    padding-inline: 6px;
+    font-size: 0.82rem;
+  }
+  .status-area {
+    order: 2;
+    flex: 0 0 auto;
+  }
+  .board-stage {
+    order: 3;
+    flex: 0 0 auto;
+    width: 100%;
+  }
+  .board-wrap {
+    max-width: min(100%, 56dvh);
+    max-height: none;
+    height: auto;
+  }
+  .move-log {
+    order: 4;
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: flex-start;
+    align-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 2px;
+  }
+  #playBar, #setupBar, #studyBar {
+    order: 5;
+    flex: 0 0 auto;
+    margin-top: auto;
+  }
+  #playBar button {
+    min-height: 44px;
+    max-height: 56px;
+  }
+}
+
 /* Setup & Study Bars */
 .setup-bar, .study-bar {
   display: grid;
@@ -821,7 +943,7 @@ dialog {
   overflow: auto;
   border: 0;
   border-radius: 18px;
-  background: #fffef9;
+  background: var(--surface);
   padding: 18px;
   box-shadow: 0 18px 40px rgba(34, 28, 18, 0.24);
 }
@@ -1078,6 +1200,7 @@ p { margin: 0.35rem 0; }
 /* PvP Dialog */
 .pvp-section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 
@@ -1107,6 +1230,7 @@ p { margin: 0.35rem 0; }
 
 .pvp-pane {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -1357,6 +1481,58 @@ pre {
 #versions [hidden] { display: none; }
 #versions :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 #pastVersions a:active { opacity: 0.72; }
+
+.help-setting-stack {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.help-setting-stack > span { font-size: 0.9rem; font-weight: 600; }
+.bg-theme-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; width: 100%; }
+.bg-swatches { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.bg-swatch {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  cursor: pointer;
+}
+.bg-swatch[aria-checked="true"] { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+.bg-custom-label { display: inline-flex; align-items: center; }
+#bgColorPicker {
+  width: 38px;
+  height: 34px;
+  min-width: 38px;
+  min-height: 34px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.eval-basis-note { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; }
+.help-footer-links { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+/* R163 Dark mode surface & contrast sync */
+body[data-bg-dark="1"] .board-svg { filter: brightness(0.93) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45)); }
+body[data-bg-dark="1"] dialog { box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55); border: 1px solid var(--line); }
+body[data-bg-dark="1"] .consent-banner { background: #23342c; border-color: #3f5f4f; color: var(--ink); }
+body[data-bg-dark="1"] .error-banner { background: #3b2422; border-color: #7d4540; color: var(--ink); }
+body[data-bg-dark="1"] .mode-badge.is-local { background: #3d3320; color: #f1cf86; }
+body[data-bg-dark="1"] .mode-badge.is-pvp { background: #223247; color: #9fc5f0; }
+body[data-bg-dark="1"] .mode-badge.is-study { background: #20372b; color: #9ad1b0; }
+body[data-bg-dark="1"] .mode-badge.is-endgame { background: #3d2422; color: #f2a29b; }
+body[data-bg-dark="1"] .pvp-badge { background: #20372b; color: #9ad1b0; }
+body[data-bg-dark="1"] .move-chip.is-red { color: #f2918a; }
+body[data-bg-dark="1"] .move-chip.is-yellow { color: #f0cb6d; }
+body[data-bg-dark="1"] .action-bar button.confirm-pending,
+body[data-bg-dark="1"] .setup-actions button.confirm-pending { background: #4a2523; color: #ffd4d0; border-color: #e06c62; }
+body[data-bg-dark="1"] .qr-box,
+body[data-bg-dark="1"] .qr-wrap { background: #f7f5ee; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
