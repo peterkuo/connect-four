@@ -189,7 +189,8 @@ const messages = {
     "bgCharcoal": "Midnight charcoal",
     "bgCustom": "Custom color",
     "evalBasisNote": "Win% reflects opponent difficulty on Lv.1–5; Lv.6, two-player, and study use objective engine win%.",
-    "evalBarLabel": "Red win rate {pct}%"
+    "evalBarLabel": "Red win rate {pct}%",
+    "feedback": "Report issue / suggestion / wish"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -379,7 +380,8 @@ const messages = {
     "bgCharcoal": "深夜炭墨",
     "bgCustom": "自訂顏色",
     "evalBasisNote": "單人 Lv.1–5 評估勝率會依對手難度換算；Lv.6、雙人與打譜顯示客觀引擎勝率。",
-    "evalBarLabel": "紅方勝率 {pct}%"
+    "evalBarLabel": "紅方勝率 {pct}%",
+    "feedback": "回報問題／建議／敲碗"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -569,7 +571,8 @@ const messages = {
     "bgCharcoal": "深夜炭墨",
     "bgCustom": "自定义颜色",
     "evalBasisNote": "单人 Lv.1–5 评估胜率会按对手难度换算；Lv.6、双人与打谱显示客观引擎胜率。",
-    "evalBarLabel": "红方胜率 {pct}%"
+    "evalBarLabel": "红方胜率 {pct}%",
+    "feedback": "反馈问题／建议／许愿"
   },
   "ja": {
     "name": "日本語",
@@ -759,7 +762,8 @@ const messages = {
     "bgCharcoal": "ミッドナイト墨",
     "bgCustom": "カスタム色",
     "evalBasisNote": "Lv.1–5の勝率は相手の強さを反映し、Lv.6・対人・棋譜研究は客観評価です。",
-    "evalBarLabel": "紅の勝率 {pct}%"
+    "evalBarLabel": "紅の勝率 {pct}%",
+    "feedback": "不具合報告・ご提案・リクエスト"
   },
   "ko": {
     "name": "한국어",
@@ -949,7 +953,8 @@ const messages = {
     "bgCharcoal": "미드나잇 차콜",
     "bgCustom": "사용자 지정 색",
     "evalBasisNote": "Lv.1–5 승률은 상대 난이도를 반영하며 Lv.6·대인전·복기는 객관적 엔진 승률입니다.",
-    "evalBarLabel": "홍 승률 {pct}%"
+    "evalBarLabel": "홍 승률 {pct}%",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청"
   },
   "es": {
     "name": "Español",
@@ -1139,7 +1144,8 @@ const messages = {
     "bgCharcoal": "Carbón nocturno",
     "bgCustom": "Color personalizado",
     "evalBasisNote": "En Nv.1–5 el % refleja la fuerza rival; en Nv.6, 2 jugadores y estudio es objetivo.",
-    "evalBarLabel": "Victoria de Rojas {pct}%"
+    "evalBarLabel": "Victoria de Rojas {pct}%",
+    "feedback": "Reportar problema / sugerencia / idea"
   },
   "pt": {
     "name": "Português",
@@ -1329,7 +1335,8 @@ const messages = {
     "bgCharcoal": "Carvão noturno",
     "bgCustom": "Cor personalizada",
     "evalBasisNote": "No Nv.1–5 a taxa reflete o nível rival; no Nv.6, 2 jogadores e estudo é objetiva.",
-    "evalBarLabel": "Vitória das Vermelhas {pct}%"
+    "evalBarLabel": "Vitória das Vermelhas {pct}%",
+    "feedback": "Relatar problema / sugestão / ideia"
   },
   "fr": {
     "name": "Français",
@@ -1519,7 +1526,8 @@ const messages = {
     "bgCharcoal": "Charbon nocturne",
     "bgCustom": "Couleur personnalisée",
     "evalBasisNote": "Niv.1–5 reflète la force adverse ; Niv.6, 2 joueurs et étude sont objectifs.",
-    "evalBarLabel": "Victoire des Rouges {pct}%"
+    "evalBarLabel": "Victoire des Rouges {pct}%",
+    "feedback": "Signaler un bug / suggestion / idée"
   },
   "de": {
     "name": "Deutsch",
@@ -1709,7 +1717,8 @@ const messages = {
     "bgCharcoal": "Mitternachtskohle",
     "bgCustom": "Eigene Farbe",
     "evalBasisNote": "Stufe 1–5 berücksichtigt die Gegnerstärke; Stufe 6, 2 Spieler & Studium sind objektiv.",
-    "evalBarLabel": "Rot-Siegquote {pct}%"
+    "evalBarLabel": "Rot-Siegquote {pct}%",
+    "feedback": "Problem melden / Vorschlag / Wunsch"
   },
   "it": {
     "name": "Italiano",
@@ -1899,7 +1908,8 @@ const messages = {
     "bgCharcoal": "Carbone notturno",
     "bgCustom": "Colore personalizzato",
     "evalBasisNote": "Lv.1–5 riflette la forza avversaria; Lv.6, 2 giocatori e studio sono oggettivi.",
-    "evalBarLabel": "Vittoria Rossi {pct}%"
+    "evalBarLabel": "Vittoria Rossi {pct}%",
+    "feedback": "Segnala problema / suggerimento / idea"
   },
   "ru": {
     "name": "Русский",
@@ -2089,7 +2099,8 @@ const messages = {
     "bgCharcoal": "Ночной уголь",
     "bgCustom": "Свой цвет",
     "evalBasisNote": "На ур. 1–5 учитывается сила соперника; ур. 6, 2 игрока и разбор объективны.",
-    "evalBarLabel": "Шанс Красных {pct}%"
+    "evalBarLabel": "Шанс Красных {pct}%",
+    "feedback": "Сообщить о проблеме / идея / пожелание"
   },
   "tr": {
     "name": "Türkçe",
@@ -2279,7 +2290,8 @@ const messages = {
     "bgCharcoal": "Gece kömürü",
     "bgCustom": "Özel renk",
     "evalBasisNote": "Sv.1–5 rakip gücünü yansıtır; Sv.6, 2 oyuncu ve analiz nesnel oran gösterir.",
-    "evalBarLabel": "Kırmızı kazanma {pct}%"
+    "evalBarLabel": "Kırmızı kazanma {pct}%",
+    "feedback": "Sorun bildir / öneri / yeni uygulama isteği"
   },
   "ar": {
     "name": "العربية",
@@ -2469,7 +2481,8 @@ const messages = {
     "bgCharcoal": "فحمي ليلي",
     "bgCustom": "لون مخصص",
     "evalBasisNote": "المستويات 1–5 تعكس قوة الخصم؛ المستوى 6 واللعب الثنائي والدراسة تقييم موضوعي.",
-    "evalBarLabel": "احتمال فوز الأحمر {pct}%"
+    "evalBarLabel": "احتمال فوز الأحمر {pct}%",
+    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2659,7 +2672,8 @@ const messages = {
     "bgCharcoal": "रात्रि चारकोल",
     "bgCustom": "कस्टम रंग",
     "evalBasisNote": "स्तर 1–5 प्रतिद्वंद्वी क्षमता दिखाता है; स्तर 6, 2-खिलाड़ी और अध्ययन निष्पक्ष हैं।",
-    "evalBarLabel": "लाल जीत दर {pct}%"
+    "evalBarLabel": "लाल जीत दर {pct}%",
+    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध"
   },
   "bn": {
     "name": "বাংলা",
@@ -2849,7 +2863,8 @@ const messages = {
     "bgCharcoal": "রাতের চারকোল",
     "bgCustom": "কাস্টম রঙ",
     "evalBasisNote": "স্তর ১–৫ প্রতিপক্ষের মান দেখায়; স্তর ৬, ২-খেলোয়াড় ও অধ্যয়ন নিরপেক্ষ।",
-    "evalBarLabel": "লাল জয়ের হার {pct}%"
+    "evalBarLabel": "লাল জয়ের হার {pct}%",
+    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -3039,7 +3054,8 @@ const messages = {
     "bgCharcoal": "Arang malam",
     "bgCustom": "Warna kustom",
     "evalBasisNote": "Lv.1–5 menyesuaikan kekuatan lawan; Lv.6, 2 pemain & studi bersifat objektif.",
-    "evalBarLabel": "Peluang menang Merah {pct}%"
+    "evalBarLabel": "Peluang menang Merah {pct}%",
+    "feedback": "Laporkan masalah / saran / ide aplikasi"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3229,7 +3245,8 @@ const messages = {
     "bgCharcoal": "Than đêm",
     "bgCustom": "Màu tùy chỉnh",
     "evalBasisNote": "Cấp 1–5 tính theo sức đối thủ; Cấp 6, 2 người và xem ván là đánh giá khách quan.",
-    "evalBarLabel": "Tỷ lệ thắng Đỏ {pct}%"
+    "evalBarLabel": "Tỷ lệ thắng Đỏ {pct}%",
+    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng"
   },
   "th": {
     "name": "ไทย",
@@ -3419,7 +3436,8 @@ const messages = {
     "bgCharcoal": "ถ่านยามค่ำ",
     "bgCustom": "สีที่กำหนดเอง",
     "evalBasisNote": "ระดับ 1–5 ปรับตามคู่ต่อสู้ ส่วนระดับ 6 เล่น 2 คน และศึกษาเกมเป็นค่าประเมินกลาง",
-    "evalBarLabel": "โอกาสชนะฝ่ายแดง {pct}%"
+    "evalBarLabel": "โอกาสชนะฝ่ายแดง {pct}%",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่"
   }
 };
 
